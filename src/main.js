@@ -225,6 +225,7 @@ async function boot() {
   if (TEST_BUILD) { const t = document.createElement('div'); t.className = 'test-badge'; t.textContent = `🧪 Beta test ${GAME_VERSION}`; document.body.appendChild(t); }
 
   window.__game = game; // để thử nghiệm trong console trình duyệt
+  window.__hud = hud;
   console.info('Khởi động từ:', startSource);
 }
 
