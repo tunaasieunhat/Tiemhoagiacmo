@@ -14,10 +14,10 @@ export const FUN = {
 
 // Trò chơi lớn: at = vị trí so với tâm khu · price 💰 · pass: điểm Sổ thưởng mùa · desc
 export const RIDES = {
-  wheel: { name: 'Đu quay Mây', icon: '🎡', at: [4.6, -5.4], price: 40, seconds: 9, pass: 15, desc: 'Lên cao ngắm toàn quần đảo. Thú cưng đi cùng thì vui hơn!' },
-  carousel: { name: 'Ngựa gỗ xoay', icon: '🎠', at: [-3.6, -5.6], price: 25, seconds: 7, pass: 10, desc: 'Vòng quay ngựa gỗ và nhạc hộp leng keng.' },
-  coaster: { name: 'Tàu lượn Ong Vàng', icon: '🎢', at: [6.6, 1.6], price: 50, seconds: 7, pass: 15, desc: 'Tàu lượn mini chạy vòng quanh khu, hét to cho vui!' },
-  mirror: { name: 'Nhà gương', icon: '🪞', at: [-7.2, -1.8], price: 20, seconds: 6, pass: 10, desc: 'Gương méo làm bạn thành người khổng lồ, rồi thành tí hon.' },
+  wheel: { name: 'Đu quay Mây', icon: '🎡', at: [5.0, -5.8], price: 40, seconds: 9, pass: 15, desc: 'Lên cao ngắm toàn quần đảo. Thú cưng đi cùng thì vui hơn!' },
+  carousel: { name: 'Ngựa gỗ xoay', icon: '🎠', at: [-1.2, -7.2], price: 25, seconds: 7, pass: 10, desc: 'Vòng quay ngựa gỗ và nhạc hộp leng keng.' },
+  coaster: { name: 'Tàu lượn Ong Vàng', icon: '🎢', at: [6.9, 1.4], price: 50, seconds: 7, pass: 15, desc: 'Tàu lượn mini chạy vòng quanh khu, hét to cho vui!' },
+  mirror: { name: 'Nhà gương', icon: '🪞', at: [-6.6, -4.2], price: 20, seconds: 6, pass: 10, desc: 'Gương méo làm bạn thành người khổng lồ, rồi thành tí hon.' },
 };
 
 // Quầy trò chơi: game = mini game (src/ui/funGames.js, hoặc game có sẵn) · price 💰 mỗi lượt · xu: Xu Vui theo 0–3⭐

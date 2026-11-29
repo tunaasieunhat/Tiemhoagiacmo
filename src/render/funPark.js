@@ -133,7 +133,7 @@ export class FunPark {
     const ss = textSprite('🍡 Quầy ăn vặt', { scale: 0.5 }); ss.position.set(0, 3.3, 0); sn.add(ss);
     sn.add(hitBox(2.2, 3.2, 1.6));
     sn.rotation.y = 0.9;
-    R.add(pickable(at2(sn, [-8.0, 0.8]), { kind: 'snack' }));
+    R.add(pickable(at2(sn, [-3.8, 0.4]), { kind: 'snack' })); // (0.29.6) không đè nhà gương / quầy cắm hoa, chừa lối giữa khu cho cảnh truyện
     // ----- 🎁 quầy đổi quà (gấu bông) -----
     const pz = new THREE.Group();
     pz.add(at(rbox(2.2, 1.0, 1.0, W, 0.08), 0, 0.5, 0));
@@ -143,7 +143,7 @@ export class FunPark {
     const ps = textSprite('🎁 Đổi quà 🪙', { scale: 0.5 }); ps.position.set(0, 3.4, 0); pz.add(ps);
     pz.add(hitBox(2.6, 3.4, 1.6));
     pz.rotation.y = Math.atan2(-1.8, 1.2);
-    R.add(pickable(at2(pz, [1.8, -1.6]), { kind: 'prize' }));
+    R.add(pickable(at2(pz, [-2.2, -3.0]), { kind: 'prize' })); // (0.29.6) lùi khỏi chân đu quay
     // ----- cổng chào -----
     const ga = FUN.gateAngle, gr = FUN.fence;
     const gate = new THREE.Group();

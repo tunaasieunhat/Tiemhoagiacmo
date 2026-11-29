@@ -17,7 +17,8 @@ export const VILLAGE = {
 // Nhà: door hướng về quảng trường. style quyết định hình dáng & màu.
 //   owner: mã người ở (trùng mã khách quen trong data/regulars.js hoặc dân làng mới bên dưới)
 export const HOUSES = {
-  tu: { name: 'Nhà Bà Tư', owner: 'ba_tu', x: -7.5, z: 55.5, style: { wall: '#fff1dd', roof: '#c79cf2', trim: '#a87458', porch: true, flowers: '#f6a6b9' } },
+  tu: { name: 'Nhà Bà Tư', owner: 'ba_tu', x: -6.5, z: 56.8, // (0.29.6) dời ra để không đè Trường làng
+    style: { wall: '#fff1dd', roof: '#c79cf2', trim: '#a87458', porch: true, flowers: '#f6a6b9' } },
   duy: { name: 'Nhà Anh Duy', owner: 'anh_duy', x: -9.5, z: 45, style: { wall: '#e8f4ff', roof: '#6fb7e0', trim: '#7c6a8f', books: true } },
   mai: { name: 'Nhà Cô Mai', owner: 'co_mai', x: -5, z: 38.5, style: { wall: '#fff0f3', roof: '#f47a93', trim: '#c9926a', vines: '#e85aa6' } },
   ba: { name: 'Xưởng mộc Ông Ba', owner: 'ong_ba', x: 6, z: 38.5, style: { wall: '#f0d9b8', roof: '#a8724f', trim: '#7a5238', workshop: true } },
@@ -158,8 +159,8 @@ export const SPOTS = {
   cafe_t: { x: 5.0, z: 53.4, rot: 230, node: 'd_cafe' },
   cafe_c: { x: 6.2, z: 52.6, rot: 230, node: 'd_cafe' },
   dock: { x: 0.4, z: 64.4, rot: 0, node: 'pier' },
-  garden_tu: { x: -4.9, z: 57.8, rot: 120, node: 'd_tu' },
-  porch_tu: { x: -6.1, z: 53.6, rot: 45, node: 'd_tu' },
+  garden_tu: { x: -3.9, z: 59.1, rot: 120, node: 'd_tu' },
+  porch_tu: { x: -5.1, z: 54.9, rot: 45, node: 'd_tu' },
   mai_garden: { x: -7.6, z: 40.6, rot: 100, node: 'd_mai' },
   workshop: { x: 8.4, z: 40.4, rot: 250, node: 'd_ba' },
   swing_su: { x: 11.4, z: 48.6, rot: 250, node: 'd_su' },
@@ -230,7 +231,7 @@ export const NODES = {
   N: { x: 0, z: 44 }, NE: { x: 2.9, z: 45.1 }, E: { x: 4, z: 48 }, SE: { x: 2.9, z: 50.9 },
   S: { x: 0, z: 52 }, SW: { x: -2.9, z: 50.9 }, W: { x: -4, z: 48 }, NW: { x: -2.9, z: 45.1 },
   s1: { x: 0, z: 57 }, pier: { x: 0, z: 60.6 },
-  d_tu: { x: -6.0, z: 53.9 }, d_duy: { x: -7.5, z: 45.6 }, d_mai: { x: -3.9, z: 40.4 }, d_ba: { x: 4.8, z: 40.3 },
+  d_tu: { x: -5.0, z: 55.2 }, d_duy: { x: -7.5, z: 45.6 }, d_mai: { x: -3.9, z: 40.4 }, d_ba: { x: 4.8, z: 40.3 },
   d_su: { x: 7.5, z: 46 }, d_cafe: { x: 5.9, z: 53.5 }, d_school: { x: -9.4, z: 51 },
   // (GĐ22) Cồn Lặng
   co_in: { x: -32.2, z: 6.2 }, co_c: { x: -39.6, z: 7.6 }, co_pier: { x: -41, z: 15.6 }, d_luoi: { x: -41.6, z: 2.0 }, d_nhum: { x: -34.6, z: 12.2 },

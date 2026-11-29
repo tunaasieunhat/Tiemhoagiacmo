@@ -244,8 +244,9 @@ export function buildWorld(scene) {
   }
 
   // ----- đèn đường -----
-  const lampPos = [[-1.8, -3.0], [1.8, -3.0], [4.5, -8.5], [-3.5, -8.5], [8.2, -3.6], [-4.8, -9.2]];
+  const lampPos = [[-1.8, -3.0], [1.8, -3.0], [4.5, -8.5], [-3.5, -8.5], [8.2, -3.6], [-2.2, -7.4]]; // (0.29.6) đèn cuối dời khỏi sân nhà
   lampPos.forEach(([x, z], i) => {
+    if (inHomeYard(x, z, 0.8)) return; // (0.29.6) không dựng đèn đường trong / sát sân nhà
     const l = lampPost();
     l.position.set(x, 0, z);
     world.add(l);
@@ -339,7 +340,7 @@ export function buildWorld(scene) {
     t.rotation.y = rand() * 6;
     avoid.push({ c: t.position, r: 1.6 });
     // giữ nguyên thứ tự ngẫu nhiên như bản cũ (cây cũ không đổi chỗ); chỉ bỏ cây nằm trên đường / đất làng mới
-    if (!inVillageZone(x, z) && !inParcelZone(x, z, 0.4) && !onNew(x, z, 0.4) && !nearField2(x, z, 0.4) && !inHomeYard(x, z, 0.8)) { world.add(t); block(x, z, 0.95, 'cây'); }
+    if (!inVillageZone(x, z) && !inParcelZone(x, z, 0.4) && !onNew(x, z, 0.4) && !nearField2(x, z, 0.4) && !inHomeYard(x, z, 2.0)) { world.add(t); block(x, z, 0.95, 'cây'); }
     placed++;
   }
   const flowerColors = [null, '#ffc4d6', '#fff0a8', '#d9c4ff', '#ffffff'];
@@ -392,7 +393,14 @@ export function buildWorld(scene) {
   for (const [x, z] of forestSpots) block(x, z, 0.9, 'rừng');
   const forest = new ForestView(scene, forestSpots);
   // (0.29.6) sân nhà rộng hơn: ẩn cây rừng nằm trong sân
-  forest.hideNear(forestSpots.map(([x, z]) => [x, z]).filter(([x, z]) => inHomeYard(x, z, 1)).map(([x, z]) => [x, z, 0.5]));
+  forest.hideNear(forestSpots.map(([x, z]) => [x, z]).filter(([x, z]) => inHomeYard(x, z, 2.0)).map(([x, z]) => [x, z, 0.5]));
+  // (0.29.6) ẩn cây rừng mọc đè lên công trình (quầy chợ, hàng rào ruộng, mảnh đất, nhà lai tạo, ao, cầu…)
+  const BUILT = new Set(['tiệm hoa', 'khu mua bán', 'nhà lai tạo', 'nhà của bạn', 'ao nước']);
+  const onBuilt = (x, z) => decorMap.circles.some((c) => BUILT.has(c.name) && Math.hypot(x - c.x, z - c.z) < c.r + 1.8)
+    || decorMap.rects.some((r) => Math.abs(x - r.x) < r.hx + 1.3 && Math.abs(z - r.z) < r.hz + 1.3)
+    || Math.hypot(x - ZONES.market.center.x, z - ZONES.market.center.z) < 6.8
+    || Math.hypot(x - ISLAND_ZONES.fun.at[0], z - ISLAND_ZONES.fun.at[1]) < ISLAND_ZONES.fun.fence + 1.2;
+  forest.hideNear(forestSpots.filter(([x, z]) => onBuilt(x, z)).map(([x, z]) => [x, z, 0.5]));
 
   mergeStatic(world);
 

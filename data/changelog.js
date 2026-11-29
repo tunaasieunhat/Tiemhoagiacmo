@@ -4,6 +4,15 @@
 // =============================================================
 export const CHANGELOG = [
   {
+    version: '0.29.7',
+    notes: [
+      '🔧 Sửa các chỗ bị chèn lên nhau: sân nhà không còn sát cổng nông trại (bỏ cột đèn & cây đè hàng rào sân), nhà Bà Tư dời ra khỏi Trường làng',
+      '🎡 Khu Vui Chơi xếp lại: Ngựa gỗ, Nhà gương, Tàu lượn, quầy ăn vặt, quầy đổi quà không còn đè lên nhau',
+      '🌲 Cây rừng không còn mọc đè lên quầy chợ, hàng rào Ruộng Ven Rừng, mảnh đất dân làng, ao và các công trình',
+      '🗺️ Bản đồ: tên các điểm gần nhau không còn chồng chữ',
+    ],
+  },
+  {
     version: '0.29.6',
     notes: [
       '🎃 Đồ Halloween bán ở Chợ › Trang trí từ 1/10 tới hết 31/12 (tính theo ngày thật)',

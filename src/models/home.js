@@ -6,7 +6,7 @@ import { mat } from './materials.js';
 
 const own = (color) => { const m = mat(color).clone(); return m; };
 /** (0.29.6) Sân nhà (tọa độ trong hệ của nhà, mặt tiền +z): rộng w, sâu d, tâm z = cz. Đổi ở đây để sân to/nhỏ hơn */
-export const HOME_YARD = { w: 11, d: 9.6, cz: 1.0 };
+export const HOME_YARD = { w: 10, d: 10.6, cz: -0.7 }; // (0.29.6) mặt trước lùi lại để không sát cổng nông trại / nhà lai tạo
 const WOOD = '#a87a56', WOOD_D = '#7d5a40';
 
 export class HomeModel {
@@ -23,7 +23,7 @@ export class HomeModel {
     for (let x = -Y.w / 2; x <= Y.w / 2 + 0.01; x += 0.8) { if (Math.abs(x) < 1.0) continue; g.add(at(sphere(0.38, (Math.round(x * 10) % 2) ? hedge : hedge2, 7), x, 0.3, front)); } // hàng rào cây trước (chừa cổng)
     for (let z = Y.cz - Y.d / 2; z <= front; z += 0.8) for (const x of [-Y.w / 2, Y.w / 2]) g.add(at(sphere(0.38, (Math.round(z * 10) % 2) ? hedge : hedge2, 7), x, 0.3, z));
     for (const x of [-1.05, 1.05]) { g.add(at(cyl(0.12, 0.14, 1.1, '#e8dccb', 8), x, 0.55, front)); g.add(at(sphere(0.16, '#f6d36e', 8), x, 1.18, front)); } // cột cổng
-    for (let k = 0; k < 6; k++) { const s = cyl(0.32, 0.34, 0.05, k % 2 ? '#e6dccb' : '#efe4d6', 10); s.position.set((k % 2 ? 0.12 : -0.12), 0.05, 3.1 + k * ((front - 3.2) / 6)); s.receiveShadow = true; g.add(s); } // lối đá
+    for (let k = 0; k < 3; k++) { const s = cyl(0.32, 0.34, 0.05, k % 2 ? '#e6dccb' : '#efe4d6', 10); s.position.set((k % 2 ? 0.12 : -0.12), 0.05, 3.15 + k * ((front - 3.15) / 3)); s.receiveShadow = true; g.add(s); } // lối đá
     this.yardLamps = [];
     for (const [x, z] of [[-Y.w / 2 + 0.8, front - 0.6], [Y.w / 2 - 0.8, front - 0.6], [-Y.w / 2 + 0.8, Y.cz - Y.d / 2 + 0.8], [Y.w / 2 - 0.8, Y.cz - Y.d / 2 + 0.8]]) {
       g.add(at(cyl(0.04, 0.05, 1.0, '#5a4a3a', 6), x, 0.5, z));
