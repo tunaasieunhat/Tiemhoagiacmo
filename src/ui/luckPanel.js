@@ -69,6 +69,7 @@ export class LuckPanel {
           <button class="btn primary ${hasTk ? '' : 'disabled'}" data-lk="open" data-id="${id}" data-pay="ticket">Mở bằng ${tk}${P.real ? ` (có ${Object.keys(P.cost).map((t) => l.tickets[t] || 0)[0]})` : ''}</button>
           ${P.real ? Object.keys(P.cost).map((t) => `<button class="btn ${s.player.coins >= TICKETS[t].price ? '' : 'disabled'}" data-lk="buytk" data-id="${t}">🛒 Mua 1 ${TICKETS[t].icon} ${TICKETS[t].price.toLocaleString('vi-VN')} 💰</button>`).join('') : ''}
           <button class="btn ${hasCoins ? '' : 'disabled'}" data-lk="open" data-id="${id}" data-pay="coins">Mở bằng ${P.coins.toLocaleString('vi-VN')} 💰</button>
+          <div class="lk-ten"><button class="btn ${luck.canOpenMulti(s, id, 'ticket').ok ? 'primary' : 'disabled'}" data-lk="open10" data-id="${id}" data-pay="ticket">×10 bằng ${Object.entries(P.cost).map(([t, n]) => `${n * 10} ${TICKETS[t].icon}`).join(' ')}</button><button class="btn ${luck.canOpenMulti(s, id, 'coins').ok ? '' : 'disabled'}" data-lk="open10" data-id="${id}" data-pay="coins">×10 bằng ${(P.coins * 10).toLocaleString('vi-VN')} 💰</button></div>
         </div>`}
       </div>`;
     };
@@ -133,6 +134,12 @@ export class LuckPanel {
     if (act === 'ex') { this.game.exchangeShards(el.dataset.what, el.dataset.id); this.render(); return; }
     if (act === 'again') { this.tab = 'open'; this.render(); return; }
     if (act === 'buytk') { const r = luck.buyTicket(this.save, el.dataset.id); this.game.toast(r.msg, r.ok ? 'good' : 'warn'); if (r.ok) { this.game.saveMgr?.markDirty(); this.game.emitter.emit('refresh'); } this.render(); return; }
+    if (act === 'open10') {
+      if (el.classList.contains('disabled')) { const chk = luck.canOpenMulti(this.save, el.dataset.id, el.dataset.pay); if (!chk.ok) this.game.toast(chk.msg, 'warn'); return; }
+      const res = this.game.openLuckPackMulti(el.dataset.id, el.dataset.pay, 10);
+      if (res.ok && res.list.length) this.revealMulti(res.list, el.dataset.id, el.dataset.pay);
+      return;
+    }
     if (act === 'open') {
       if (el.classList.contains('disabled')) {
         const chk = luck.canOpen(this.save, el.dataset.id, el.dataset.pay);
@@ -142,6 +149,31 @@ export class LuckPanel {
       const res = this.game.openLuckPack(el.dataset.id, el.dataset.pay);
       if (res.ok) this.reveal(res);
     }
+  }
+
+  /** (0.29.8) Mở ×10: hộp rung → 10 thẻ quà bung lần lượt, món bậc cao nhất được làm nổi */
+  revealMulti(list, packId, pay) {
+    this.busy = true;
+    const P = PACKS[packId];
+    const box = this.hud.root.querySelector('.lk-body');
+    box.innerHTML = `<div class="lk-reveal"><div class="lk-shake">${P.icon}</div><small class="muted">Mở 10 lần…</small></div>`;
+    const sfx = this.game.audio?.sfx;
+    sfx?.tap?.(1);
+    const order = ['common', 'uncommon', 'rare', 'legend'];
+    const best = list.reduce((a, r) => (order.indexOf(r.tier) > order.indexOf(a) ? r.tier : a), 'common');
+    setTimeout(() => {
+      const shards = list.reduce((a, r) => a + (r.dupShards || 0) + (r.baseShards || 0), 0);
+      const cards = list.map((r, i) => { const T = TIERS[r.tier], rw = r.reward;
+        return `<div class="lk-mini tier-${r.tier} ${r.tier === best && best !== 'common' ? 'best' : ''}" style="--tc:${T.color};--d:${i * 0.09}s"><small style="color:${T.color}">${esc(T.name)}${r.forced ? ' 🛡️' : ''}</small><div class="lk-mini-ic">${rw.icon}</div><b>${esc(rw.type === 'dup' ? `${rw.text} → ${r.dupShards}🧩` : rw.text)}</b></div>`; }).join('');
+      const l = this.save.luck;
+      const again = luck.canOpenMulti(this.save, packId, pay).ok;
+      box.innerHTML = `<div class="lk-multi"><h3>${P.icon} ${esc(P.name)} ×${list.length} <small style="color:${TIERS[best].color}">· cao nhất: ${esc(TIERS[best].name)}</small></h3>
+        <div class="lk-grid">${cards}</div>
+        <p class="muted small">+${shards} 🧩 · Bảo hiểm: còn ${list[list.length - 1].pityLeft} lần</p>
+        <div class="lk-again">${again ? `<button class="btn primary" data-lk="open10" data-id="${packId}" data-pay="${pay}">Mở tiếp ×10</button>` : ''}<button class="btn" data-lk="again">Xong</button></div></div>`;
+      sfx?.chime?.({ common: 2, uncommon: 3, rare: 4, legend: 6 }[best] || 2);
+      this.busy = false;
+    }, 900);
   }
 
   /** Hiệu ứng mở gói: hộp rung → bung ra thẻ quà theo màu bậc */

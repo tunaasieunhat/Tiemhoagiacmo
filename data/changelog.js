@@ -4,6 +4,13 @@
 // =============================================================
 export const CHANGELOG = [
   {
+    version: '0.29.8',
+    notes: [
+      '🍀 Vận May: nút "×10" mở 10 lần liền (bằng vé hoặc 💰) cho mọi gói, kể cả Hộp Giáng Sinh — 10 thẻ quà bung lần lượt, món hiếm nhất được làm nổi, có nút "Mở tiếp ×10"',
+      '📜 Bỏ qua cốt truyện giờ có bảng tóm tắt: ai xuất hiện và các câu chính của đoạn vừa bỏ qua (hiện trước lựa chọn kế tiếp hoặc khi hết cảnh), xem đầy đủ ở Nhật ký',
+    ],
+  },
+  {
     version: '0.29.7',
     notes: [
       '🔧 Sửa các chỗ bị chèn lên nhau: sân nhà không còn sát cổng nông trại (bỏ cột đèn & cây đè hàng rào sân), nhà Bà Tư dời ra khỏi Trường làng',

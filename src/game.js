@@ -3003,6 +3003,24 @@ export class Game {
   }
 
   /** Mở gói. pay: 'ticket' | 'coins' */
+  /** (0.29.8) Mở 10 lần liền (phải đủ vé / tiền cho cả 10 lần). Trả về { ok, list: [kết quả từng lần] } */
+  openLuckPackMulti(packId, pay = 'ticket', n = 10) {
+    const chk = luck.canOpenMulti(this.save, packId, pay, n);
+    if (!chk.ok) { this.toast(chk.msg, 'warn'); return chk; }
+    const list = [];
+    for (let i = 0; i < n; i++) {
+      const res = luck.openPack(this.save, packId, pay);
+      if (!res.ok) break;
+      if (res.reward.type === 'upgrade') this.applyUpgradeEffects();
+      if (res.reward.luckFlower && res.reward.isNew) this.emitter.emit('book');
+      list.push(res);
+    }
+    this.maybeEgg(packId === 'gold' ? 'luckGold' : 'luckNormal', 1600);
+    this.saveMgr.markDirty(); this.saveMgr.saveNow('manual');
+    this.emitter.emit('inventory'); this.emitter.emit('luck'); this.emitter.emit('tool', this.tool);
+    return { ok: true, list };
+  }
+
   openLuckPack(packId, pay = 'ticket') {
     const res = luck.openPack(this.save, packId, pay);
     if (!res.ok) { this.toast(res.msg, 'warn'); return res; }

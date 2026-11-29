@@ -94,6 +94,7 @@ export class Cinema {
         <button data-cn="log" aria-label="Nhật ký thoại">📜 Nhật ký</button>
         <button data-cn="skip" aria-label="Bỏ qua">⏭ Bỏ qua</button>
       </div>
+      <div class="cn-sum hidden"></div>
       <div class="cn-log hidden"><div class="cn-log-in"><h3>📜 Nhật ký thoại</h3><div class="cn-log-list"></div><button class="btn primary wide" data-cn="log-close">Đóng</button></div></div>`;
     document.body.appendChild(this.el);
     this.$ = (s) => this.el.querySelector(s);
@@ -110,6 +111,7 @@ export class Cinema {
     if (b) {
       e.stopPropagation();
       const act = b.dataset.cn;
+      if (act === 'sum-ok') { this.$('.cn-sum').classList.add('hidden'); const r = this.sumResolve; this.sumResolve = null; r?.(); return; }
       if (act === 'skip') this.askSkip(b);
       else if (act === 'auto') { this.auto = !this.auto; b.classList.toggle('on', this.auto); b.textContent = this.auto ? '⏸ Dừng' : '▶ Tự chạy'; if (this.auto && !this.typing) this.tap(); }
       else if (act === 'log') this.showLog(true);
@@ -130,6 +132,7 @@ export class Cinema {
     }
     delete b.dataset.armed; b.textContent = '⏭ Bỏ qua';
     this.skipping = true;
+    if (this.skipFrom == null) this.skipFrom = this.log.length; // (0.29.8) ghi lại để tóm tắt đoạn bỏ qua
     this.tap();
   }
 
@@ -179,7 +182,7 @@ export class Cinema {
     const resumeAt = cur ? Math.min(cur.i, lines.length - 1) : 0;
     const oldPicks = cur ? [...(cur.picks || [])] : [];
     const picks = [];
-    Object.assign(this, { active: true, skipping: false, auto: false, typing: false, choosing: false, log: [], sceneId });
+    Object.assign(this, { active: true, skipping: false, auto: false, typing: false, choosing: false, log: [], sceneId, skipFrom: null });
     this.$('[data-cn="auto"]').classList.remove('on');
     this.$('[data-cn="auto"]').textContent = '▶ Tự chạy';
     this.el.classList.remove('hidden');
@@ -220,6 +223,7 @@ export class Cinema {
         else if (op === 'cg') await this.cg(ln[1], ln[2] || {}, ff);
         else if (op === 'choice') {
           this.skipping = false;
+          if (!ff) await this.showSkipSummary(); // (0.29.8) bỏ qua tới lựa chọn: tóm tắt đoạn vừa bỏ qua để chọn cho đúng
           // lựa chọn có if: chỉ hiện khi đủ điều kiện (vd kết ẩn). Xem lại từ Sổ tay cũng theo điều kiện hiện tại.
           const opts = ln[1].filter((o) => storySys.cond(save, o.if));
           let k;
@@ -244,6 +248,7 @@ export class Cinema {
         i = jump != null && labels[jump] != null ? labels[jump] : i + 1;
       }
     } catch (e) { console.error('Lỗi khi chạy cảnh', sceneId, e); }
+    await this.showSkipSummary(storySys.sceneOf(sceneId)?.title);
     // kết thúc
     this.$('.cn-box').classList.add('hidden');
     this.$('.cn-choices').innerHTML = '';
@@ -257,6 +262,24 @@ export class Cinema {
     this.el.classList.add('hidden');
     this.active = false;
     return { done: true };
+  }
+
+  /** (0.29.8) Tóm tắt đoạn vừa bỏ qua: ai xuất hiện + vài câu chính (câu đầu, câu cuối, câu quan trọng ở giữa) */
+  async showSkipSummary(title = '') {
+    if (this.skipFrom == null) return;
+    const part = this.log.slice(this.skipFrom).filter((l) => !l.pick && l.text);
+    this.skipFrom = null;
+    if (!part.length) return;
+    const names = [...new Set(part.map((l) => l.name).filter(Boolean))];
+    const pick = summarize(part, 5);
+    const el = this.$('.cn-sum');
+    el.innerHTML = `<div class="cn-sum-in"><h3>📜 Tóm tắt đoạn vừa bỏ qua${title ? ` · <small>${esc(title)}</small>` : ''}</h3>
+      ${names.length ? `<p class="cn-sum-who">👥 ${names.map((n) => `<span>${esc(n)}</span>`).join('')}</p>` : ''}
+      <ul>${pick.map((l) => `<li>${l.name ? `<b>${esc(l.name)}:</b> ` : '<i>'}${esc(cut(l.text, 150))}${l.name ? '' : '</i>'}</li>`).join('')}</ul>
+      <p class="muted small">Đã bỏ qua ${part.length} câu · xem đầy đủ ở 📜 Nhật ký</p>
+      <button class="btn primary wide" data-cn="sum-ok">Tiếp tục ▶</button></div>`;
+    el.classList.remove('hidden');
+    await new Promise((res) => { this.sumResolve = res; });
   }
 
   /** Đợi người chơi chạm (hoặc tự chạy / bỏ qua) */
@@ -402,3 +425,12 @@ export class Cinema {
     if (!instant && !this.skipping) { this.game.audio?.sfx?.chime?.(kind === 'fade' ? 1 : 3); await sleep(kind === 'sign' ? 1900 : 500); }
   }
 }
+
+// (0.29.8) chọn vài câu chính cho bản tóm tắt: luôn giữ câu đầu & câu cuối, ở giữa ưu tiên lời kể, câu cảm thán/hỏi, câu dài (nhiều thông tin)
+function summarize(lines, max = 5) {
+  if (lines.length <= max) return lines;
+  const score = (l) => (l.name ? 0 : 2) + (/[!?]/.test(l.text) ? 1 : 0) + Math.min(3, l.text.length / 60);
+  const mid = lines.slice(1, -1).map((l, i) => ({ l, i, s: score(l) })).sort((a, b) => b.s - a.s).slice(0, max - 2).sort((a, b) => a.i - b.i).map((x) => x.l);
+  return [lines[0], ...mid, lines[lines.length - 1]];
+}
+const cut = (t, n) => (t.length > n ? `${t.slice(0, n - 1)}…` : t);

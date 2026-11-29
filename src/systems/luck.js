@@ -204,6 +204,16 @@ export function canOpen(save, packId, pay = 'ticket') {
   return { ok: true };
 }
 
+/** (0.29.8) Đủ vé / tiền để mở n lần liền không */
+export function canOpenMulti(save, packId, pay = 'ticket', n = 10) {
+  const one = canOpen(save, packId, pay);
+  if (!one.ok) return one;
+  const P = PACKS[packId], l = L(save);
+  if (pay === 'coins') { if (save.player.coins < P.coins * n) return { ok: false, msg: `Mở ${n} lần cần ${(P.coins * n).toLocaleString('vi-VN')} 💰` }; }
+  else for (const [t, k] of Object.entries(P.cost)) if ((l.tickets[t] || 0) < k * n) return { ok: false, msg: `Mở ${n} lần cần ${k * n} ${TICKETS[t]?.icon || ''} (đang có ${l.tickets[t] || 0})` };
+  return { ok: true };
+}
+
 /** Số lần mở nữa thì chắc chắn ra bậc bảo hiểm (1 = lần tới chắc chắn) */
 export function pityLeft(save, packId) {
   const P = PACKS[packId];

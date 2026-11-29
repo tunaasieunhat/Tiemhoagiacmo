@@ -238,6 +238,8 @@ docs/            KIEN_TRUC.md (kiến trúc + bảng dữ liệu), HUONG_DAN_SUP
   poinsettia, xmasrose (`XMAS_FLOWER_IDS`; LUCK_FLOWER_IDS bỏ hoa xmas). Sân nhà `HOME_YARD` (models/home.js) + `inHomeYard` (world.js, bỏ cây cũ/rừng trong sân).
   `src/render/ambient.js` (AmbientLife: hải âu, bướm, cá nhảy chỉ ngoài biển `onSea`, khói ống khói làng). Bản đồ `src/ui/mapPanel.js` (`data-act="map"`, `map-go`;
   tọa độ xoay 45° theo camera `P(x,z)`; thanh trái chỉ còn 🗺️ + 🏪 cho phần đi tới; nút "Thử ngay" của tính năng bấm data-act ảo nên không cần nút trên thanh).
+  (0.29.8) Vận May ×10: `luck.canOpenMulti`, `game.openLuckPackMulti`, `luckPanel.revealMulti` (nút `data-lk="open10"`). Bỏ qua cảnh: `cinema.skipFrom` ghi vị trí nhật ký khi
+  bấm bỏ qua ⇒ `showSkipSummary` (trước lựa chọn / hết cảnh) chọn câu bằng `summarize()` (câu đầu, câu cuối, câu giữa ưu tiên lời kể, câu cảm thán, câu dài); lớp `.cn-sum`.
   (6) **Màn hình nhỏ**: khối CSS "(0.29) TỐI ƯU MÀN HÌNH NHỎ" cuối style.css (≤ 400px cao: chip nhỏ, cột nút cuộn được). Kiểm thêm khổ 640×360 và 568×320.
 - **Video quảng cáo bản mới** (0.28): `data/promo.js` (id, video/poster trong `public/promo/`, delaySeconds, newPlayers), `src/ui/promo.js`
   (`maybePromo(hud)` gọi trong sự kiện `refresh`, hiện 1 lần cho mỗi `id` — lưu `localStorage` khóa `thgm:promo`; đợi game rảnh: không có cảnh truyện/bảng/mini game;
