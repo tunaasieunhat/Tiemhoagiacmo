@@ -105,6 +105,9 @@ export class DecorView {
       if (u.spinY) u.spinY.rotation.y += dt * 0.9;
       if (u.hover) u.hover.position.y = u.hoverBase + Math.sin(t * 1.8) * 0.07;
       if (u.wave) u.wave.rotation.z = 0.35 + Math.sin(t * 4) * 0.45;
+      if (u.twinkle) u.twinkle.forEach((b, i) => { const on = Math.sin(t * 3 + i * 1.7) > -0.2; b.visible = on; }); // (0.29.6) đèn Giáng Sinh nhấp nháy
+      if (u.snowfall) u.snowfall.forEach((f) => { const d = f.userData, k = (t * 0.25 + d.phase) % 1; f.position.set(Math.cos(d.a + t * 0.3) * d.r * (1 - k * 0.3), 1.02 - k * 0.72, Math.sin(d.a + t * 0.3) * d.r * (1 - k * 0.3)); });
+      if (u.sway) u.sway.rotation.z = Math.sin(t * 1.6) * 0.12;
       if (u.bubbles) u.bubbles.forEach((b) => { const k = ((t * 0.8 + b.userData.phase) % 1); b.position.y = 0.98 + k * 0.35; b.scale.setScalar(1 - k * 0.7); });
     };
     for (const it of this.items.values()) if (it.obj.visible) each(it.obj);

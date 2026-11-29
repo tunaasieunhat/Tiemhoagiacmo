@@ -4,6 +4,19 @@
 // =============================================================
 export const CHANGELOG = [
   {
+    version: '0.29.6',
+    notes: [
+      '🎃 Đồ Halloween bán ở Chợ › Trang trí từ 1/10 tới hết 31/12 (tính theo ngày thật)',
+      '🎄 Sự kiện Giáng Sinh 1/12 – 31/12 (ngày thật): 7 món trang trí Giáng Sinh bán ở Chợ (cây thông nhỏ, người tuyết, chồng quà, kẹo gậy, vòng nguyệt quế có đèn, cổng đèn dây, vòng nến)',
+      '🎁 Hộp Giáng Sinh ở 🍀 Vận May (vé 🎄 7.500 💰): 8 món trang trí độc quyền (cây thông Noel lớn có đèn nhấp nháy, tượng Ông Già Noel vẫy tay, quả cầu tuyết có tuyết rơi, xe trượt tuyết, tuần lộc mũi đỏ, nhà bánh gừng, cổng chuông, đèn ngôi sao xoay), 10 món trang phục & phụ kiện (bộ đồ & mũ Ông Già Noel, sừng tuần lộc, mũ chú lùn, áo len Giáng Sinh, váy bông tuyết, ủng, túi quà, kính bông tuyết) và tiền 💰. Tỉ lệ & bảo hiểm như Gói Vàng',
+      '❄️ Hộp hạt giống Giáng Sinh (vé ❄️ 2.500 💰): 2 loài hoa mới 🌺 Trạng Nguyên & 🤍 Hồng Tuyết, mỗi loài 4 màu (vàng kim & băng giá là Huyền thoại), trồng được mọi mùa',
+      '🏡 Sân nhà rộng hơn nhiều: bãi cỏ có viền đá, hàng rào cây, cổng, lối đá, 4 đèn sân và luống hoa — đủ chỗ bày đồ trang trí',
+      '🕊️ Đảo sống động hơn: hải âu bay lượn trên biển, bướm quanh vườn & làng, cá nhảy khỏi mặt nước, khói bếp bay từ ống khói nhà trong làng',
+      '🗺️ Nút Bản đồ mới ở thanh trái (thay các nút đi tới Nông trại, Chợ, Nhà Lai Tạo, Làng, Ra khơi, Khu Vui Chơi): bản đồ cả quần đảo, chạm điểm để đi nhanh, nơi chưa mở có ghi lý do',
+      '🧪 (Chỉ bản beta) Công cụ Beta › Lịch & giờ: giả lập ngày thật (5/12, 24/12, 31/10, 2/1) để thử sự kiện trước',
+    ],
+  },
+  {
     version: '0.29.5',
     notes: [
       '⛔ (Chỉ APK beta) Bắt buộc cập nhật: khi đã có bản beta mới hơn trên GitHub, app beta che toàn màn hình và yêu cầu tải APK beta mới mới chơi tiếp (tiến độ giữ nguyên). Tắt được bằng forceBetaUpdate trong data/online.js',

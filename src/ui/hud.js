@@ -73,6 +73,7 @@ import * as storySys from '../systems/story.js';
 import { STORY_RULES, BUDS, ARCS } from '../../data/story.js';
 import { openPromo, maybePromo } from './promo.js';
 import * as unlockSys from '../systems/unlocks.js';
+import { MapPanel } from './mapPanel.js';
 import { UNLOCK_RULES, FEATURES } from '../../data/unlocks.js';
 const FEATURES_ALL = () => [...FEATURES].sort((a, b) => a.level - b.level);
 
@@ -187,6 +188,7 @@ export class Hud {
     this.quests = new QuestsPanel(this);
     this.luck = new LuckPanel(this);
     this.rank = new RankPanel(this);
+    this.map = new MapPanel(this);
     this.updateQuestBadge();
     this.updateLuckBadge();
     this.updateAlert();
@@ -223,12 +225,8 @@ export class Hud {
       <div class="nav-btns">
         <button class="round nav-toggle" data-act="nav-toggle" aria-label="Thu gọn hoặc mở menu"><span class="nt-open">☰</span><span class="nt-close">✕</span></button>
         <div class="nav-grid">
-        <button class="round" data-act="go-farm" aria-label="Về nông trại">🌱</button>
+        <button class="round nav-map" data-act="map" aria-label="Bản đồ: đi nhanh tới nông trại, chợ, làng, các đảo">🗺️<span class="badge hidden lab-badge">🧬</span></button>
         <button class="round" data-act="go-shop" aria-label="Tiệm hoa">🏪<span class="badge hidden nav-badge"></span></button>
-        <button class="round" data-act="go-market" aria-label="Khu chợ">🧺</button>
-        <button class="round" data-act="go-lab" aria-label="Nhà lai tạo">🧬<span class="badge hidden lab-badge">✓</span></button>
-        <button class="round" data-act="go-village" aria-label="Làng Hoa">🏘️</button>
-        <button class="round hidden" data-act="go-en" aria-label="Ra khơi: Mũi Én / về Đảo Mây">⛵</button>
         <button class="round" data-act="friends" aria-label="Bạn bè">👥<span class="badge hidden fr-badge"></span></button>
         <button class="round" data-act="quests" aria-label="Nhiệm vụ">📋<span class="badge hidden q-badge"></span></button>
         <button class="round" data-act="manage" aria-label="Sổ quản lý: kế hoạch hôm nay, tiệc, chi nhánh, nhân viên, sổ thưởng mùa">🗓️<span class="badge hidden ql-badge"></span></button>
@@ -236,7 +234,6 @@ export class Hud {
         <button class="round" data-act="garden" aria-label="Vườn ươm: dòng giống, đất, sinh thái">🌿</button>
         <button class="round" data-act="econ" aria-label="Chợ & Quần đảo: giá chợ, tin đồn, giao hàng các đảo">📈</button>
         <button class="round" data-act="life" aria-label="Đời sống làng: chuyện làng, quyết định, học trò">👪</button>
-        <button class="round" data-act="go-fun" aria-label="Khu Vui Chơi">🎡</button>
         <button class="round" data-act="rank" aria-label="Xếp hạng và cuộc thi">🏆</button>
         <button class="round" data-act="decor-mode" aria-label="Trang trí">🎨</button>
         <button class="round" data-act="luck" aria-label="Vận May">🍀<span class="badge hidden lk-badge"></span></button>
@@ -339,9 +336,11 @@ export class Hud {
       case 'inv-tab': this.invTab = b.dataset.id; this.openInventory(); break;
       case 'settings': this.openSettings(); break;
       case 'promo': this.closeModal(); openPromo({ music: g.audio?.music }); break;
+      case 'map': this.map.open(); break;
+      case 'map-go': this.map.go(b.dataset.id); break;
       case 'features': this.openFeatureList(); break;
       case 'feature': this.openFeature(b.dataset.id, false); break;
-      case 'feat-try': { const f = unlockSys.featureOf(b.dataset.id); this.closeModal(); if (f?.try) setTimeout(() => this.root.querySelector(`[data-act="${f.try}"]`)?.click(), 60); break; }
+      case 'feat-try': { const f = unlockSys.featureOf(b.dataset.id); this.closeModal(); if (f?.try) setTimeout(() => { const x = document.createElement('button'); x.dataset.act = f.try; this.root.appendChild(x); x.click(); x.remove(); }, 60); break; }
       case 'close-modal': this.closeModal(); break;
       case 'close-tile': g.select(null); break;
       case 'zoom-in': g.controls.zoomBy(1.25); break;

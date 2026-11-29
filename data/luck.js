@@ -13,6 +13,8 @@ export const LUCK_RULES = {
 export const TICKETS = {
   luck: { name: 'Vé may mắn', icon: '🎟️', desc: 'Mở 1 Gói Thường' },
   gold: { name: 'Vé vàng', icon: '🎫', desc: 'Mở 1 Gói Vàng' },
+  xmas: { name: 'Vé Giáng Sinh', icon: '🎄', desc: 'Mở 1 Hộp Giáng Sinh — mua bằng 💰 trong tháng 12', price: 7500 },
+  xmasSeed: { name: 'Vé hạt Giáng Sinh', icon: '❄️', desc: 'Mở 1 Hộp hạt giống Giáng Sinh — mua bằng 💰 trong tháng 12', price: 2500 },
   shard: { name: 'Mảnh may mắn', icon: '🧩', desc: 'Mỗi lần mở gói được ít mảnh, đồ trùng cũng đổi thành mảnh. Gom mảnh để đổi món bạn muốn' },
 };
 
@@ -45,6 +47,23 @@ export const PACKS = {
     desc: 'Như Gói Thường nhưng toàn đồ tốt, và có 🌈 Cây Vận May hiếm có hiệu ứng động',
   },
 };
+
+// 🎄 (0.29.6) HỘP GIÁNG SINH — chỉ mở trong cửa sổ `real` (NGÀY THẬT giờ VN). Tỉ lệ & bảo hiểm giống Gói Vàng (bậc cao nhất).
+//   Vé mua bằng 💰 (giá ở TICKETS.xmas.price / xmasSeed.price), không bán bằng tiền thật. rewards: bảng quà riêng (PACK_REWARDS)
+Object.assign(PACKS, {
+  xmas: {
+    name: 'Hộp Giáng Sinh', icon: '🎄', level: 1, cost: { xmas: 1 }, coins: 7500, shards: 2, rewards: 'xmas', real: { from: [12, 1], to: [12, 31] },
+    odds: { uncommon: 0.67, rare: 0.30, legend: 0.03 },
+    pity: { every: 50, tier: 'legend' },
+    desc: 'Đồ trang trí, phụ kiện & trang phục Giáng Sinh độc quyền, kèm tiền 💰. Đồ trùng đổi thành 🧩',
+  },
+  xmasSeed: {
+    name: 'Hộp hạt giống Giáng Sinh', icon: '❄️', level: 1, cost: { xmasSeed: 1 }, coins: 2500, shards: 1, rewards: 'xmasSeed', real: { from: [12, 1], to: [12, 31] },
+    odds: { uncommon: 0.67, rare: 0.30, legend: 0.03 },
+    pity: { every: 50, tier: 'legend' },
+    desc: 'Hạt hoa Giáng Sinh: 🌺 Trạng Nguyên & 🤍 Hồng Tuyết — màu càng hiếm càng đẹp (vàng kim, băng giá)',
+  },
+});
 
 // Bậc quà (từ thấp tới cao)
 export const TIERS = {
@@ -88,6 +107,26 @@ export const REWARDS = {
   legend: [
     { kind: 'luckFlower', n: [1, 1], w: 1 },
   ],
+};
+
+// 🎄 Bảng quà riêng của từng hộp Giáng Sinh (kind: xmasDecor | outfit | coins | xmasSeed, theo bậc hiếm ghi ở data/decor.js · data/wardrobe.js · data/variants.js)
+export const PACK_REWARDS = {
+  xmas: {
+    uncommon: [
+      { kind: 'xmasDecor', w: 2 }, { kind: 'outfit', w: 2 }, { kind: 'coins', n: [1500, 3000], w: 2 },
+    ],
+    rare: [
+      { kind: 'xmasDecor', w: 2 }, { kind: 'outfit', w: 2 }, { kind: 'coins', n: [5000, 9000], w: 1 },
+    ],
+    legend: [
+      { kind: 'xmasDecor', w: 1 }, { kind: 'outfit', w: 1 }, { kind: 'coins', n: [20000, 30000], w: 0.5 },
+    ],
+  },
+  xmasSeed: {
+    uncommon: [{ kind: 'xmasSeed', n: [2, 3], w: 1 }],
+    rare: [{ kind: 'xmasSeed', n: [2, 3], w: 1 }],
+    legend: [{ kind: 'xmasSeed', n: [1, 2], w: 1 }],
+  },
 };
 
 // Đồ trùng / không còn gì để tặng ⇒ đổi thành mảnh

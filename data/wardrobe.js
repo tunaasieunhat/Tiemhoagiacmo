@@ -5,7 +5,7 @@
 //    hat (màu) + hatKind: straw | cap | beanie | bow | flower | bunny | crown | leaf | chef | beret · hat: null = không đội
 //    top: tee | hoodie | overall | dress | aodai | raincoat | apron | sweater · outfit (màu chính) · trim (màu phụ)
 //    shoes (màu giày) · bag: backpack | basket | flowerbag (+ bagColor) · glasses: round | sun | star | heart
-//  src: nơi có món — shop (mua bằng 💰) · fun (đổi 🪙 Xu Vui ở Khu Vui Chơi) · pass (Sổ thưởng mùa) · checkin (điểm danh) · story (cốt truyện)
+//  src: nơi có món — xmas (🎄 Hộp Giáng Sinh, kèm rarity: uncommon | rare | legend) · shop (mua bằng 💰) · fun (đổi 🪙 Xu Vui ở Khu Vui Chơi) · pass (Sổ thưởng mùa) · checkin (điểm danh) · story (cốt truyện)
 // =============================================================
 
 export const SLOTS = {
@@ -77,6 +77,17 @@ export const WARDROBE = {
   face_none: { slot: 'face', name: 'Không đeo kính', icon: '🚫', price: 0, src: 'shop', set: { glasses: null } },
   face_round: { slot: 'face', name: 'Kính tròn', icon: '👓', price: 350, src: 'shop', set: { glasses: 'round' } },
   face_sun: { slot: 'face', name: 'Kính râm', icon: '🕶️', price: 450, src: 'shop', set: { glasses: 'sun' } },
+  // ---------------- 🎄 Giáng Sinh (0.29.6) — chỉ có trong 🎄 Hộp Giáng Sinh (Vận May). rarity = bậc ra quà
+  hat_santa: { slot: 'hat', name: 'Mũ Ông Già Noel', icon: '🎅', price: 0, src: 'xmas', rarity: 'rare', set: { hat: '#e2453c', hatKind: 'santa' } },
+  hat_antlers: { slot: 'hat', name: 'Bờm sừng tuần lộc', icon: '🦌', price: 0, src: 'xmas', rarity: 'uncommon', set: { hat: '#c9925a', hatKind: 'antlers' } },
+  hat_elf: { slot: 'hat', name: 'Mũ chú lùn', icon: '🧝', price: 0, src: 'xmas', rarity: 'uncommon', set: { hat: '#2f8f5a', hatKind: 'elf' } },
+  top_santa: { slot: 'top', name: 'Bộ đồ Ông Già Noel', icon: '🧥', price: 0, src: 'xmas', rarity: 'legend', set: { top: 'santa', outfit: '#e2453c', trim: '#ffffff' } },
+  top_xmas_red: { slot: 'top', name: 'Áo len Giáng Sinh đỏ', icon: '🎄', price: 0, src: 'xmas', rarity: 'rare', set: { top: 'xmas', outfit: '#d94a44', trim: '#2f8f5a' } },
+  top_xmas_green: { slot: 'top', name: 'Áo len Giáng Sinh xanh', icon: '🌲', price: 0, src: 'xmas', rarity: 'uncommon', set: { top: 'xmas', outfit: '#3a9a62', trim: '#ffd36e' } },
+  top_snow: { slot: 'top', name: 'Váy bông tuyết', icon: '❄️', price: 0, src: 'xmas', rarity: 'legend', set: { top: 'dress', outfit: '#cfe8ff', trim: '#ffffff' } },
+  shoes_xmas: { slot: 'shoes', name: 'Ủng tuyết đỏ', icon: '🥾', price: 0, src: 'xmas', rarity: 'uncommon', set: { shoes: '#d94a44' } },
+  bag_sack: { slot: 'bag', name: 'Túi quà Noel', icon: '🎁', price: 0, src: 'xmas', rarity: 'rare', set: { bag: 'sack', bagColor: '#c8342e' } },
+  face_snow: { slot: 'face', name: 'Kính bông tuyết', icon: '❄️', price: 0, src: 'xmas', rarity: 'uncommon', set: { glasses: 'snow' } },
   face_star: { slot: 'face', name: 'Kính ngôi sao', icon: '⭐', price: 0, src: 'fun', cost: 60, set: { glasses: 'star' } },
   face_heart: { slot: 'face', name: 'Kính trái tim', icon: '💗', price: 0, src: 'pass', set: { glasses: 'heart' } },
 };

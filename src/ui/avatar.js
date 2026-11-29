@@ -11,6 +11,9 @@ function hatSVG(a) {
     case 'crown': return `<path d="M32 30 L34 12 L42 22 L50 8 L58 22 L66 12 L68 30Z" fill="${c}"/><circle cx="50" cy="24" r="3" fill="#ff8fb1"/>`;
     case 'leaf': return `<path d="M50 26 L50 14" stroke="#5a8f4a" stroke-width="2"/><ellipse cx="44" cy="12" rx="7" ry="3" fill="${c}"/><ellipse cx="56" cy="12" rx="7" ry="3" fill="${c}"/>`;
     case 'chef': return `<rect x="34" y="18" width="32" height="14" fill="${c}"/><circle cx="40" cy="14" r="9" fill="${c}"/><circle cx="50" cy="10" r="10" fill="${c}"/><circle cx="60" cy="14" r="9" fill="${c}"/>`;
+    case 'santa': return `<path d="M24 40 Q30 6 70 14 Q84 20 82 32 L76 40Z" fill="${c}"/><rect x="20" y="34" width="60" height="9" rx="4.5" fill="#fff"/><circle cx="82" cy="30" r="7" fill="#fff"/>`;
+    case 'antlers': return `<path d="M34 30 L28 10 M30 18 L22 14 M66 30 L72 10 M70 18 L78 14" stroke="${c}" stroke-width="4" stroke-linecap="round"/><circle cx="42" cy="30" r="3" fill="#e83a3a"/><circle cx="58" cy="30" r="3" fill="#ffd36e"/>`;
+    case 'elf': return `<path d="M24 40 Q40 10 60 6 Q72 4 86 14 Q70 14 76 40Z" fill="${c}"/><rect x="20" y="35" width="60" height="7" rx="3.5" fill="#e83a3a"/><circle cx="87" cy="15" r="5" fill="#ffd36e"/>`;
     case 'beret': return `<ellipse cx="54" cy="24" rx="30" ry="9" fill="${c}"/><rect x="52" y="12" width="3" height="6" fill="${c}"/>`;
     default: return `<ellipse cx="50" cy="28" rx="44" ry="8" fill="${c}"/><path d="M30 28 Q32 8 50 8 Q68 8 70 28Z" fill="${c}"/><rect x="30" y="24" width="40" height="5" rx="2" fill="#f28da0"/>`;
   }
@@ -19,6 +22,7 @@ function hatSVG(a) {
 function glassesSVG(g) {
   if (!g) return '';
   if (g === 'round') return '<circle cx="39" cy="58" r="8" fill="none" stroke="#3b2a22" stroke-width="2"/><circle cx="61" cy="58" r="8" fill="none" stroke="#3b2a22" stroke-width="2"/><path d="M47 58 L53 58" stroke="#3b2a22" stroke-width="2"/>';
+  if (g === 'snow') return [39, 61].map((x) => `<g stroke="#8fc4e8" stroke-width="2"><path d="M${x - 8} 58 L${x + 8} 58"/><path d="M${x - 4} 51 L${x + 4} 65"/><path d="M${x + 4} 51 L${x - 4} 65"/></g>`).join('');
   if (g === 'sun') return '<rect x="29" y="52" width="19" height="11" rx="4" fill="#2a2a33"/><rect x="52" y="52" width="19" height="11" rx="4" fill="#2a2a33"/><path d="M47 56 L53 56" stroke="#2a2a33" stroke-width="2"/>';
   const star = (x) => `<path d="M${x} 49 L${x + 3} 55 L${x + 9} 56 L${x + 4} 60 L${x + 6} 67 L${x} 63 L${x - 6} 67 L${x - 4} 60 L${x - 9} 56 L${x - 3} 55Z" fill="${g === 'heart' ? '#ff6f9a' : '#ffd36e'}"/>`;
   return star(39) + star(61);
@@ -33,6 +37,8 @@ export function avatarSVG(a, size = 44) {
   const top = hs === 'curly' ? [24, 36, 50, 64, 76].map((x) => `<circle cx="${x}" cy="${x === 50 ? 26 : 32}" r="10" fill="${a.hair}"/>`).join('')
     : hs === 'spiky' ? `<path d="M26 40 L30 18 L38 32 L44 12 L50 30 L56 12 L62 32 L70 18 L74 40Z" fill="${a.hair}"/>` : '';
   const collar = a.top === 'aodai' ? `<path d="M44 76 L50 82 L56 76" fill="none" stroke="${a.trim || '#fff'}" stroke-width="3"/>`
+    : a.top === 'santa' ? '<path d="M30 86 Q50 74 70 86" fill="none" stroke="#fff" stroke-width="7"/>'
+    : a.top === 'xmas' ? `<path d="M44 100 L50 88 L56 100Z" fill="${a.trim || '#2e8b57'}"/>`
     : a.top === 'hoodie' ? `<path d="M30 84 Q50 70 70 84" fill="none" stroke="${a.trim || '#fff'}" stroke-width="4"/>` : '';
   return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" aria-hidden="true">
     <circle cx="50" cy="50" r="48" fill="#fff6ee"/>

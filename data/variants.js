@@ -117,6 +117,19 @@ export const VARIANTS = {
   snowbell: {
     white: { name: 'tuyết trắng', petal: '#ffffff', petalDark: '#dcecff', tones: ['cool', 'pastel'], meanings: ['purity', 'health'], rarity: 'legend', default: true },
   },
+  // 🎄 (0.29.6) hoa Giáng Sinh: bậc hiếm của màu = bậc trong Hộp hạt giống Giáng Sinh (ít gặp → hiếm → huyền thoại)
+  poinsettia: {
+    red: { name: 'đỏ', petal: '#e2453c', petalDark: '#b8302a', tones: ['warm'], meanings: ['joy', 'love'], rarity: 'uncommon', default: true },
+    white: { name: 'trắng kem', petal: '#fff6e8', petalDark: '#e9dcc6', tones: ['cool', 'pastel'], meanings: ['purity', 'hope'], rarity: 'uncommon' },
+    pink: { name: 'hồng phấn', petal: '#f6a6b9', petalDark: '#e07f97', tones: ['pastel', 'warm'], meanings: ['joy', 'gratitude'], rarity: 'rare' },
+    gold: { name: 'vàng kim', petal: '#ffd35a', petalDark: '#e0a21a', tones: ['warm'], meanings: ['hope', 'joy'], rarity: 'legend' },
+  },
+  xmasrose: {
+    white: { name: 'trắng', petal: '#fffaf3', petalDark: '#ead9cf', tones: ['cool', 'pastel'], meanings: ['hope', 'purity'], rarity: 'uncommon', default: true },
+    blush: { name: 'hồng phớt', petal: '#f9d3dc', petalDark: '#e8a8b8', tones: ['pastel'], meanings: ['love', 'hope'], rarity: 'uncommon' },
+    green: { name: 'xanh ngọc', petal: '#cfe9c4', petalDark: '#9cc890', tones: ['cool', 'natural'], meanings: ['health', 'hope'], rarity: 'rare' },
+    frost: { name: 'băng giá', petal: '#cfe8ff', petalDark: '#8fc4e8', tones: ['cool'], meanings: ['purity', 'longing'], rarity: 'legend' },
+  },
 };
 
 // (GĐ21) hoa chịu mặn của Mũi Én

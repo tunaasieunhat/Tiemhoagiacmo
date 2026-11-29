@@ -41,6 +41,7 @@ import { VILLAGE, HOUSES } from '../data/village.js';
 import * as relations from './systems/relations.js';
 import * as favors from './systems/favors.js';
 import { desiredState } from './systems/village.js';
+import { AmbientLife } from './render/ambient.js';
 import * as unlockSys from './systems/unlocks.js';
 import { submitContest } from './online/ranking.js';
 import { PAPERS as WRAP_PAPERS, RIBBONS as WRAP_RIBBONS } from '../data/wrapping.js';
@@ -167,6 +168,7 @@ export class Game {
     this.customers.sync(this.save, true);
     this.fireflies = new Fireflies(stage.scene, world.fireflyAnchors);
     this.dayNight = new DayNight(stage, world.lampLights);
+    this.ambient = new AmbientLife(stage.scene); // (0.29.6) hải âu, bướm, cá nhảy, khói ống khói
     this.seasonVisuals = new SeasonVisuals();
     this.weatherFx = new WeatherFx(stage.scene, stage.camera);
     // (GĐ24) thời tiết để lại dấu trên mặt đất: ướt, vũng nước, bọt nước, tuyết phủ, bóng mây, sét
@@ -546,6 +548,7 @@ export class Game {
     if (area !== this.musicArea) { this.musicArea = area; this.audio?.music?.setArea?.(area); }
     this.bugView.update(dt);
     this.decorView.update(dt);
+    if (!this.visit) this.ambient?.update(dt, this.dayNight.night || 0);
     this.villagers.update(dt, this.villageCtx());
     for (const m of Object.values(this.staffModels)) if (m?.visible) m.position.y = Math.abs(Math.sin(performance.now() / 400)) * 0.03;
     if (this.labIcon.visible) this.labIcon.position.y = 4.6 + Math.sin(performance.now() / 300) * 0.12;
@@ -1584,7 +1587,7 @@ export class Game {
     const d = DECOR[id];
     const s = this.save;
     if (!d || d.luck || d.weekly) return false;
-    if (d.event && !decorSys.eventOpen(d.event, this.seasonId())) { const ev = DECOR_EVENTS[d.event]; this.toast(`${ev.icon} Đồ ${ev.name} chỉ bán trong Mùa Thu`, 'warn'); return false; }
+    if (d.event && !decorSys.eventOpen(d.event, this.seasonId())) { const ev = DECOR_EVENTS[d.event]; this.toast(`${ev.icon} Đồ ${ev.name} chỉ bán ${ev.real ? `từ ${ev.real.from[1]}/${ev.real.from[0]} tới ${ev.real.to[1]}/${ev.real.to[0]}` : 'trong Mùa Thu'}`, 'warn'); return false; }
     if (s.player.level < d.level) { this.toast(`Cần đạt cấp ${d.level}`, 'warn'); return false; }
     if (s.player.coins < d.price * n) { this.toast(`Không đủ tiền (cần ${d.price * n} 💰)`, 'warn'); return false; }
     s.player.coins -= d.price * n;

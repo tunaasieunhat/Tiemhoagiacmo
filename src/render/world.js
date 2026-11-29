@@ -11,7 +11,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { rbox, cyl, sphere, cone, torus, at, textSprite, mesh } from '../models/primitives.js';
 import { mat } from '../models/materials.js';
 import { buildCharacter } from '../models/character.js';
-import { HomeModel } from '../models/home.js';
+import { HomeModel, HOME_YARD } from '../models/home.js';
 import { ForestView } from './forest.js';
 import { TerrainView } from './terrain.js';
 import { LOBES, ISLAND_ZONES, ISLAND_EXITS, FOREST } from '../../data/island.js';
@@ -37,6 +37,14 @@ export function plotPosition(plot, idx) {
   const P = plot?.parcel && (PARCELS[plot.parcel] || EN_PLOTS[plot.parcel]); // lô dân làng hoặc bậc thang Mũi Én (GĐ21)
   if (P) return new THREE.Vector3(P.x, 0, P.z);
   return (PLOT_SLOTS[plot?.slot ?? idx] || new THREE.Vector3(idx * 5, 0, 0)).clone();
+}
+
+/** (0.29.6) Điểm (x, z) nằm trong sân nhà người chơi (sân rộng HOME_YARD, xoay theo hướng nhà) */
+const HOME_ROT = Math.atan2(ISLAND_ZONES.home.face[0] - ISLAND_ZONES.home.at[0], ISLAND_ZONES.home.face[1] - ISLAND_ZONES.home.at[1]);
+export function inHomeYard(x, z, pad = 0) {
+  const dx = x - ISLAND_ZONES.home.at[0], dz = z - ISLAND_ZONES.home.at[1];
+  const lx = dx * Math.cos(HOME_ROT) - dz * Math.sin(HOME_ROT), lz = dx * Math.sin(HOME_ROT) + dz * Math.cos(HOME_ROT);
+  return Math.abs(lx) < HOME_YARD.w / 2 + pad && Math.abs(lz - HOME_YARD.cz) < HOME_YARD.d / 2 + pad;
 }
 
 /** Điểm (x, z) nằm trên mảnh đất của dân làng (để bản đồ không trồng cây đè lên) */
@@ -331,7 +339,7 @@ export function buildWorld(scene) {
     t.rotation.y = rand() * 6;
     avoid.push({ c: t.position, r: 1.6 });
     // giữ nguyên thứ tự ngẫu nhiên như bản cũ (cây cũ không đổi chỗ); chỉ bỏ cây nằm trên đường / đất làng mới
-    if (!inVillageZone(x, z) && !inParcelZone(x, z, 0.4) && !onNew(x, z, 0.4) && !nearField2(x, z, 0.4)) { world.add(t); block(x, z, 0.95, 'cây'); }
+    if (!inVillageZone(x, z) && !inParcelZone(x, z, 0.4) && !onNew(x, z, 0.4) && !nearField2(x, z, 0.4) && !inHomeYard(x, z, 0.8)) { world.add(t); block(x, z, 0.95, 'cây'); }
     placed++;
   }
   const flowerColors = [null, '#ffc4d6', '#fff0a8', '#d9c4ff', '#ffffff'];
@@ -341,7 +349,7 @@ export function buildWorld(scene) {
     const b = rand() > 0.35 ? bush('#93d48d', flowerColors[Math.floor(rand() * flowerColors.length)], 0.7 + rand() * 0.6) : rock(0.6 + rand() * 0.8);
     b.position.x = x; b.position.z = z;
     b.rotation.y = rand() * 6;
-    if (!inVillageZone(x, z, -0.3) && !inParcelZone(x, z) && !onNew(x, z) && !nearField2(x, z)) { world.add(b); block(x, z, 0.45, 'bụi cây'); }
+    if (!inVillageZone(x, z, -0.3) && !inParcelZone(x, z) && !onNew(x, z) && !nearField2(x, z) && !inHomeYard(x, z, 0.4)) { world.add(b); block(x, z, 0.45, 'bụi cây'); }
   }
   for (let i = 0; i < 90; i++) {
     const x = (rand() - 0.5) * 2 * (ISLAND_R - 1), z = (rand() - 0.5) * 2 * (ISLAND_R - 1);
@@ -383,6 +391,8 @@ export function buildWorld(scene) {
   const forestSpots = forestLayout(decorMap, [...paths.map(([a, b]) => [a, b]), ...newPaths, ...f2Paths], zone.spots);
   for (const [x, z] of forestSpots) block(x, z, 0.9, 'rừng');
   const forest = new ForestView(scene, forestSpots);
+  // (0.29.6) sân nhà rộng hơn: ẩn cây rừng nằm trong sân
+  forest.hideNear(forestSpots.map(([x, z]) => [x, z]).filter(([x, z]) => inHomeYard(x, z, 1)).map(([x, z]) => [x, z, 0.5]));
 
   mergeStatic(world);
 

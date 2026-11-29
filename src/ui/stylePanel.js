@@ -8,7 +8,7 @@ import { avatarSVG } from './avatar.js';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const money = (n) => Math.round(n).toLocaleString('vi-VN');
 const bar = (v, max, color) => `<div class="track sm"><i style="width:${Math.max(0, Math.min(100, (v / Math.max(1, max)) * 100))}%;background:${color}"></i></div>`;
-const SRC = { shop: '🛍️ Cửa hàng', fun: '🎡 Đổi Xu Vui ở Khu Vui Chơi', pass: '📖 Sổ thưởng mùa', checkin: '📅 Quà điểm danh', story: '📜 Cốt truyện' };
+const SRC = { xmas: '🎄 Hộp Giáng Sinh (Vận May)', shop: '🛍️ Cửa hàng', fun: '🎡 Đổi Xu Vui ở Khu Vui Chơi', pass: '📖 Sổ thưởng mùa', checkin: '📅 Quà điểm danh', story: '📜 Cốt truyện' };
 const TABS = [
   { id: 'wear', label: '👗 Tủ đồ' },
   { id: 'shop', label: '🛍️ Cửa hàng' },

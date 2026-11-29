@@ -118,6 +118,18 @@ export function buildCharacter(avatar) {
     body.add(at(cyl(0.08, 0.09, 0.08, outfit, 10), 0, 0.82, 0)); // cổ áo
     for (let i = 0; i < 3; i++) body.add(at(dot(0.018, trim), 0.1 - i * 0.035, 0.74 - i * 0.06, 0.2)); // hàng nút chéo
     body.add(at(dot(0.04, '#ffd36e'), -0.08, 0.3, 0.2)); // hoa văn
+  } else if (top === 'santa') { // (0.29.6) áo ông già Noel: viền lông trắng, thắt lưng đen khóa vàng
+    const hemS = cone(0.34, 0.26, outfit, 16); hemS.position.y = 0.3; body.add(hemS);
+    const fur = torus(0.3, 0.05, '#ffffff'); fur.rotation.x = Math.PI / 2; fur.position.y = 0.18; body.add(fur);
+    const furN = torus(0.13, 0.045, '#ffffff'); furN.rotation.x = Math.PI / 2; furN.position.y = 0.8; body.add(furN);
+    body.add(at(rbox(0.07, 0.5, 0.03, '#ffffff', 0.02), 0, 0.5, 0.2)); // dải lông giữa
+    const beltS = ring(0.225, 0.035, '#2a2222'); beltS.rotation.x = Math.PI / 2; beltS.scale.set(1, 0.85, 1); beltS.position.y = 0.38; body.add(beltS);
+    body.add(at(rbox(0.1, 0.08, 0.04, '#ffd36e', 0.01), 0, 0.38, 0.2)); body.add(at(bx(0.05, 0.035, 0.05, '#2a2222'), 0, 0.38, 0.21));
+  } else if (top === 'xmas') { // (0.29.6) áo len Giáng Sinh: sọc trắng, cây thông thêu giữa ngực
+    for (const y of [0.4, 0.68]) { const st = ring(0.235, 0.028, '#ffffff'); st.rotation.x = Math.PI / 2; st.scale.set(1, 0.85, 1); st.position.y = y; body.add(st); }
+    for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; body.add(at(dot(0.02, '#ffffff'), Math.sin(a) * 0.21, 0.4 + (i % 2) * 0.03, Math.cos(a) * 0.18)); }
+    const tree = cone(0.08, 0.16, trim, 6); tree.position.set(0, 0.55, 0.205); tree.scale.z = 0.3; body.add(tree);
+    body.add(at(dot(0.018, '#ffd36e'), 0, 0.64, 0.215)); body.add(at(dot(0.014, '#ff5a5a'), -0.03, 0.52, 0.22)); body.add(at(dot(0.014, '#8fd8ff'), 0.03, 0.55, 0.22));
   } else if (top === 'raincoat') {
     const hemC = cone(0.36, 0.3, outfit, 14); hemC.position.y = 0.36; body.add(hemC);
     for (const y of [0.5, 0.6, 0.7]) body.add(at(dot(0.025, trim), 0, y, 0.21));
@@ -262,6 +274,24 @@ export function buildCharacter(avatar) {
       for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; hatG.add(at(sphere(0.18, hat, 10), Math.cos(a) * 0.17, 0.3, Math.sin(a) * 0.17)); } // nếp phồng
       hatG.add(at(sphere(0.22, hat, 12), 0, 0.38, 0));
       const cb = ring(0.3, 0.015, hd); cb.rotation.x = Math.PI / 2; cb.position.y = 0.13; hatG.add(cb);
+    } else if (kind === 'santa') { // (0.29.6) mũ Noel: chóp đỏ gập, viền lông, quả bông trắng
+      const band = torus(0.42, 0.08, '#ffffff'); band.rotation.x = Math.PI / 2; band.position.y = -0.04; hatG.add(band);
+      const c1 = cone(0.42, 0.42, hat, 16); c1.position.set(0, 0.22, 0); hatG.add(c1);
+      const t1 = cone(0.18, 0.3, hat, 12); t1.rotation.z = -1.1; t1.position.set(0.18, 0.46, 0); hatG.add(t1);
+      hatG.add(at(sphere(0.1, '#ffffff', 10), 0.36, 0.38, 0));
+    } else if (kind === 'antlers') { // (0.29.6) bờm sừng tuần lộc + chuông + lá nhựa ruồi
+      const hb = ring(0.42, 0.03, '#a0522d'); hb.rotation.z = Math.PI / 2; hb.scale.set(1, 1, 0.9); hb.position.y = -0.12; hatG.add(hb);
+      for (const x of [-1, 1]) {
+        const m1 = capsule(0.035, 0.3, hat); m1.position.set(x * 0.24, 0.24, -0.04); m1.rotation.z = -x * 0.35; hatG.add(m1);
+        for (const [dy, a] of [[0.06, 0.9], [0.18, 1.1]]) { const br = capsule(0.025, 0.12, hat); br.position.set(x * (0.3 + dy * 0.3), 0.2 + dy, -0.04); br.rotation.z = -x * a; hatG.add(br); }
+        hatG.add(at(dot(0.04, '#7cc27f'), x * 0.2, 0.05, 0.08));
+      }
+      hatG.add(at(dot(0.035, '#e83a3a'), 0.24, 0.07, 0.1)); hatG.add(at(sphere(0.045, '#ffd36e', 8), -0.24, 0.07, 0.1));
+    } else if (kind === 'elf') { // (0.29.6) mũ chú lùn xanh có chuông
+      const band = torus(0.42, 0.06, '#e83a3a'); band.rotation.x = Math.PI / 2; band.position.y = -0.04; hatG.add(band);
+      const c1 = cone(0.4, 0.55, hat, 14); c1.position.set(0, 0.28, 0); hatG.add(c1);
+      const c2 = cone(0.14, 0.32, hat, 10); c2.rotation.z = 1.2; c2.position.set(-0.24, 0.55, 0); hatG.add(c2);
+      hatG.add(at(sphere(0.07, '#ffd36e', 8), -0.42, 0.5, 0));
     } else if (kind === 'beret') {
       const b = cyl(0.42, 0.38, 0.12, hat, 18); b.position.set(0.05, 0.05, 0); b.rotation.z = -0.25; hatG.add(b);
       const pd = sphere(0.42, hat, 14); pd.scale.set(1, 0.25, 1); pd.position.set(0.07, 0.11, 0); pd.rotation.z = -0.25; hatG.add(pd);
@@ -272,7 +302,7 @@ export function buildCharacter(avatar) {
   }
   // ----- kính (0.29: tròng kính trong + gọng tới tai) -----
   if (avatar.glasses) {
-    const gk = avatar.glasses, frame = gk === 'star' ? '#e0a21a' : gk === 'heart' ? '#e8507a' : '#3b2a22';
+    const gk = avatar.glasses, frame = gk === 'star' ? '#e0a21a' : gk === 'heart' ? '#e8507a' : gk === 'snow' ? '#8fc4e8' : '#3b2a22';
     for (const x of [-0.15, 0.15]) {
       if (gk === 'round') {
         const r = ring(0.085, 0.015, frame); r.position.set(x, -0.02, 0.39); head.add(r);
@@ -281,6 +311,7 @@ export function buildCharacter(avatar) {
         head.add(at(rbox(0.2, 0.12, 0.03, '#2a2a33', 0.04), x, -0.01, 0.4));
         head.add(at(dot(0.02, '#ffffff'), x - 0.05, 0.02, 0.415)); // ánh phản chiếu
       } else if (gk === 'star') { const st = cone(0.1, 0.03, '#ffd36e', 5); st.rotation.x = Math.PI / 2; st.position.set(x, -0.01, 0.41); head.add(st); head.add(at(dot(0.025, '#ffffff'), x, 0, 0.43)); }
+      else if (gk === 'snow') { for (let k = 0; k < 3; k++) { const a6 = bx(0.17, 0.02, 0.02, '#bfe6ff'); a6.rotation.z = (k / 3) * Math.PI; a6.position.set(x, -0.01, 0.41); head.add(a6); } head.add(at(dot(0.03, '#ffffff'), x, -0.01, 0.43)); } // (0.29.6) kính bông tuyết
       else if (gk === 'heart') { for (const dx of [-0.035, 0.035]) head.add(at(sphere(0.055, '#ff6f9a', 8), x + dx, 0.0, 0.4)); const tp = cone(0.06, 0.07, '#ff6f9a', 8); tp.rotation.z = Math.PI; tp.position.set(x, -0.05, 0.4); head.add(tp); }
       // gọng vắt qua tai
       const arm = rbox(0.015, 0.015, 0.36, frame, 0.006); arm.position.set(x * 2.6, 0, 0.2); arm.rotation.y = -Math.sign(x) * 0.08; head.add(arm);
@@ -303,6 +334,13 @@ export function buildCharacter(avatar) {
       const hd2 = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.012, 5, 12, Math.PI), mat(bd)); hd2.position.set(0, -0.26, 0.06); armL.add(hd2); // quai xách
       for (let i = 0; i < 3; i++) armL.add(at(sphere(0.045, ['#ff8fb1', '#ffd36e', '#ffffff'][i], 6), -0.04 + i * 0.04, -0.24, 0.06));
       const lf = dot(0.035, '#7cc27f'); lf.scale.set(1.6, 0.4, 0.8); lf.position.set(0.07, -0.25, 0.1); armL.add(lf);
+    } else if (avatar.bag === 'sack') { // (0.29.6) túi quà ông già Noel trên lưng, hộp quà ló ra
+      const sk = sphere(0.24, bc, 12); sk.scale.set(1, 1.15, 0.85); sk.position.set(0, 0.6, -0.32); body.add(sk);
+      body.add(at(cyl(0.07, 0.1, 0.1, bd, 10), 0.06, 0.88, -0.3));
+      body.add(at(ring(0.075, 0.015, '#ffd36e'), 0.06, 0.86, -0.3));
+      body.add(at(rbox(0.12, 0.1, 0.1, '#7cc27f', 0.02), -0.04, 0.95, -0.32)); body.add(at(bx(0.13, 0.02, 0.11, '#e83a3a'), -0.04, 0.95, -0.32));
+      body.add(at(rbox(0.1, 0.09, 0.1, '#8fd8ff', 0.02), 0.12, 0.96, -0.36));
+      for (const x of [-0.13, 0.13]) body.add(at(rbox(0.05, 0.42, 0.03, bd, 0.015), x, 0.6, 0.17));
     } else if (avatar.bag === 'flowerbag') {
       const b = sphere(0.1, bc, 12); b.position.set(0.32, 0.36, 0.06); body.add(b);
       for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; const pt = dot(0.05, '#ffffff'); pt.scale.set(1, 1, 0.5); pt.position.set(0.32 + Math.cos(a) * 0.08, 0.36 + Math.sin(a) * 0.08, 0.12); body.add(pt); }

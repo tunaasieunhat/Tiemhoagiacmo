@@ -16,6 +16,7 @@ import { ownsParcel } from '../systems/land.js';
 import { heartsOf } from '../systems/relations.js';
 import { villagerInfo } from '../systems/village.js';
 import { eventOpen } from '../systems/decor.js';
+import { windowText, daysLeft } from '../systems/liveEvents.js';
 import { seedArt, itemArt } from './art.js';
 
 const TABS = [
@@ -171,15 +172,16 @@ export class MarketPanel {
         icon: d.icon, name: d.name, desc: `🎨 +${d.beauty} điểm xinh xắn`, price: d.price, lock: lv < d.level ? d.level : 0, owned: s.decor.owned[id] || 0,
         buttons: open
           ? `<button class="btn ${s.player.coins < d.price ? 'disabled' : 'primary'}" data-mk="decor" data-id="${id}">Mua</button>`
-          : '<span class="maxed">🍁 Mùa Thu</span>',
+          : `<span class="maxed">📅 ${DECOR_EVENTS[d.event]?.real ? windowText(DECOR_EVENTS[d.event].real) : '🍁 Mùa Thu'}</span>`,
       });
     };
-    const normal = Object.entries(DECOR).filter(([, d]) => !d.event && !d.luck && !d.weekly && !d.fun);
+    const normal = Object.entries(DECOR).filter(([, d]) => !d.event && !d.luck && !d.weekly && !d.fun && !d.xmasBox);
     const events = Object.entries(DECOR_EVENTS).map(([eid, ev]) => {
       const items = Object.entries(DECOR).filter(([, d]) => d.event === eid);
       const open = eventOpen(eid, season);
-      return `<h3>${ev.icon} ${ev.name}${open ? ' <span class="tag-open">Đang mở bán!</span>' : ''}</h3>
-        <p class="muted small">${ev.desc}${open ? '' : ' Hiện chưa tới Mùa Thu — xem lịch ở dự báo thời tiết.'}</p>${items.map(card).join('')}`;
+      const left = ev.real ? daysLeft(ev.real) : null;
+      return `<h3>${ev.icon} ${ev.name}${open ? ` <span class="tag-open">Đang mở bán!${left != null ? ` còn ${left + 1} ngày` : ''}</span>` : ''}</h3>
+        <p class="muted small">${ev.desc}${open ? '' : ev.real ? ` Mở bán ${windowText(ev.real)} (ngày thật).` : ' Hiện chưa tới Mùa Thu — xem lịch ở dự báo thời tiết.'}</p>${items.map(card).join('')}`;
     }).join('');
     return `<p class="muted small">Mua đồ rồi bấm 🎨 (bên trái) để <b>đặt ở bất kỳ đâu</b> quanh nông trại, tiệm và chợ. Bạn bè ghé thăm sẽ thấy, mỗi món có điểm xinh xắn 🎨.</p>`
       + events + '<h3>🪴 Đồ trang trí</h3>' + normal.map(card).join('');

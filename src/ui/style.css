@@ -1854,3 +1854,27 @@ button.test-badge { pointer-events: auto; cursor: pointer; font-family: inherit;
 .bn-ver.cur { border-color: #e8849f; background: #fff7fa; }
 .bn-ver ul { margin: 3px 0 0; padding-left: 18px; font-size: 12.5px; }
 #force-update .fu-card { max-height: calc(100dvh - 16px - var(--safe-top) - var(--safe-bottom)); overflow-y: auto; } /* (0.29.5) màn thấp: cuộn được, không mất nút */
+
+/* 🗺️ Bản đồ (0.29.6) */
+.m-map .modal, .modal.m-map { max-width: min(980px, 100%); }
+.mp-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 10px; align-items: start; }
+.mp-svg { width: 100%; height: auto; max-height: 62vh; border-radius: 16px; border: 3px solid #f3d3c0; background: #a6dff2; display: block; touch-action: manipulation; }
+.mp-pin { cursor: pointer; }
+.mp-pin .mp-dot { fill: #fffaf3; stroke: #e8849f; stroke-width: 0.8; }
+.mp-pin .mp-ic { font-size: 5px; text-anchor: middle; dominant-baseline: middle; }
+.mp-pin .mp-lb { font-size: 3.4px; font-weight: 800; fill: #6b4a3c; paint-order: stroke; stroke: #fffaf3; stroke-width: 1px; }
+.mp-pin.small .mp-ic { font-size: 4px; } .mp-pin.small .mp-lb { font-size: 2.8px; }
+.mp-pin.off { opacity: .55; } .mp-pin.off .mp-dot { stroke: #b0a49a; }
+.mp-pin:hover .mp-dot { fill: #ffe7ee; }
+.mp-me circle { fill: #e8507a; stroke: #fff; stroke-width: .8; } .mp-me text { font-size: 3px; font-weight: 800; text-anchor: middle; fill: #e8507a; paint-order: stroke; stroke: #fff; stroke-width: .8px; }
+.mp-view { fill: none; stroke: #6b4a3c; stroke-width: .6; stroke-dasharray: 1.6 1.2; opacity: .6; }
+.mp-list { display: flex; flex-direction: column; gap: 4px; max-height: 62vh; overflow-y: auto; }
+.mp-btn { text-align: left; font: inherit; font-size: 13px; font-weight: 700; padding: 6px 10px; border-radius: 12px; border: 2px solid #f3d3c0; background: #fff; color: #6b4a3c; cursor: pointer; display: flex; flex-direction: column; }
+.mp-btn small { font-weight: 600; color: #a08a7a; font-size: 10.5px; }
+.mp-btn.off { opacity: .6; }
+.nav-map { font-size: 20px; }
+@media (max-height: 480px) {
+  .mp-wrap { grid-template-columns: minmax(0, 1fr) 170px; }
+  .mp-svg, .mp-list { max-height: calc(100dvh - 110px); }
+  .mp-btn { font-size: 12px; padding: 4px 8px; }
+}

@@ -260,9 +260,28 @@ export const FLOWERS = {
     meaning: 'Thuần khiết, khởi đầu mới', tones: ['cool', 'pastel'],
     colors: { petal: '#ffffff', petalDark: '#dcecff', center: '#bfe0ff', stem: '#6a9fb0', leaf: '#8cc0cc' },
   },
+
+  // ---------------- 🎄 HOA GIÁNG SINH (0.29.6) — chỉ có hạt trong 🎄 Hộp hạt giống Giáng Sinh (Vận May) ----------------
+  // xmas: true = hoa Giáng Sinh (cũng có luck: true để không bán ở Chợ, khách không hỏi, không lai tạo). Trồng được mọi mùa.
+  poinsettia: {
+    id: 'poinsettia', name: 'Trạng Nguyên', icon: '🌺', model: 'poinsettia', luck: true, xmas: true,
+    growHours: 10, waterPerDay: 2, fertilizerNeeded: 2,
+    seasons: ['xuan', 'ha', 'thu', 'dong'], basePrice: 140, seedPrice: 0, unlockLevel: 1,
+    meaning: 'Niềm vui đoàn tụ, lời chúc an lành', tones: ['warm'],
+    colors: { petal: '#e2453c', petalDark: '#b8302a', center: '#f2c14e', stem: '#4f8a52', leaf: '#3f8a4f' },
+  },
+  xmasrose: {
+    id: 'xmasrose', name: 'Hồng Tuyết', icon: '🤍', model: 'xmasrose', luck: true, xmas: true,
+    growHours: 12, waterPerDay: 2, fertilizerNeeded: 2,
+    seasons: ['xuan', 'ha', 'thu', 'dong'], basePrice: 150, seedPrice: 0, unlockLevel: 1,
+    meaning: 'Hy vọng giữa mùa đông, sự bình yên', tones: ['cool', 'pastel'],
+    colors: { petal: '#fffaf3', petalDark: '#ead9cf', center: '#f2d34e', stem: '#4f7a5a', leaf: '#4c7f5c' },
+  },
 };
 
 export const FLOWER_IDS = Object.keys(FLOWERS);
 /** Các loài bán ở Chợ / khách hỏi mua (không gồm Cây Vận May) */
 export const NORMAL_FLOWER_IDS = FLOWER_IDS.filter((id) => !FLOWERS[id].luck);
-export const LUCK_FLOWER_IDS = FLOWER_IDS.filter((id) => FLOWERS[id].luck);
+export const LUCK_FLOWER_IDS = FLOWER_IDS.filter((id) => FLOWERS[id].luck && !FLOWERS[id].xmas);
+/** (0.29.6) Hoa Giáng Sinh — chỉ có trong Hộp hạt giống Giáng Sinh */
+export const XMAS_FLOWER_IDS = FLOWER_IDS.filter((id) => FLOWERS[id].xmas);

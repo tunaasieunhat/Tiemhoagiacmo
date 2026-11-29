@@ -153,6 +153,19 @@ var VARIANTS = {
   },
   snowbell: {
     white: { name: "tuy\u1EBFt tr\u1EAFng", petal: "#ffffff", petalDark: "#dcecff", tones: ["cool", "pastel"], meanings: ["purity", "health"], rarity: "legend", default: true }
+  },
+  // 🎄 (0.29.6) hoa Giáng Sinh: bậc hiếm của màu = bậc trong Hộp hạt giống Giáng Sinh (ít gặp → hiếm → huyền thoại)
+  poinsettia: {
+    red: { name: "\u0111\u1ECF", petal: "#e2453c", petalDark: "#b8302a", tones: ["warm"], meanings: ["joy", "love"], rarity: "uncommon", default: true },
+    white: { name: "tr\u1EAFng kem", petal: "#fff6e8", petalDark: "#e9dcc6", tones: ["cool", "pastel"], meanings: ["purity", "hope"], rarity: "uncommon" },
+    pink: { name: "h\u1ED3ng ph\u1EA5n", petal: "#f6a6b9", petalDark: "#e07f97", tones: ["pastel", "warm"], meanings: ["joy", "gratitude"], rarity: "rare" },
+    gold: { name: "v\xE0ng kim", petal: "#ffd35a", petalDark: "#e0a21a", tones: ["warm"], meanings: ["hope", "joy"], rarity: "legend" }
+  },
+  xmasrose: {
+    white: { name: "tr\u1EAFng", petal: "#fffaf3", petalDark: "#ead9cf", tones: ["cool", "pastel"], meanings: ["hope", "purity"], rarity: "uncommon", default: true },
+    blush: { name: "h\u1ED3ng ph\u1EDBt", petal: "#f9d3dc", petalDark: "#e8a8b8", tones: ["pastel"], meanings: ["love", "hope"], rarity: "uncommon" },
+    green: { name: "xanh ng\u1ECDc", petal: "#cfe9c4", petalDark: "#9cc890", tones: ["cool", "natural"], meanings: ["health", "hope"], rarity: "rare" },
+    frost: { name: "b\u0103ng gi\xE1", petal: "#cfe8ff", petalDark: "#8fc4e8", tones: ["cool"], meanings: ["purity", "longing"], rarity: "legend" }
   }
 };
 Object.assign(VARIANTS, {
@@ -609,11 +622,50 @@ var FLOWERS = {
     meaning: "Thu\u1EA7n khi\u1EBFt, kh\u1EDFi \u0111\u1EA7u m\u1EDBi",
     tones: ["cool", "pastel"],
     colors: { petal: "#ffffff", petalDark: "#dcecff", center: "#bfe0ff", stem: "#6a9fb0", leaf: "#8cc0cc" }
+  },
+  // ---------------- 🎄 HOA GIÁNG SINH (0.29.6) — chỉ có hạt trong 🎄 Hộp hạt giống Giáng Sinh (Vận May) ----------------
+  // xmas: true = hoa Giáng Sinh (cũng có luck: true để không bán ở Chợ, khách không hỏi, không lai tạo). Trồng được mọi mùa.
+  poinsettia: {
+    id: "poinsettia",
+    name: "Tr\u1EA1ng Nguy\xEAn",
+    icon: "\u{1F33A}",
+    model: "poinsettia",
+    luck: true,
+    xmas: true,
+    growHours: 10,
+    waterPerDay: 2,
+    fertilizerNeeded: 2,
+    seasons: ["xuan", "ha", "thu", "dong"],
+    basePrice: 140,
+    seedPrice: 0,
+    unlockLevel: 1,
+    meaning: "Ni\u1EC1m vui \u0111o\xE0n t\u1EE5, l\u1EDDi ch\xFAc an l\xE0nh",
+    tones: ["warm"],
+    colors: { petal: "#e2453c", petalDark: "#b8302a", center: "#f2c14e", stem: "#4f8a52", leaf: "#3f8a4f" }
+  },
+  xmasrose: {
+    id: "xmasrose",
+    name: "H\u1ED3ng Tuy\u1EBFt",
+    icon: "\u{1F90D}",
+    model: "xmasrose",
+    luck: true,
+    xmas: true,
+    growHours: 12,
+    waterPerDay: 2,
+    fertilizerNeeded: 2,
+    seasons: ["xuan", "ha", "thu", "dong"],
+    basePrice: 150,
+    seedPrice: 0,
+    unlockLevel: 1,
+    meaning: "Hy v\u1ECDng gi\u1EEFa m\xF9a \u0111\xF4ng, s\u1EF1 b\xECnh y\xEAn",
+    tones: ["cool", "pastel"],
+    colors: { petal: "#fffaf3", petalDark: "#ead9cf", center: "#f2d34e", stem: "#4f7a5a", leaf: "#4c7f5c" }
   }
 };
 var FLOWER_IDS = Object.keys(FLOWERS);
 var NORMAL_FLOWER_IDS = FLOWER_IDS.filter((id) => !FLOWERS[id].luck);
-var LUCK_FLOWER_IDS = FLOWER_IDS.filter((id) => FLOWERS[id].luck);
+var LUCK_FLOWER_IDS = FLOWER_IDS.filter((id) => FLOWERS[id].luck && !FLOWERS[id].xmas);
+var XMAS_FLOWER_IDS = FLOWER_IDS.filter((id) => FLOWERS[id].xmas);
 
 // src/systems/variants.js
 var DEFAULT_VARIANT = Object.fromEntries(Object.entries(VARIANTS).map(([sp, vs]) => [sp, Object.keys(vs).find((k) => vs[k].default) || Object.keys(vs)[0]]));

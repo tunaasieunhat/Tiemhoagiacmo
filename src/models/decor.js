@@ -4,6 +4,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { rbox, sphere, cyl, cone, at, torus, capsule } from './primitives.js';
 import { basic, mat } from './materials.js';
 import { bush } from './environment.js';
+import { XMAS_BUILDERS } from './xmasDecor.js';
 
 const WOOD = '#c9926a', WOOD2 = '#e2b98f';
 // vật liệu "tự sáng" (không bị bóng tối làm tối đi) cho mặt bí ngô, ngọn nến, nước phù thủy
@@ -594,8 +595,8 @@ const DETAILS = {
 /** (0.29) Gộp các khối đứng yên cùng màu thành 1 khối ⇒ đồ nhiều chi tiết vẫn nhẹ. Bỏ qua các phần chuyển động (userData). */
 function mergeStill(g) {
   const u = g.userData, keep = new Set();
-  for (const k of ['spin', 'bob', 'float', 'orbit', 'dangle', 'spinY', 'hover', 'wave']) if (u[k]?.isObject3D) keep.add(u[k]);
-  for (const k of ['flicker', 'bubbles']) (u[k] || []).forEach((o) => keep.add(o));
+  for (const k of ['spin', 'bob', 'float', 'orbit', 'dangle', 'spinY', 'hover', 'wave', 'sway']) if (u[k]?.isObject3D) keep.add(u[k]);
+  for (const k of ['flicker', 'bubbles', 'twinkle', 'snowfall']) (u[k] || []).forEach((o) => keep.add(o));
   g.updateMatrixWorld(true);
   const inv = new THREE.Matrix4().copy(g.matrixWorld).invert();
   const buckets = new Map();
@@ -623,6 +624,8 @@ function mergeStill(g) {
     g.add(m);
   }
 }
+
+Object.assign(BUILDERS, XMAS_BUILDERS); // (0.29.6) đồ Giáng Sinh
 
 export function buildDecor(id) {
   const g = (BUILDERS[id] || BUILDERS.pot)();

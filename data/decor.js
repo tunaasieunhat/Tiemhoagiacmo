@@ -2,7 +2,8 @@
 //  ĐỒ TRANG TRÍ — đặt TỰ DO quanh nông trại, tiệm hoa, khu chợ (GĐ10)
 //  beauty : điểm xinh xắn (bạn bè thấy khi ghé thăm)
 //  size   : bán kính chỗ chiếm trên mặt đất (đơn vị 3D) — 2 món không được đè lên nhau
-//  event  : 'pumpkin' = đồ Lễ hội Bí Ngô (Halloween), chỉ BÁN trong Mùa Thu (mua rồi thì giữ mãi)
+//  event  : đồ sự kiện, chỉ BÁN trong thời gian của sự kiện (DECOR_EVENTS bên dưới, theo NGÀY THẬT) — mua rồi thì giữ mãi
+//  xmasBox: đồ chỉ có trong 🎄 Hộp Giáng Sinh (Vận May) — giá trị là bậc hiếm: uncommon | rare | legend
 //  luck   : đồ chỉ có ở 🍀 Vận May (không bán ở Chợ, mỗi món chỉ có 1 cái)
 //  weekly : quà sự kiện tuần (không bán ở Chợ)
 // =============================================================
@@ -31,6 +32,24 @@ export const DECOR = {
   web: { name: 'Cổng mạng nhện', icon: '🕸️', price: 900, level: 4, beauty: 5, size: 1.1, event: 'pumpkin' },
   pumpkinhouse: { name: 'Nhà bí ngô', icon: '🏚️', price: 2400, level: 5, beauty: 10, size: 1.35, event: 'pumpkin' },
 
+  // ---- 🎄 Giáng Sinh (0.29.6): bán ở Chợ 1/12–31/12 ----
+  xtree_small: { name: 'Cây thông nhỏ', icon: '🎄', price: 480, level: 1, beauty: 4, size: 0.6, event: 'xmas' },
+  snowman: { name: 'Người tuyết', icon: '⛄', price: 420, level: 1, beauty: 3, size: 0.55, event: 'xmas' },
+  giftpile: { name: 'Chồng hộp quà', icon: '🎁', price: 260, level: 1, beauty: 2, size: 0.55, event: 'xmas' },
+  candycane: { name: 'Cột kẹo gậy', icon: '🍭', price: 220, level: 1, beauty: 2, size: 0.4, event: 'xmas' },
+  wreath: { name: 'Vòng nguyệt quế có đèn', icon: '🎍', price: 380, level: 2, beauty: 3, size: 0.45, event: 'xmas' },
+  xlights: { name: 'Cổng đèn dây', icon: '💡', price: 900, level: 3, beauty: 5, size: 1.1, event: 'xmas' },
+  candles_xmas: { name: 'Vòng nến Giáng Sinh', icon: '🕯️', price: 320, level: 1, beauty: 2, size: 0.5, event: 'xmas' },
+  // ---- 🎄 chỉ có trong Hộp Giáng Sinh ----
+  xlantern: { name: 'Đèn ngôi sao xoay', icon: '🌟', price: 0, level: 1, beauty: 6, size: 0.5, xmasBox: 'uncommon' },
+  bellarch: { name: 'Cổng chuông bạc', icon: '🔔', price: 0, level: 1, beauty: 8, size: 1.1, xmasBox: 'uncommon' },
+  reindeer: { name: 'Tuần lộc mũi đỏ', icon: '🦌', price: 0, level: 1, beauty: 10, size: 0.8, xmasBox: 'rare' },
+  sleigh: { name: 'Xe trượt tuyết', icon: '🛷', price: 0, level: 1, beauty: 10, size: 1.0, xmasBox: 'rare' },
+  gingerhouse: { name: 'Nhà bánh gừng', icon: '🏠', price: 0, level: 1, beauty: 10, size: 0.9, xmasBox: 'rare' },
+  snowglobe: { name: 'Quả cầu tuyết khổng lồ', icon: '🔮', price: 0, level: 1, beauty: 12, size: 0.6, xmasBox: 'rare' },
+  xtree_big: { name: 'Cây thông Noel lớn', icon: '🎄', price: 0, level: 1, beauty: 18, size: 1.1, xmasBox: 'legend' },
+  santa_statue: { name: 'Tượng Ông Già Noel vẫy tay', icon: '🎅', price: 0, level: 1, beauty: 18, size: 0.6, xmasBox: 'legend' },
+
   // ---- 🍀 Vận May (GĐ15) ----
   clover: { name: 'Tượng cỏ bốn lá', icon: '🍀', price: 0, level: 1, beauty: 8, size: 0.6, luck: true },
   luckycat: { name: 'Mèo vẫy tay', icon: '🐱', price: 0, level: 1, beauty: 8, size: 0.55, luck: true },
@@ -47,7 +66,9 @@ export const DECOR = {
 
 // Sự kiện bán đồ theo mùa
 export const DECOR_EVENTS = {
-  pumpkin: { name: 'Lễ hội Bí Ngô', icon: '🎃', season: 'thu', desc: 'Đồ Halloween chỉ bán trong Mùa Thu. Mua rồi thì giữ mãi, đặt lúc nào cũng được.' },
+  // real: cửa sổ bán theo NGÀY THẬT (giờ Việt Nam), lặp lại mỗi năm. Đổi ngày ở đây là đủ.
+  pumpkin: { name: 'Lễ hội Bí Ngô', icon: '🎃', real: { from: [10, 1], to: [12, 31] }, desc: 'Đồ Halloween bán từ 1/10 tới hết 31/12. Mua rồi thì giữ mãi, đặt lúc nào cũng được.' },
+  xmas: { name: 'Giáng Sinh', icon: '🎄', real: { from: [12, 1], to: [12, 31] }, desc: 'Đồ Giáng Sinh bán từ 1/12 tới hết 31/12. Thêm nhiều món độc quyền trong 🎄 Hộp Giáng Sinh ở 🍀 Vận May.' },
 };
 
 // Luật đặt đồ tự do

@@ -5,6 +5,8 @@ import { rbox, sphere, cyl, cone, torus, at } from './primitives.js';
 import { mat } from './materials.js';
 
 const own = (color) => { const m = mat(color).clone(); return m; };
+/** (0.29.6) Sân nhà (tọa độ trong hệ của nhà, mặt tiền +z): rộng w, sâu d, tâm z = cz. Đổi ở đây để sân to/nhỏ hơn */
+export const HOME_YARD = { w: 11, d: 9.6, cz: 1.0 };
 const WOOD = '#a87a56', WOOD_D = '#7d5a40';
 
 export class HomeModel {
@@ -12,6 +14,25 @@ export class HomeModel {
     const g = new THREE.Group();
     this.root = g;
     this.mWall = own('#fff3e4'); this.mRoof = own('#f08a7e'); this.mDoor = own('#9a6a4c');
+    // (0.29.6) SÂN NHÀ RỘNG: bãi cỏ có viền đá, hàng rào cây thấp quanh sân (chừa cổng phía trước), lối đá, đèn sân, luống hoa
+    const Y = HOME_YARD;
+    const lawn = rbox(Y.w, 0.06, Y.d, '#a8dc8c', 0.3); lawn.position.set(0, 0.03, Y.cz); lawn.receiveShadow = true; g.add(lawn);
+    for (const [w, d, x, z] of [[Y.w + 0.3, 0.3, 0, Y.cz - Y.d / 2], [0.3, Y.d, -Y.w / 2, Y.cz], [0.3, Y.d, Y.w / 2, Y.cz]]) g.add(at(rbox(w, 0.12, d, '#d9cbb3', 0.05), x, 0.06, z)); // viền đá
+    const hedge = '#6fae5f', hedge2 = '#7fbf6c';
+    const front = Y.cz + Y.d / 2;
+    for (let x = -Y.w / 2; x <= Y.w / 2 + 0.01; x += 0.8) { if (Math.abs(x) < 1.0) continue; g.add(at(sphere(0.38, (Math.round(x * 10) % 2) ? hedge : hedge2, 7), x, 0.3, front)); } // hàng rào cây trước (chừa cổng)
+    for (let z = Y.cz - Y.d / 2; z <= front; z += 0.8) for (const x of [-Y.w / 2, Y.w / 2]) g.add(at(sphere(0.38, (Math.round(z * 10) % 2) ? hedge : hedge2, 7), x, 0.3, z));
+    for (const x of [-1.05, 1.05]) { g.add(at(cyl(0.12, 0.14, 1.1, '#e8dccb', 8), x, 0.55, front)); g.add(at(sphere(0.16, '#f6d36e', 8), x, 1.18, front)); } // cột cổng
+    for (let k = 0; k < 6; k++) { const s = cyl(0.32, 0.34, 0.05, k % 2 ? '#e6dccb' : '#efe4d6', 10); s.position.set((k % 2 ? 0.12 : -0.12), 0.05, 3.1 + k * ((front - 3.2) / 6)); s.receiveShadow = true; g.add(s); } // lối đá
+    this.yardLamps = [];
+    for (const [x, z] of [[-Y.w / 2 + 0.8, front - 0.6], [Y.w / 2 - 0.8, front - 0.6], [-Y.w / 2 + 0.8, Y.cz - Y.d / 2 + 0.8], [Y.w / 2 - 0.8, Y.cz - Y.d / 2 + 0.8]]) {
+      g.add(at(cyl(0.04, 0.05, 1.0, '#5a4a3a', 6), x, 0.5, z));
+      const b = sphere(0.12, new THREE.MeshBasicMaterial({ color: '#ffe3a0' }), 8); b.position.set(x, 1.08, z); g.add(b); this.yardLamps.push(b);
+    }
+    for (const [x, z, c] of [[-3.6, 2.6, '#ff8fb1'], [3.6, 2.6, '#ffd36e'], [-4.2, -1.8, '#c9a2ff'], [4.2, -1.8, '#8fd8ff']]) { // luống hoa góc sân
+      g.add(at(rbox(1.2, 0.18, 0.7, '#8a6446', 0.05), x, 0.09, z));
+      for (let i = 0; i < 5; i++) g.add(at(sphere(0.1, i % 2 ? c : '#ffffff', 6), x - 0.45 + i * 0.22, 0.3, z + (i % 2 ? 0.12 : -0.12)));
+    }
     // nền + bậc thềm
     g.add(at(rbox(5.4, 0.3, 4.6, '#e8dccb', 0.06), 0, 0.15, 0));
     g.add(at(rbox(1.6, 0.18, 0.7, '#d9ccb8', 0.05), 0, 0.09, 2.6));

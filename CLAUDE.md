@@ -230,6 +230,14 @@ docs/            KIEN_TRUC.md (kiến trúc + bảng dữ liệu), HUONG_DAN_SUP
   APK beta: `updater.checkNative` khi TEST_BUILD hỏi `ONLINE.betaReleaseApi` (tag ban-thu, số phiên bản lấy từ TÊN release, file `betaApkFile`) ⇒ banner không bắt buộc (`v.beta`).
   (0.29.5) `ONLINE.forceBetaUpdate` (mặc định true) ⇒ beta mới hơn = `app-update-required` (màn hình bắt buộc, chữ & tên file beta theo `v.beta`); xem thử bằng 🧪 › Khác (`v.preview` có nút đóng).
   Workflow android-test ghi ghi chú changelog (dòng '- ') vào release ban-thu để banner hiện được ghi chú.
+  (0.29.6) **Sự kiện theo NGÀY THẬT**: `src/systems/liveEvents.js` (`inWindow({from:[t,n],to:[t,n]})`, `daysLeft`, `windowText`, `setFakeDate` — beta giả lập, lưu `thgm:fakeDate`).
+  `DECOR_EVENTS[id].real` (Halloween 1/10–31/12, Giáng Sinh 1/12–31/12) ⇒ `decorSys.eventOpen`. Đồ trang trí `event: 'xmas'` (bán ở Chợ) và `xmasBox: bậc` (chỉ có trong hộp);
+  mô hình ở `src/models/xmasDecor.js` (`XMAS_BUILDERS`; userData mới `twinkle` / `snowfall` / `sway` chạy trong `decorView.update`, nhớ thêm vào `mergeStill` keep).
+  Vận May: `PACKS.xmas / xmasSeed` có `real` + `rewards` → `PACK_REWARDS` (kind xmasDecor | outfit | xmasSeed | coins), vé `TICKETS.xmas/xmasSeed.price` mua bằng `luck.buyTicket`.
+  Tủ đồ `src: 'xmas'` + `rarity` (hatKind santa/antlers/elf, top santa/xmas, bag sack, glasses snow trong character.js + avatar.js). Hoa `xmas: true` (+ `luck: true`):
+  poinsettia, xmasrose (`XMAS_FLOWER_IDS`; LUCK_FLOWER_IDS bỏ hoa xmas). Sân nhà `HOME_YARD` (models/home.js) + `inHomeYard` (world.js, bỏ cây cũ/rừng trong sân).
+  `src/render/ambient.js` (AmbientLife: hải âu, bướm, cá nhảy chỉ ngoài biển `onSea`, khói ống khói làng). Bản đồ `src/ui/mapPanel.js` (`data-act="map"`, `map-go`;
+  tọa độ xoay 45° theo camera `P(x,z)`; thanh trái chỉ còn 🗺️ + 🏪 cho phần đi tới; nút "Thử ngay" của tính năng bấm data-act ảo nên không cần nút trên thanh).
   (6) **Màn hình nhỏ**: khối CSS "(0.29) TỐI ƯU MÀN HÌNH NHỎ" cuối style.css (≤ 400px cao: chip nhỏ, cột nút cuộn được). Kiểm thêm khổ 640×360 và 568×320.
 - **Video quảng cáo bản mới** (0.28): `data/promo.js` (id, video/poster trong `public/promo/`, delaySeconds, newPlayers), `src/ui/promo.js`
   (`maybePromo(hud)` gọi trong sự kiện `refresh`, hiện 1 lần cho mỗi `id` — lưu `localStorage` khóa `thgm:promo`; đợi game rảnh: không có cảnh truyện/bảng/mini game;

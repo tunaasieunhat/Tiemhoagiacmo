@@ -17,6 +17,8 @@ import { ZONES } from '../render/world.js';
 import { GAME_VERSION } from '../version.js';
 import { newerVersion } from '../online/updater.js';
 import { PROMO } from '../../data/promo.js';
+import { setFakeDate, fakeDate, realToday } from '../systems/liveEvents.js';
+const FAKE_KEY = 'thgm:fakeDate'; // (0.29.6) ngày thật giả lập để thử sự kiện Giáng Sinh / Halloween
 
 const SEEN_KEY = 'thgm:betaSeen'; // phiên bản beta đã xem bảng "Có gì mới" trên máy này
 const lsGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
@@ -28,6 +30,8 @@ const PLACES = [
   ['farm', '🌾 Nông trại (quy hoạch mới)', () => [ZONES.farm.center.x, ZONES.farm.center.z + 3, 0.8]],
   ['bridge', '🌉 Cầu Mây', () => [VILLAGE.bridge.x, (VILLAGE.bridge.z0 + VILLAGE.bridge.z1) / 2, 1.3]],
   ['village', '🏘️ Làng Hoa (đảo riêng)', () => [VILLAGE.center.x, VILLAGE.center.z - 1, 0.95]],
+  ['home', '🏡 Sân nhà', () => [-7, -10.5, 1.0]],
+  ['sea', '🌊 Biển phía nam (hải âu, cá nhảy)', () => [8, 30, 0.6]],
   ['shop', '🏪 Tiệm hoa', () => [ZONES.shop.center.x, ZONES.shop.center.z + 3, 1.3]],
   ['market', '🧺 Khu Chợ', () => [ZONES.market.center.x, ZONES.market.center.z + 2, 1.1]],
   ['fun', '🎡 Khu Vui Chơi', () => [FUN.center[0], FUN.center[1], 0.9]],
@@ -46,6 +50,7 @@ export class BetaTools {
     // bản beta có bảng "Có gì mới" riêng ⇒ không tự bật video quảng cáo bản chính (vẫn xem được trong 🧪 › Khác)
     if (lsGet('thgm:promo') == null) lsSet('thgm:promo', PROMO.id);
     this.bootAt = performance.now();
+    { const d = lsGet(FAKE_KEY); if (d) setFakeDate(d); }
     this.game.emitter.on('refresh', () => this.maybeNotice());
   }
 
@@ -85,6 +90,7 @@ export class BetaTools {
     return `<div class="bt-card st-wide"><b>⚡ Thử nhanh</b><div class="bt-row">
       ${q('act', '📅 Lịch tháng', 'data-id="forecast"')}${q('act', '📜 Bảng cốt truyện', 'data-id="story-open"')}${q('goto', '🌉 Cầu Mây', 'data-id="bridge"')}
       ${q('goto', '🏘️ Làng (đảo riêng)', 'data-id="village"')}${q('goto', '🌾 Nông trại mới', 'data-id="farm"')}${q('act', '🔓 Danh sách tính năng', 'data-id="features"')}
+      ${q('act', '🗺️ Bản đồ mới', 'data-id="map"')}${q('xmas', '🎄 Thử Giáng Sinh (giả lập 5/12)')}${q('goto', '🏡 Sân nhà rộng', 'data-id="home"')}${q('goto', '🐦 Hải âu & cá nhảy', 'data-id="sea"')}
       ${q('newbie', '🐣 Chơi như người mới')}${q('tab', '🎉 Nhảy tới ngày lễ', 'data-id="time"')}</div>
       <p class="muted small">📱 Thử màn hình nhỏ: mở trên điện thoại xoay ngang, hoặc thu nhỏ cửa sổ trình duyệt máy tính (thấp dưới 400px).</p></div>${notes}`;
   }
@@ -115,6 +121,9 @@ export class BetaTools {
       <div class="bt-row"><button class="btn" data-bt="ff" data-h="1">+1 giờ</button><button class="btn" data-bt="ff" data-h="6">+6 giờ</button><button class="btn" data-bt="ff" data-h="24">+1 ngày</button><button class="btn" data-bt="skipdays" data-n="7">+7 ngày (tua nhanh)</button></div>
       <div class="bt-row">${HOURS.map((h) => `<button class="btn" data-bt="hour" data-h="${h}">${h}:00</button>`).join('')}</div>
       <div class="bt-row"><span class="small">Thời tiết hôm nay:</span><select data-bt="weather">${wx}</select></div></div>
+      <div class="bt-card st-wide"><b>🗓️ Giả lập NGÀY THẬT (sự kiện Halloween / Giáng Sinh tính theo ngày ngoài đời)</b>
+        <p class="small">Đang dùng: <b>${esc(realToday().text)}</b>${fakeDate() ? ' (giả lập)' : ' (ngày thật)'}</p>
+        <div class="bt-row">${[['', 'Ngày thật'], ['2026-12-05', '5/12 — đang Giáng Sinh'], ['2026-12-24', '24/12 — đêm Noel'], ['2026-10-31', '31/10 — Halloween'], ['2027-01-02', '2/1 — hết sự kiện']].map(([d, l]) => `<button class="btn ${(fakeDate() || '') === d ? 'primary' : ''}" data-bt="fakedate" data-d="${d}">${l}</button>`).join('')}</div></div>
       <div class="bt-card st-wide"><b>🎉 Nhảy tới ngày lễ</b><div class="bt-row">${fests}</div><p class="muted small">Nhảy ngày không mô phỏng phần thời gian bỏ qua (cây không lớn thêm). Muốn cây lớn theo thì dùng +giờ / +ngày.</p></div>`;
   }
 
@@ -158,6 +167,8 @@ export class BetaTools {
     const reopen = () => this.open();
     if (act === 'tab') { this.tab = b.dataset.id; reopen(); return; }
     if (act === 'open-tools') { this.open('new'); return; }
+    if (act === 'xmas') { setFakeDate('2026-12-05'); lsSet(FAKE_KEY, '2026-12-05'); hud.closeModal(); hud.toast('🎄 Giả lập ngày thật 5/12: Hộp Giáng Sinh ở 🍀 Vận May, đồ Giáng Sinh ở 🧺 Chợ › Trang trí. Bỏ giả lập: 🧪 › Lịch & giờ', 'good'); setTimeout(() => { const x = document.createElement('button'); x.dataset.act = 'luck'; hud.root.appendChild(x); x.click(); x.remove(); }, 60); return; }
+    if (act === 'fakedate') { const d = b.dataset.d || ''; setFakeDate(d || null); lsSet(FAKE_KEY, d); g.emitter.emit('refresh'); g.emitter.emit('luck'); hud.toast(`🗓️ Ngày thật giả lập: ${realToday().text}`, 'good'); reopen(); return; }
     if (act === 'force') { hud.closeModal(); const v = GAME_VERSION.split('.').map(Number); hud.showForceUpdate({ beta: true, preview: true, version: `${v[0]}.${v[1]}.${v[2] + 1}`, notes: CHANGELOG[0]?.notes || [], apkUrl: '' }); return; }
     if (act === 'notice') { lsSet(SEEN_KEY, ''); this.noticed = false; this.bootAt = 0; hud.closeModal(); this.maybeNotice(); return; }
     if (act === 'act') { hud.closeModal(); setTimeout(() => { const x = document.createElement('button'); x.dataset.act = b.dataset.id; hud.root.appendChild(x); x.click(); x.remove(); }, 30); return; }

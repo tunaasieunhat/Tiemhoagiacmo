@@ -58,6 +58,18 @@ export function flowerSVG(id, variant, x, y, s) {
     for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; p += `<circle cx="${x + Math.cos(a) * s * 0.3}" cy="${y + Math.sin(a) * s * 0.3}" r="${s * 0.09}" fill="${c.center || '#f2b33d'}"/>`; }
     return p;
   }
+  if (shape === 'poinsettia') { // (0.29.6) trạng nguyên: lá bắc nhọn hình sao 2 tầng + nhụy vàng
+    let p = '';
+    for (let r = 0; r < 2; r++) for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2 + r * 0.52, L = s * (1.05 - r * 0.4), cx = x + Math.cos(a) * L * 0.5, cy = y + Math.sin(a) * L * 0.5; p += `<ellipse cx="${cx}" cy="${cy}" rx="${L * 0.5}" ry="${s * 0.18}" transform="rotate(${(a * 180) / Math.PI} ${cx} ${cy})" fill="${r ? c.petalDark : c.petal}"/>`; }
+    for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; p += `<circle cx="${x + Math.cos(a) * s * 0.12}" cy="${y + Math.sin(a) * s * 0.12}" r="${s * 0.08}" fill="${c.center || '#f2c14e'}"/>`; }
+    return p;
+  }
+  if (shape === 'xmasrose') { // (0.29.6) hồng tuyết: 5 cánh tròn to + chùm nhụy vàng
+    let p = '';
+    for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2 - Math.PI / 2; p += `<circle cx="${x + Math.cos(a) * s * 0.5}" cy="${y + Math.sin(a) * s * 0.5}" r="${s * 0.46}" fill="${i % 2 ? c.petal : c.petalDark}" stroke="${c.petalDark}" stroke-width=".8"/>`; }
+    for (let i = 0; i < 9; i++) { const a = i * 2.4, r = Math.sqrt(i / 9) * s * 0.28; p += `<circle cx="${x + Math.cos(a) * r}" cy="${y + Math.sin(a) * r}" r="${s * 0.07}" fill="${c.center || '#f2d34e'}"/>`; }
+    return p + `<circle cx="${x}" cy="${y}" r="${s * 0.09}" fill="#9cc870"/>`;
+  }
   if (shape === 'peony') { // mẫu đơn: hoa to, nhiều lớp cánh tròn
     let p = `<circle cx="${x}" cy="${y}" r="${s * 1.0}" fill="${c.petal}"/>`;
     for (let i = 0; i < 7; i++) { const a = (i / 7) * Math.PI * 2; p += `<circle cx="${x + Math.cos(a) * s * 0.55}" cy="${y + Math.sin(a) * s * 0.55}" r="${s * 0.38}" fill="${c.petal}" stroke="${c.petalDark}" stroke-width=".8"/>`; }

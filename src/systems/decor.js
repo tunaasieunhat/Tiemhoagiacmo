@@ -1,5 +1,6 @@
 // Đặt đồ trang trí tự do (GĐ10) — LOGIC THUẦN (không dùng three/DOM).
 // Món đã đặt: { u: mã riêng, id: loại đồ, x, z: vị trí, r: góc xoay (độ) }
+import { inWindow } from './liveEvents.js';
 import { DECOR, DECOR_RULES, DECOR_EVENTS, LEGACY_SLOTS } from '../../data/decor.js';
 
 export const sizeOf = (id) => DECOR[id]?.size ?? 0.6;
@@ -57,10 +58,12 @@ export function findFreeSpot(placed, id, x, z, map, ignoreUid = null) {
 
 export const beautyOf = (placed = []) => placed.reduce((a, p) => a + (DECOR[p.id]?.beauty || 0), 0);
 
-/** Đồ sự kiện có đang được bán không (theo mùa hiện tại) */
+/** Đồ sự kiện có đang được bán không: theo NGÀY THẬT nếu sự kiện có `real` (0.29.6), không thì theo mùa trong game */
 export function eventOpen(eventId, seasonId) {
   const ev = DECOR_EVENTS[eventId];
-  return !ev || ev.season === seasonId;
+  if (!ev) return true;
+  if (ev.real) return inWindow(ev.real);
+  return ev.season === seasonId;
 }
 
 /** Chuyển kiểu cũ { slotId: decorId } sang danh sách đặt tự do */

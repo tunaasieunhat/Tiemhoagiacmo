@@ -87,7 +87,7 @@ export function buildPlant(flowerId, stage, { wilted = false, dead = false, vari
   }
 
   // từ giai đoạn 2 trở đi: thân + lá + nụ/hoa
-  const h = { rose: 0.75, tulip: 0.7, sunflower: 1.15, daisy: 0.6, lavender: 0.55, hydrangea: 0.5, cosmos: 0.7, carnation: 0.62, marigold: 0.45, lily: 1.0, peony: 0.58, orchid: 0.18, blossomtree: 0.9, crystal: 0.72, firefly: 0.78, prism: 0.7, wisp: 0.66, snowbell: 0.62 }[def.model] ?? 0.8;
+  const h = { rose: 0.75, tulip: 0.7, sunflower: 1.15, daisy: 0.6, lavender: 0.55, hydrangea: 0.5, cosmos: 0.7, carnation: 0.62, marigold: 0.45, lily: 1.0, peony: 0.58, orchid: 0.18, blossomtree: 0.9, crystal: 0.72, firefly: 0.78, prism: 0.7, wisp: 0.66, snowbell: 0.62, poinsettia: 0.55, xmasrose: 0.42 }[def.model] ?? 0.8;
   const H = stage === 2 ? h * 0.8 : h;
   const r = def.model === 'sunflower' ? 0.055 : 0.04;
   sway.add(stem(H, C.stem, r));
@@ -159,6 +159,10 @@ export function buildPlant(flowerId, stage, { wilted = false, dead = false, vari
     buildOrchid(head, sway, C, H);
   } else if (def.model === 'blossomtree') {
     buildBlossomTree(head, sway, C, H);
+  } else if (def.model === 'poinsettia') {
+    buildPoinsettia(head, sway, C, H);
+  } else if (def.model === 'xmasrose') {
+    buildXmasRose(head, sway, C, H);
   } else if (def.luck) {
     const fx = buildLuckHead(def.model, head, C);
     if (!dead) root.userData.fx = fx;
@@ -189,7 +193,7 @@ export function buildPlant(flowerId, stage, { wilted = false, dead = false, vari
     head.rotation.z = 0.7;
   }
   // gộp khối (cây Vận May có hiệu ứng động riêng ⇒ để nguyên)
-  if (!def.luck) compactInto(sway, []);
+  if (!def.luck || def.xmas) compactInto(sway, []);
   return root;
 }
 
@@ -377,6 +381,38 @@ function buildCosmos(head, sway, C, H) {
 }
 
 /** Cẩm chướng: bông xù nhiều lớp cánh viền răng cưa */
+/** (0.29.6) Trạng Nguyên: tán lá bắc màu xếp hình sao 2 tầng, nụ vàng nhỏ ở giữa, lá xanh đậm bên dưới */
+function buildPoinsettia(head, sway, C, H) {
+  for (let i = 0; i < 6; i++) { const lf = leaf(C.leaf, 0.26, i * 1.05 + 0.3, 1.25, H * 0.55); sway.add(lf); }
+  for (let ring = 0; ring < 2; ring++) {
+    const n = ring ? 6 : 7;
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + ring * 0.45;
+      const b = sphere(0.1, ring ? C.petalDark : C.petal, 7);
+      b.scale.set(1.9 - ring * 0.5, 0.18, 0.62);
+      b.position.set(Math.cos(a) * (0.17 - ring * 0.07), 0.06 + ring * 0.04, Math.sin(a) * (0.17 - ring * 0.07));
+      b.rotation.set(0, -a, 0.18 + ring * 0.2);
+      head.add(b);
+    }
+  }
+  for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; head.add(at(sphere(0.022, C.center, 5), Math.cos(a) * 0.035, 0.12, Math.sin(a) * 0.035)); }
+  head.add(at(sphere(0.025, '#7cc27f', 5), 0, 0.13, 0));
+}
+/** (0.29.6) Hồng Tuyết (hellebore): bông 5 cánh to hơi cúp xuống, chùm nhụy vàng dày, lá xẻ thùy */
+function buildXmasRose(head, sway, C, H) {
+  for (let i = 0; i < 5; i++) { const lf = leaf(C.leaf, 0.22, i * 1.26, 1.1, 0.06); lf.scale.x = 0.7; sway.add(lf); }
+  head.rotation.z = 0.35; // hoa hơi cúi
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * Math.PI * 2;
+    const p = sphere(0.1, i % 2 ? C.petal : C.petalDark, 8);
+    p.scale.set(1.05, 0.3, 0.9); p.position.set(Math.cos(a) * 0.11, 0.06, Math.sin(a) * 0.11); p.rotation.set(0, -a, 0.45);
+    head.add(p);
+    head.add(at(sphere(0.02, mixColor(C.petalDark, '#c96a8a', 0.3), 5), Math.cos(a) * 0.08, 0.09, Math.sin(a) * 0.08)); // chấm gân cánh
+  }
+  for (let i = 0; i < 12; i++) { const a = i * 2.4, r = 0.02 + (i % 3) * 0.012; head.add(at(sphere(0.016, C.center, 5), Math.cos(a) * r, 0.1 + (i % 2) * 0.012, Math.sin(a) * r)); }
+  head.add(at(sphere(0.03, '#9cc870', 6), 0, 0.1, 0));
+}
+
 function buildCarnation(head, C) {
   head.add(at(cyl(0.05, 0.07, 0.12, C.leaf, 8), 0, 0.02, 0)); // đài hoa
   for (let ring = 0; ring < 3; ring++) {

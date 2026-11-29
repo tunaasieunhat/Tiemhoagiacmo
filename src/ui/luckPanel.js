@@ -1,4 +1,5 @@
 // 🍀 Bảng Vận May (GĐ15): mở gói, tỉ lệ công khai, đổi mảnh, lịch sử
+import { windowText, daysLeft } from '../systems/liveEvents.js';
 import { PACKS, TIERS, TICKETS, TICKET_SOURCES, SHARD_SHOP, LUCK_RULES, DUP_SHARDS } from '../../data/luck.js';
 import { FLOWERS, LUCK_FLOWER_IDS } from '../../data/flowers.js';
 import { DECOR } from '../../data/decor.js';
@@ -28,7 +29,7 @@ export class LuckPanel {
 
   open(tab = null) {
     if (tab) this.tab = tab;
-    if (this.save.player.level < LUCK_RULES.unlockLevel) { this.game.toast(`🍀 Vận May mở ở cấp ${LUCK_RULES.unlockLevel}`, 'warn'); return; }
+    if (!this.game.featureOpen('luck')) { this.game.toast(`🍀 Vận May mở ở cấp ${this.game.featureLevel('luck')}`, 'warn'); return; }
     this.render();
   }
 
@@ -37,6 +38,7 @@ export class LuckPanel {
     const head = `<div class="lk-wallet">
       <span title="${esc(TICKETS.luck.name)}">${TICKETS.luck.icon} <b>${l.tickets.luck || 0}</b></span>
       <span title="${esc(TICKETS.gold.name)}">${TICKETS.gold.icon} <b>${l.tickets.gold || 0}</b></span>
+      ${['xmas', 'xmasSeed'].filter((t) => (l.tickets[t] || 0) > 0 || luck.packLive(t)).map((t) => `<span title="${esc(TICKETS[t].name)}">${TICKETS[t].icon} <b>${l.tickets[t] || 0}</b></span>`).join('')}
       <span title="${esc(TICKETS.shard.name)}">${TICKETS.shard.icon} <b>${l.shards || 0}</b></span>
       <span>💰 <b>${this.save.player.coins.toLocaleString('vi-VN')}</b></span></div>`;
     const tabs = `<div class="mk-tabs" role="tablist">${TABS.map((t) => `<button class="${t.id === this.tab ? 'on' : ''}" data-lk="tab" data-id="${t.id}" role="tab">${t.label}</button>`).join('')}</div>`;
@@ -48,7 +50,8 @@ export class LuckPanel {
     const s = this.save, l = s.luck;
     const card = (id) => {
       const P = PACKS[id];
-      const locked = s.player.level < P.level;
+      const live = luck.packLive(id);
+      const locked = s.player.level < P.level || !live;
       const left = luck.pityLeft(s, id);
       const pityTier = TIERS[P.pity.tier];
       const tk = Object.entries(P.cost).map(([t, n]) => `${n} ${TICKETS[t].icon}`).join(' ');
@@ -59,17 +62,20 @@ export class LuckPanel {
         <div class="lk-info">
           <b>${esc(P.name)}</b>
           <small>${esc(P.desc)}</small>
-          ${locked ? `<small class="bad">🔒 Mở ở cấp ${P.level}</small>` : `<small class="lk-pity">🛡️ Bảo hiểm: còn <b>${left}</b> lần nữa chắc chắn ra <b style="color:${pityTier.color}">${esc(pityTier.name)}</b></small>
+          ${!live ? `<small class="bad">📅 Chỉ mở ${windowText(P.real)} (ngày thật)</small>` : locked ? `<small class="bad">🔒 Mở ở cấp ${P.level}</small>` : `<small class="lk-pity">🛡️ Bảo hiểm: còn <b>${left}</b> lần nữa chắc chắn ra <b style="color:${pityTier.color}">${esc(pityTier.name)}</b></small>
             <div class="track sm"><i style="width:${Math.round(((P.pity.every - left) / P.pity.every) * 100)}%;background:${pityTier.color}"></i></div>`}
         </div>
         ${locked ? '' : `<div class="lk-buy">
-          <button class="btn primary ${hasTk ? '' : 'disabled'}" data-lk="open" data-id="${id}" data-pay="ticket">Mở bằng ${tk}</button>
+          <button class="btn primary ${hasTk ? '' : 'disabled'}" data-lk="open" data-id="${id}" data-pay="ticket">Mở bằng ${tk}${P.real ? ` (có ${Object.keys(P.cost).map((t) => l.tickets[t] || 0)[0]})` : ''}</button>
+          ${P.real ? Object.keys(P.cost).map((t) => `<button class="btn ${s.player.coins >= TICKETS[t].price ? '' : 'disabled'}" data-lk="buytk" data-id="${t}">🛒 Mua 1 ${TICKETS[t].icon} ${TICKETS[t].price.toLocaleString('vi-VN')} 💰</button>`).join('') : ''}
           <button class="btn ${hasCoins ? '' : 'disabled'}" data-lk="open" data-id="${id}" data-pay="coins">Mở bằng ${P.coins.toLocaleString('vi-VN')} 💰</button>
         </div>`}
       </div>`;
     };
     const src = TICKET_SOURCES;
-    return `${card('normal')}${card('gold')}
+    const xmasLive = luck.packLive('xmas');
+    const xmas = `<h3 class="lk-ev">🎄 Giáng Sinh ${xmasLive ? `<span class="tag-open">Đang mở! còn ${daysLeft(PACKS.xmas.real) + 1} ngày</span>` : `<small class="muted">· mở ${windowText(PACKS.xmas.real)}</small>`}</h3>${card('xmas')}${card('xmasSeed')}`;
+    return `${xmasLive ? xmas : ''}${card('normal')}${card('gold')}${xmasLive ? '' : xmas}
       <details class="lk-how"><summary>🎟️ Cách kiếm vé (đều trong game, không mua bằng tiền thật)</summary>
         <ul>
           <li>Mỗi ngày vào game: +${src.daily.luck} 🎟️</li>
@@ -126,6 +132,7 @@ export class LuckPanel {
     if (act === 'odds') { this.oddsPack = el.dataset.id; this.render(); return; }
     if (act === 'ex') { this.game.exchangeShards(el.dataset.what, el.dataset.id); this.render(); return; }
     if (act === 'again') { this.tab = 'open'; this.render(); return; }
+    if (act === 'buytk') { const r = luck.buyTicket(this.save, el.dataset.id); this.game.toast(r.msg, r.ok ? 'good' : 'warn'); if (r.ok) { this.game.saveMgr?.markDirty(); this.game.emitter.emit('refresh'); } this.render(); return; }
     if (act === 'open') {
       if (el.classList.contains('disabled')) {
         const chk = luck.canOpen(this.save, el.dataset.id, el.dataset.pay);
@@ -153,7 +160,8 @@ export class LuckPanel {
       const extra = [];
       if (rw.early) extra.push(`🔓 Mở khóa sớm (bình thường cần cấp ${rw.early})`);
       if (rw.isNew) extra.push('✨ Lần đầu có cây này! Đã ghi vào Sổ tay');
-      if (rw.exclusive) extra.push('🍀 Đồ độc quyền Vận May — vào 🎨 Trang trí để đặt');
+      if (rw.exclusive) extra.push(rw.xmas ? '🎄 Đồ độc quyền Giáng Sinh — vào 🎨 Trang trí để đặt' : '🍀 Đồ độc quyền Vận May — vào 🎨 Trang trí để đặt');
+      if (rw.type === 'outfit') extra.push('🎀 Vào Phong cách › Tủ đồ để mặc');
       if (rw.type === 'dup') extra.push(`Trùng đồ → đổi thành <b>${res.dupShards} 🧩</b>`);
       if (res.forced) extra.push('🛡️ Bảo hiểm kích hoạt!');
       const l = this.save.luck;
