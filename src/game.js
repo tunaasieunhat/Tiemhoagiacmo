@@ -41,6 +41,7 @@ import { VILLAGE, HOUSES } from '../data/village.js';
 import * as relations from './systems/relations.js';
 import * as favors from './systems/favors.js';
 import { desiredState } from './systems/village.js';
+import * as unlockSys from './systems/unlocks.js';
 import { submitContest } from './online/ranking.js';
 import { PAPERS as WRAP_PAPERS, RIBBONS as WRAP_RIBBONS } from '../data/wrapping.js';
 import * as farming from './systems/farming.js';
@@ -703,7 +704,7 @@ export class Game {
   /** (0.32) 👪 Đời sống làng: sang ngày mới thì chuyện làng xảy ra, quyết định mới, quà học trò */
   lifeTick() {
     const s = this.save;
-    if (this.visit || this.cine || s.player.level < LIFE_RULES.minLevel) return;
+    if (this.visit || this.cine || !this.featureOpen('life')) return;
     const day = dayOf(this.now);
     if (this.lifeDay === day) return;
     this.lifeDay = day;
@@ -2064,7 +2065,7 @@ export class Game {
       level: s.player.level, villagers: known, birthday: known.find((id) => relations.isBirthday(id, day)) || null,
       has: { orders: s.player.level >= 5, fishing: story.has(s, 'co_fish'), huong: story.has(s, 'hg_kept'), party: this.partyOpen(), branch: branchSys.openCount(s) > 0, story: trig.length > 0 },
     });
-    if (made && s.player.level >= 2) {
+    if (made && this.featureOpen('manage')) {
       const wd = planSys.weekdayOf(day);
       setTimeout(() => this.toast(`🗓️ ${wd.name} · ${wd.icon} ${wd.theme}: ${wd.desc} Kế hoạch hôm nay đã sẵn sàng!`, 'info'), 2200);
       this.emitter.emit('manage');
@@ -2363,6 +2364,10 @@ export class Game {
     const h = this.clock?.hourFloat ?? 12;
     this.funPark.sync({ open: this.funOpen(), hours: funSys.isOpenHour(h), festival: this.isFestivalAt(this.now) });
   }
+  /** (0.29) Tính năng đã mở chưa (data/unlocks.js) — save cũ giữ mọi tính năng đã có */
+  featureOpen(id) { const f = unlockSys.featureOf(id); return !f || unlockSys.isOpen(this.save, f, (x) => story.has(this.save, x)); }
+  featureLevel(id) { return unlockSys.featureOf(id)?.level || 1; }
+
   tapFun(pick) {
     if (!this.funOpen()) {
       const t = !pick.nav && story.triggers(this.save, {}).find((x) => x.scene === 'f1_gate');
@@ -2906,7 +2911,7 @@ export class Game {
       if (c.decayed && !this.visit) this.toast(`${ISLANDS[c.id].icon} ${ISLANDS[c.id].name} vắng dần vì lâu không nhận hàng (−${c.decayed} phát triển). Xem 📈 › Quần đảo`, 'warn');
     }
     this.syncFun(); // (GĐ26) Khu Vui Chơi: mở cửa / lễ hội tối Thứ Bảy
-    if (!this.visit && passSys.canCheckin(this.save) && this.checkinNote !== passSys.vnDate() && this.save.player.level >= 2) {
+    if (!this.visit && passSys.canCheckin(this.save) && this.checkinNote !== passSys.vnDate() && this.featureOpen('manage')) {
       this.checkinNote = passSys.vnDate();
       setTimeout(() => this.toast('📅 Hôm nay chưa điểm danh! Vào 🗓️ › 📖 Sổ mùa để nhận quà', 'info'), 3500);
       this.emitter.emit('manage');
@@ -2990,7 +2995,7 @@ export class Game {
     if (!rw) return null;
     this.saveMgr.markDirty();
     this.emitter.emit('luck');
-    this.toast(`🍀 Quà hằng ngày: +${rw.luck} 🎟️ vé may mắn! ${this.save.player.level >= 2 ? 'Bấm 🍀 để mở gói' : 'Vận May mở khi đạt cấp 2'}`, 'good');
+    this.toast(`🍀 Quà hằng ngày: +${rw.luck} 🎟️ vé may mắn! ${this.featureOpen('luck') ? 'Bấm 🍀 để mở gói' : `Vận May mở khi đạt cấp ${this.featureLevel('luck')}`}`, 'good');
     return rw;
   }
 

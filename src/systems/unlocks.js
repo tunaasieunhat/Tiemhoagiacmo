@@ -3,13 +3,19 @@
 import { FEATURES } from '../../data/unlocks.js';
 
 export const featureOf = (id) => FEATURES.find((f) => f.id === id);
-export const isOpen = (save, f, has = () => true) => (save.player?.level || 1) >= f.level && (!f.flag || has(f.flag));
+export const isOpen = (save, f, has = () => true) => (!f.flag || has(f.flag)) && ((save.player?.level || 1) >= f.level || !!save.feat?.keep?.[f.id]);
 
 export function F(save, has) {
   if (!save.feat) {
-    save.feat = { seen: {} };
-    for (const f of FEATURES) if (isOpen(save, f, has)) save.feat.seen[f.id] = 1;
+    save.feat = { seen: {}, keep: {} };
+    // save đã chơi trước bản 0.29 (khi mọi nút đều hiện sẵn): giữ nguyên mọi tính năng, không khóa lại
+    const old = (save.player?.level || 1) > 1 || (save.player?.xp || 0) > 0;
+    for (const f of FEATURES) {
+      if (old && !f.flag) save.feat.keep[f.id] = 1;
+      if (isOpen(save, f, has)) save.feat.seen[f.id] = 1;
+    }
   }
+  save.feat.keep = save.feat.keep || {};
   save.feat.seen = save.feat.seen || {};
   return save.feat;
 }

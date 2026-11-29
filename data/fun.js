@@ -70,7 +70,7 @@ export const FUN_RULES = {
   saturdayMult: 2,               // tối Thứ Bảy (18–22h): lễ hội, khách đông gấp đôi
   shelfMax: 40,
   quickStars: 1,                 // "Làm nhanh" (không chơi mini game) = 1⭐
-  storyNeed: { level: 6 },       // mở cốt truyện Khu Vui Chơi
+  storyNeed: { level: 14 },       // mở cốt truyện Khu Vui Chơi
   repairCost: 3000,              // góp tiền sửa đu quay (chương 1)
 };
 

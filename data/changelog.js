@@ -4,6 +4,13 @@
 // =============================================================
 export const CHANGELOG = [
   {
+    version: '0.29.2',
+    notes: [
+      '🔓 Giãn mốc mở tính năng cho người mới (mỗi tính năng cách nhau ~2 cấp): Vận May cấp 3 · Sổ quản lý 5 · Trang trí 7 · Nhà Lai Tạo 9 · Bạn bè 11 · Đời sống làng 13 · Khu Vui Chơi 14 · Xếp hạng 15 · Phong cách 17 · Vườn ươm 19 · Chợ & Quần đảo 21',
+      '💾 Ai đã chơi từ trước vẫn giữ nguyên mọi tính năng đang có',
+    ],
+  },
+  {
     version: '0.29.1',
     notes: [
       '📅 Lịch 365 ngày như ngoài đời: 12 tháng, thứ trong tuần thật, mùa theo tháng (Xuân T2–T4, Hạ T5–T7, Thu T8–T10, Đông T11–T1). Lễ đúng ngày: 1/1, Tết Nguyên Đán, 14/2, 8/3, 30/4, 1/6, Trung thu, 20/10, Halloween, 20/11, Giáng sinh; cuối tuần từ tháng 9 là mùa cưới',

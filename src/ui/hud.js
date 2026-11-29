@@ -546,7 +546,7 @@ export class Hud {
     if (!b) return;
     const s = this.game.save;
     const t = s.luck?.tickets || {};
-    const n = s.player.level >= 2 ? (t.luck || 0) + (s.player.level >= 4 ? t.gold || 0 : 0) : 0;
+    const n = this.game.featureOpen('luck') ? (t.luck || 0) + (s.player.level >= 4 ? t.gold || 0 : 0) : 0;
     b.classList.toggle('hidden', !n);
     b.textContent = n > 9 ? '9+' : n;
   }

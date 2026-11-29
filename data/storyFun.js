@@ -16,7 +16,7 @@ const GATE = [14.6, 1.8, -16.4], WHEEL = [27.2, 1.8, -25.6], CENTER = [24, 1.8, 
 
 export const FUN_CHAPTERS = [
   {
-    id: 'f1', arc: 'fun', n: 1, title: 'Đu quay đứng yên', need: { level: 6 },
+    id: 'f1', arc: 'fun', n: 1, title: 'Đu quay đứng yên', need: { level: 14 },
     intro: 'Ở mũi đông bắc có một vòng đu quay sơn hồng đứng yên đã nhiều năm. Hôm nay có tiếng búa gõ ở đó.',
     steps: [
       { goal: 'Hỏi Ông Ba về khu vui chơi bỏ dở', triggers: [{ scene: 'f1_ba', via: 'villager', who: 'ong_ba', label: 'Khu vui chơi bỏ dở' }] },

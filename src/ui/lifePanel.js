@@ -39,7 +39,7 @@ export class LifePanel {
     lifeSys.L(s);
     const pend = lifeSys.pendingDilemmas(s, this.day).length;
     const tabs = `<div class="mk-tabs" role="tablist">${TABS.map((t) => `<button class="${t.id === this.tab ? 'on' : ''}" data-lf="tab" data-id="${t.id}" role="tab">${t.label}${t.id === 'dil' && pend ? ' <span class="pill">!</span>' : ''}</button>`).join('')}</div>`;
-    const lock = s.player.level < LIFE_RULES.minLevel ? `<p class="note warn">🔒 Đời sống làng mở ở cấp ${LIFE_RULES.minLevel}.</p>` : '';
+    const lock = !this.game.featureOpen('life') ? `<p class="note warn">🔒 Đời sống làng mở ở cấp ${this.game.featureLevel('life')}.</p>` : '';
     const body = lock || { news: () => this.news(), dil: () => this.dilemmas(), app: () => this.apprentice() }[this.tab]();
     this.hud.openModal('life', `<h2>👪 Đời sống làng</h2>${tabs}<div class="mk-body lf-body">${body}</div>`, 'wide');
     if (keep) { const box = this.hud.scrollBox(); if (box) box.scrollTop = top; }

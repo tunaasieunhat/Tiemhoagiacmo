@@ -42,8 +42,8 @@ export class LabPanel {
   render() {
     const s = this.save;
     let body;
-    if (s.player.level < BREEDING.unlockLevel) {
-      body = `<div class="empty-shop">🔒<p>Nhà Lai Tạo mở khi bạn đạt cấp ${BREEDING.unlockLevel}.</p></div>`;
+    if (!this.game.featureOpen('lab')) {
+      body = `<div class="empty-shop">🔒<p>Nhà Lai Tạo mở khi bạn đạt cấp ${this.game.featureLevel('lab')}.</p></div>`;
     } else if (s.lab.slot) body = this.runningHtml();
     else body = this.pickHtml();
     this.hud.openModal('lab', `

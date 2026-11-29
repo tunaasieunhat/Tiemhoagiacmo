@@ -49,7 +49,6 @@ export function unlocksAt(lv) {
   Object.values(RIBBONS).forEach((w) => { if ((w.unlockLevel || 1) === lv) list.push(`🎀 ${w.name}`); });
   Object.values(UPGRADES).forEach((u) => u.tiers.forEach((t) => { if (t.level === lv) list.push(`${u.icon} ${t.name}`); }));
   PLOT_UNLOCKS.forEach((pl, i) => { if (pl.level === lv) list.push(`🗺️ Lô đất số ${i + 2}`); });
-  if (lv === BREEDING.unlockLevel) list.push('🧬 Nhà Lai Tạo');
   return list;
 }
 
