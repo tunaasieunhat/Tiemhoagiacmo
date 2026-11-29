@@ -4,6 +4,18 @@
 // =============================================================
 export const CHANGELOG = [
   {
+    version: '0.29.1',
+    notes: [
+      '📅 Lịch 365 ngày như ngoài đời: 12 tháng, thứ trong tuần thật, mùa theo tháng (Xuân T2–T4, Hạ T5–T7, Thu T8–T10, Đông T11–T1). Lễ đúng ngày: 1/1, Tết Nguyên Đán, 14/2, 8/3, 30/4, 1/6, Trung thu, 20/10, Halloween, 20/11, Giáng sinh; cuối tuần từ tháng 9 là mùa cưới',
+      '🗓️ Bảng Lịch & Dự báo có lịch tháng: ngày lễ, sinh nhật dân làng đã quen. Sinh nhật mỗi người là một ngày cụ thể trong năm',
+      '📜 Khung cốt truyện nhỏ ở góc trên: biết ngay mình đang ở chương nào và cần làm gì. Bấm 📍 để chỉ đường, ⇄ để đổi mạch truyện, bấm vào khung để xem lại cốt truyện',
+      '🌉 Làng Hoa thành đảo riêng phía nam, nối với đảo chính bằng Cầu Mây — cầu dây văng có trụ tháp và đèn hai đầu',
+      '🌾 Nông trại quy hoạch lại: đất của dân làng xếp ngay ngắn quanh hàng rào (Thầy Duy bên trái, Cô Ngân bên phải, Bà Tư & Ông Ba phía dưới), chừa chỗ để sau này mở thêm đất',
+      '🔓 Tính năng mở dần theo cấp cho dễ làm quen: mỗi lần mở có bảng giới thiệu kèm video ngắn và nút "Thử ngay". Xem lại trong ⚙️ › Các tính năng',
+      '📱 Gọn hơn trên điện thoại màn hình nhỏ: chữ & nút trên cùng nhỏ lại, cột nút bên trái cuộn được, không còn tràn xuống thanh công cụ',
+    ],
+  },
+  {
     version: '0.28.0',
     notes: [
       '🎬 Video giới thiệu bản mới hiện 1 lần khi vào game (bấm ✕ để đóng) — xem lại trong ⚙️ Cài đặt',

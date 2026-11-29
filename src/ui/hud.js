@@ -70,8 +70,11 @@ import { fishArt, itemArt, seedArt } from './art.js';
 import { CG_TEXT } from '../../data/story.js';
 import { FISH, FISH_RULES, FISH_SPOTS, BAITS, RODS, GEAR } from '../../data/fishing.js';
 import * as storySys from '../systems/story.js';
-import { STORY_RULES, BUDS } from '../../data/story.js';
+import { STORY_RULES, BUDS, ARCS } from '../../data/story.js';
 import { openPromo, maybePromo } from './promo.js';
+import * as unlockSys from '../systems/unlocks.js';
+import { UNLOCK_RULES, FEATURES } from '../../data/unlocks.js';
+const FEATURES_ALL = () => [...FEATURES].sort((a, b) => a.level - b.level);
 
 const TOOLS = [
   { id: 'hand', icon: '✋', label: 'Xem' },
@@ -149,7 +152,8 @@ export class Hud {
     em.on('story', () => this.updateStoryBadge());
     // đang hiện bảng khác (vd vừa lên cấp nhờ XP của chương) thì đợi đóng bảng đó rồi mới hiện "Hết chương"
     em.on('story-chapter', (e) => { if (this.modal) this.afterClose = () => this.showChapterDone(e); else this.showChapterDone(e); });
-    em.on('refresh', () => { this.maybeAutoStory(); maybePromo(this); });
+    em.on('refresh', () => { this.maybeAutoStory(); maybePromo(this); this.updateStoryTrack(); this.updateFeatures(); });
+    em.on('levelup', () => { this.featWaitUntil = performance.now() + UNLOCK_RULES.delaySeconds * 1000; this.updateFeatures(true); });
     em.on('buds', () => this.openBuds());
     // GĐ22: câu cá
     this.fishing = new FishingUI(this);
@@ -201,10 +205,15 @@ export class Hud {
           <span class="cinfo"><b class="ctime">06:00</b><small class="cday">Ngày 1</small></span>
         </button>
         <div class="top-actions">
-          <button class="round" data-act="notebook" aria-label="Sổ tay thực vật">📖<span class="badge hidden nb-badge">📜</span></button>
+          <button class="round" data-act="notebook" aria-label="Sổ tay thực vật">📖</button>
           <button class="round" data-act="inventory" aria-label="Kho đồ">🎒</button>
           <button class="round" data-act="settings" aria-label="Cài đặt">⚙️</button>
         </div>
+      </div>
+      <div class="story-track hidden">
+        <button class="stk-main" data-act="story-open" aria-label="Cốt truyện: đang ở đâu, xem lại"><span class="stk-icon">📜</span><span class="stk-txt"><b class="stk-title"></b><small class="stk-goal"></small></span></button>
+        <button class="stk-btn stk-next hidden" data-act="story-next" aria-label="Mạch truyện khác">⇄</button>
+        <button class="stk-btn stk-go hidden" data-act="story-guide" aria-label="Chỉ đường">📍</button>
       </div>
       <div class="wallet">
         <span class="wchip lvchip" title="Cấp độ">⭐ <b class="w-lv">1</b><span class="xpbar"><i></i></span></span>
@@ -330,6 +339,9 @@ export class Hud {
       case 'inv-tab': this.invTab = b.dataset.id; this.openInventory(); break;
       case 'settings': this.openSettings(); break;
       case 'promo': this.closeModal(); openPromo({ music: g.audio?.music }); break;
+      case 'features': this.openFeatureList(); break;
+      case 'feature': this.openFeature(b.dataset.id, false); break;
+      case 'feat-try': { const f = unlockSys.featureOf(b.dataset.id); this.closeModal(); if (f?.try) setTimeout(() => this.root.querySelector(`[data-act="${f.try}"]`)?.click(), 60); break; }
       case 'close-modal': this.closeModal(); break;
       case 'close-tile': g.select(null); break;
       case 'zoom-in': g.controls.zoomBy(1.25); break;
@@ -376,7 +388,10 @@ export class Hud {
       }
       case 'do-update': this.doUpdate(b); break;
       case 'later-update': $('.update-banner', this.root).classList.add('hidden'); break;
-      case 'notebook': this.notebook.open(b.dataset.tab || (this.game.storyTrig.length ? 'story' : undefined)); break;
+      case 'notebook': this.notebook.open(b.dataset.tab); break;
+      case 'story-open': this.notebook.openStory(this.trackArc); break;
+      case 'story-next': { const a = this.trackArcs || []; this.trackArc = a[(a.indexOf(this.trackArc) + 1) % a.length]; this.trackPinned = true; this.updateStoryTrack(true); break; }
+      case 'story-guide': { const t = this.game.storyTrig.find((x) => x.arc === this.trackArc && !x.optional && !x.queued); if (t) this.game.focusStory(t.scene); else this.notebook.openStory(this.trackArc); break; }
       case 'go-lab': this.openLab(); break;
       case 'go-village': this.closeModal(); g.goVillage(); break;
       case 'go-en': this.closeModal(); g.sail(); break;
@@ -595,7 +610,7 @@ export class Hud {
     this.closeModal();
     const res = await this.game.playScene(scene, opts);
     if (res && !res.chapterDone && !opts.replay) this.showBondRewards();
-    if (opts.replay) this.notebook.open('story');
+    if (opts.replay) this.notebook.openStory();
     return res;
   }
 
@@ -611,7 +626,85 @@ export class Hud {
     this.playStory(t.scene).finally(() => { this.autoBusy = false; });
   }
 
+  /** (0.29) Khung cốt truyện nhỏ phía trên: mạch truyện đang theo, chương, việc cần làm. Bấm = mở bảng Cốt truyện */
+  updateStoryTrack(force = false) {
+    const el = $('.story-track', this.root);
+    if (!el) return;
+    const g = this.game, s = g.save;
+    const arcs = this.notebook.arcsShown().filter((a) => { const c = storySys.current(s, a); return !c.finished && (a === 'main' || !c.locked); });
+    this.trackArcs = arcs;
+    // ưu tiên mạch có việc làm được ngay (trừ khi người chơi tự chọn mạch bằng ⇄)
+    const ready = arcs.filter((a) => g.storyTrig.some((t) => t.arc === a && !t.optional));
+    if (!this.trackPinned || !arcs.includes(this.trackArc)) this.trackArc = ready[0] || arcs[0];
+    const arc = this.trackArc;
+    let title = '', goal = '', go = false;
+    if (!arc) { title = 'Cốt truyện'; goal = 'Đã xong mọi chương hiện có — xem lại bất cứ lúc nào'; }
+    else {
+      const c = storySys.current(s, arc);
+      const A = ARCS[arc];
+      title = `${arc === 'main' ? '' : `${A.name.split(' · ')[0]} · `}Chương ${c.ch.n}: ${c.ch.title}`;
+      if (c.locked) { const need = c.checks.find((x) => !x.ok); goal = `🔒 Mở khi: ${need ? `${need.text} (${need.value}/${need.n})` : '…'}`; }
+      else { goal = `🎯 ${c.step.goal}${c.need > 1 ? ` (${c.seen}/${c.need})` : ''}`; go = g.storyTrig.some((t) => t.arc === arc && !t.optional && !t.queued); }
+    }
+    const key = `${title}|${goal}|${go}|${arcs.length}`;
+    if (!force && key === this.trackKey) return;
+    this.trackKey = key;
+    $('.stk-title', el).textContent = title;
+    $('.stk-icon', el).textContent = arc ? ARCS[arc].icon : '📜';
+    $('.stk-goal', el).textContent = goal;
+    el.classList.toggle('ready', go);
+    $('.stk-go', el).classList.toggle('hidden', !go);
+    $('.stk-next', el).classList.toggle('hidden', arcs.length < 2);
+    el.classList.toggle('hidden', !!g.visit || !s.tutorial?.done);
+  }
+
+  /** (0.29) Ẩn nút của tính năng chưa mở; tính năng vừa mở thì hiện bảng giới thiệu (đợi không còn bảng/cảnh nào đang mở) */
+  updateFeatures(force = false) {
+    const g = this.game, s = g.save;
+    if (g.visit) return;
+    const has = (f) => storySys.has(s, f);
+    const locked = unlockSys.lockedActs(s, has);
+    const key = Object.keys(locked).join(',');
+    if (force || key !== this.featKey) {
+      this.featKey = key;
+      this.root.querySelectorAll('.nav-grid [data-act]').forEach((b) => b.classList.toggle('feat-locked', !!locked[b.dataset.act]));
+    }
+    if (this.modal || g.cine || this.autoBusy || document.querySelector('#promo, #minigame, #fishing, #force-update')) return;
+    if (performance.now() < (this.featWaitUntil || 0) || !s.tutorial?.done) return;
+    const f = unlockSys.fresh(s, has)[0];
+    if (f) this.openFeature(f.id, true);
+  }
+
+  /** Bảng giới thiệu 1 tính năng: video ngắn + mô tả + nút Thử ngay */
+  openFeature(id, isNew) {
+    const g = this.game, f = unlockSys.featureOf(id);
+    if (!f) return;
+    unlockSys.markSeen(g.save, id, (x) => storySys.has(g.save, x));
+    const base = import.meta.env?.BASE_URL || './';
+    const nx = unlockSys.nextUp(g.save);
+    this.openModal('feature', `<div class="feat">
+      <div class="feat-head"><span class="feat-icon">${f.icon}</span><div>${isNew ? '<small class="feat-new">✨ Tính năng mới mở!</small>' : '<small class="feat-new">🎬 Giới thiệu tính năng</small>'}<h2>${esc(f.name)}</h2></div></div>
+      ${f.video ? `<video class="feat-video" src="${base}${f.video}" autoplay muted loop playsinline preload="auto" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'feat-novid',textContent:'${f.icon}'}))"></video>` : `<div class="feat-novid">${f.icon}</div>`}
+      <p>${esc(f.desc)}</p>
+      ${isNew && nx ? `<p class="muted small">🔒 Tiếp theo: ${nx.icon} ${esc(nx.name)} mở ở cấp ${nx.level}.</p>` : ''}
+      <div class="row-btns">${f.try ? `<button class="btn primary" data-act="feat-try" data-id="${f.id}">▶ Thử ngay</button>` : ''}<button class="btn" data-act="${isNew ? 'close-modal' : 'features'}">${isNew ? 'Để sau' : '← Danh sách'}</button></div>
+    </div>`);
+    if (isNew) g.audio?.sfx?.chime?.(3);
+  }
+
+  /** Danh sách mọi tính năng: đã mở (xem lại video) / chưa mở (cấp mấy) */
+  openFeatureList() {
+    const s = this.game.save, has = (x) => storySys.has(s, x);
+    const rows = FEATURES_ALL().map((f) => {
+      const open = unlockSys.isOpen(s, f, has);
+      return `<button class="feat-row ${open ? '' : 'off'}" ${open ? `data-act="feature" data-id="${f.id}"` : 'disabled'}><span>${f.icon}</span><b>${esc(f.name)}</b><small>${open ? '🎬 Xem giới thiệu' : f.flag ? '🔒 Mở theo cốt truyện' : `🔒 Cấp ${f.level}`}</small></button>`;
+    }).join('');
+    this.openModal('features', `<h2>🔓 Các tính năng</h2><p class="muted small">Tính năng mở dần theo cấp để bạn làm quen từng chút. Chạm để xem video giới thiệu.</p><div class="feat-list">${rows}</div>`);
+  }
+
   updateStoryBadge() {
+    this.updateFeatures();
+    this.updateStoryTrack();
     const b = $('.nb-badge', this.root);
     if (b) b.classList.toggle('hidden', !this.game.storyTrig.length);
     // nút ⛵ chỉ hiện khi đã có thuyền (GĐ21)
@@ -1306,6 +1399,7 @@ export class Hud {
     const coins = ups.reduce((a, u) => a + u.reward.coins, 0);
     const fert = ups.reduce((a, u) => a + u.reward.fertilizer, 0);
     const unlocks = ups.flatMap((u) => u.unlocks);
+    for (const f of FEATURES) if (!f.flag && ups.some((u) => u.level === f.level) && f.level > 1) unlocks.unshift(`${f.icon} Tính năng: ${f.name}`); // (0.29)
     this.openModal('levelup', `
       <div class="lvup">
         <div class="lvup-star">⭐<b>${last.level}</b></div>
@@ -1351,7 +1445,7 @@ export class Hud {
       const fest = calendar.festivalOn(d.day);
       const c = calendar.calendarOf(d.day);
       return `<div class="fc-card ${W.disaster || d.disease ? 'danger' : ''}">
-        <small>${label} · ${c.season.name} ngày ${c.dayOfSeason}/7</small>
+        <small>${label} · ${c.weekdayName} ${c.text}</small>
         <div class="fc-main"><span class="fc-icon">${W.icon}</span><b>${W.name}</b></div>
         ${W.desc ? `<p>${W.desc}</p>` : ''}
         ${d.disease ? `<p class="bad">${DISEASES[d.disease].icon} <b>${DISEASES[d.disease].name}</b> lúc ${String(outbreakHourOf(d.disease)).padStart(2, '0')}:00 — ${DISEASES[d.disease].desc}</p>` : ''}
@@ -1376,7 +1470,7 @@ export class Hud {
     this.openModal('forecast', `
       <h2>📅 Lịch & Dự báo</h2>
       <div class="seasons-row">${seasonsRow}</div>
-      <p class="muted small">Năm ${cal.year} · ${cal.season.name}, ngày ${cal.dayOfSeason}/7</p>
+      <p class="muted small">${cal.weekdayName} ${cal.text} · Năm ${cal.year} · ${cal.season.name} (ngày ${cal.dayOfSeason}/${cal.seasonDays} của mùa)</p>
       <div class="two-cols"><div>
       <div class="fc-grid">${dayCard('Hôm nay', w.today)}${dayCard('Ngày mai', tm)}</div>
       ${todo.length ? `<h3>Việc nên làm</h3><div class="todos">${todo.join('')}</div>` : '<p class="muted">Không có gì đáng lo, trồng hoa thôi! 🌷</p>'}
@@ -1385,7 +1479,28 @@ export class Hud {
       <p class="small"><b>Đúng mùa</b> (lớn nhanh, dễ đạt 3★): ${inS.map((f) => `${FLOWERS[f].icon} ${FLOWERS[f].name}`).join(', ') || '—'}</p>
       <p class="small muted"><b>Trái mùa</b> (lớn chậm, khó 3★ — trừ khi trồng trong nhà kính): ${outS.map((f) => `${FLOWERS[f].icon} ${FLOWERS[f].name}`).join(', ') || '—'}</p>
       <h3>Lễ hội sắp tới</h3><ul class="fests">${fests || '<li>—</li>'}</ul>
+      ${this.monthHtml(day)}
       </div></div>`);
+  }
+
+  /** (0.29) Lịch tháng: ô ngày, lễ hội, sinh nhật dân làng đã quen */
+  monthHtml(day) {
+    const g = calendar.monthGrid(day);
+    const s = this.game.save;
+    const bdays = {};
+    for (const id of Object.keys(BONDS)) {
+      if (!s.village?.rel?.[id]) continue;
+      const bd = calendar.birthdayDate(BONDS[id].birthday);
+      if (bd && bd.m === g.month) (bdays[bd.d] = bdays[bd.d] || []).push(id);
+    }
+    const head = calendar.WEEKDAY_SHORT.map((w) => `<b>${w}</b>`).join('');
+    const cells = '<i></i>'.repeat(g.lead) + g.days.map((c) => {
+      if (!c) return '<i></i>';
+      const f = c.festival, b = bdays[c.date];
+      const tip = [f ? f.name : '', b ? `Sinh nhật ${b.length}` : ''].filter(Boolean).join(' · ');
+      return `<span class="${c.today ? 'today' : ''} ${f ? 'fest' : ''} ${c.day < day ? 'past' : ''}" title="${tip}">${c.date}${f ? `<em>${f.icon}</em>` : b ? '<em>🎂</em>' : ''}</span>`;
+    }).join('');
+    return `<h3>🗓️ Tháng ${g.month} · năm ${g.year}</h3><div class="cal-grid">${head}${cells}</div>`;
   }
 
   openShop(customerId = null) {
@@ -1397,7 +1512,7 @@ export class Hud {
   updateClock(c) {
     $('.ctime', this.root).textContent = formatClock(this.game.now);
     const cal = calendar.calendarOf(c.day);
-    $('.cday', this.root).textContent = `${cal.season.icon} ${cal.season.name.replace('Mùa ', '')} ${cal.dayOfSeason}/7 · ${periodName(c.hourFloat)}`;
+    $('.cday', this.root).textContent = `${cal.season.icon} ${cal.weekdayShort} ${cal.text} · ${periodName(c.hourFloat)}`;
     const w = this.game.save.weather?.today;
     // ban đêm: trăng (trừ khi mưa/bão/tuyết); ban ngày: biểu tượng thời tiết
     const wxIcon = w ? WEATHER[w.type].icon : '☀️';
@@ -1664,6 +1779,7 @@ export class Hud {
       </div>` : ''}
       <p class="muted small">Điều khiển: kéo để di chuyển bản đồ · cuộn chuột hoặc chụm 2 ngón để phóng to/thu nhỏ · máy tính có thể dùng phím W A S D.</p>
       <button class="btn wide" data-act="promo">🎬 Xem video giới thiệu bản mới</button>
+      <button class="btn wide" data-act="features">🔓 Các tính năng & video hướng dẫn</button>
       <p class="muted small">Tiệm Hoa Giấc Mơ · phiên bản ${GAME_VERSION} (${GAME_STAGE})</p>
       </div></div>
     `);

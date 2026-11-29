@@ -2,7 +2,7 @@
 // Gọi trong buildWorld (trước khi gộp vật tĩnh). Nhà được gộp vào khối tĩnh; vùng chạm của nhà là khối vô hình riêng.
 import * as THREE from 'three';
 import { VILLAGE, HOUSES, NODES, EDGES, SPOTS } from '../../data/village.js';
-import { cyl, mesh, textSprite } from '../models/primitives.js';
+import { cyl, mesh, textSprite, rbox, sphere } from '../models/primitives.js';
 import { mat } from '../models/materials.js';
 import { tree, bush, rock, lampPost, rng, grassTuft } from '../models/environment.js';
 import { buildHouse, well, cafeTable, pier, flowerBed } from '../models/village.js';
@@ -27,7 +27,60 @@ export function inVillageZone(x, z, pad = 0) {
   return false;
 }
 
+/** (0.29) Cầu dây văng nối đảo chính ↔ Làng Hoa: mặt cầu hơi vồng, 1 trụ tháp hình chữ H ở giữa, dây cáp xòe 2 bên */
+function rod(a, b, r, color) {
+  const d = new THREE.Vector3().subVectors(b, a);
+  const m = cyl(r, r, d.length(), color, 5);
+  m.position.copy(a).addScaledVector(d, 0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize());
+  return m;
+}
+export function buildBridge(world, decorMap) {
+  const B = VILLAGE.bridge, x = B.x, W = B.width, L = B.z1 - B.z0;
+  const g = new THREE.Group();
+  const deckY = (z) => 0.14 + 0.55 * Math.sin(Math.PI * Math.min(1, Math.max(0, (z - B.z0) / L)));
+  const N = 18;
+  for (let i = 0; i < N; i++) {
+    const za = B.z0 + (L * i) / N, zb = B.z0 + (L * (i + 1)) / N, ya = deckY(za), yb = deckY(zb);
+    const len = Math.hypot(zb - za, yb - ya) + 0.02;
+    const seg = rbox(W, 0.18, len, i % 2 ? '#efe3d2' : '#e8dac6', 0.03);
+    seg.position.set(x, (ya + yb) / 2, (za + zb) / 2);
+    seg.rotation.x = -Math.atan2(yb - ya, zb - za);
+    g.add(seg);
+    for (const sx of [-1, 1]) { // lan can
+      const rail = rbox(0.08, 0.08, len, '#ffffff', 0.02);
+      rail.position.set(x + sx * (W / 2 - 0.06), (ya + yb) / 2 + 0.55, (za + zb) / 2); rail.rotation.x = seg.rotation.x; g.add(rail);
+      const post = cyl(0.035, 0.035, 0.55, '#ffffff', 5); post.position.set(x + sx * (W / 2 - 0.06), ya + 0.3, za); g.add(post);
+    }
+  }
+  // trụ tháp chữ H ở giữa + 2 chân trụ cắm xuống biển
+  const zt = (B.z0 + B.z1) / 2, H = 5.6, top = new THREE.Vector3(0, H, zt);
+  for (const sx of [-1, 1]) {
+    const leg = rbox(0.32, H + 1.6, 0.42, '#f6f1ea', 0.06); leg.position.set(x + sx * (W / 2 + 0.25), (H - 1.6) / 2, zt); g.add(leg);
+    const cap = sphere(0.24, '#f6a6b9', 10); cap.position.set(x + sx * (W / 2 + 0.25), H + 0.05, zt); g.add(cap);
+  }
+  for (const y of [H - 0.5, 1.6]) { const bar = rbox(W + 0.9, 0.22, 0.3, '#f6f1ea', 0.05); bar.position.set(x, y, zt); g.add(bar); }
+  // dây cáp: từ đỉnh trụ xòe xuống mép mặt cầu cả 2 phía
+  for (const sx of [-1, 1]) {
+    const t = new THREE.Vector3(x + sx * (W / 2 + 0.25), H - 0.25, zt);
+    for (let k = 1; k <= 5; k++) for (const dir of [-1, 1]) {
+      const z = zt + dir * (L / 2 - 0.4) * (k / 5);
+      g.add(rod(t, new THREE.Vector3(x + sx * (W / 2 - 0.05), deckY(z) + 0.12, z), 0.022, '#cbb8a6'));
+    }
+  }
+  // trụ đỡ dưới mặt cầu
+  for (const f of [0.22, 0.78]) { const z = B.z0 + L * f; const p = cyl(0.28, 0.34, 2.0, '#d9cbb8', 10); p.position.set(x, deckY(z) - 1.05, z); g.add(p); }
+  // đèn 2 đầu cầu
+  for (const [z, sx] of [[B.z0 + 0.3, -1], [B.z0 + 0.3, 1], [B.z1 - 0.3, -1], [B.z1 - 0.3, 1]]) { const l = lampPost(); l.position.set(x + sx * (W / 2 + 0.35), 0, z); l.scale.setScalar(0.85); g.add(l); }
+  const sign = textSprite(B.name, { sub: 'Đảo chính ↔ Làng Hoa', scale: 0.8 });
+  if (sign) { sign.position.set(x + W / 2 + 1.2, 3.0, zt); g.add(sign); }
+  world.add(g);
+  decorMap.rects.push({ x, z: (B.z0 + B.z1) / 2, hx: W / 2 + 0.6, hz: L / 2 + 0.6, name: 'cầu' });
+  return g;
+}
+
 export function buildVillage(world, decorMap) {
+  buildBridge(world, decorMap);
   const rand = rng(777);
   const block = (x, z, r, name = '') => decorMap.circles.push({ x, z, r, name });
   const R = VILLAGE.radius;
@@ -55,7 +108,7 @@ export function buildVillage(world, decorMap) {
     world.add(b);
     block(s.x, s.z, 0.85, 'ghế đá');
   }
-  [[-3.3, 31.6], [3.2, 36.6], [-3.2, 36.6], [3.4, 31.4]].forEach(([x, z], i) => {
+  [[-3.3, 45.6], [3.2, 50.6], [-3.2, 50.6], [3.4, 45.4]].forEach(([x, z], i) => {
     if (i < 2) { const fb = flowerBed(0.55, i ? ['#c79cf2', '#ffffff', '#ffd34e'] : ['#f6a6b9', '#ffd34e', '#ffffff']); fb.position.set(x, 0, z); world.add(fb); block(x, z, 0.65, 'bồn hoa'); }
     else { const l = lampPost(); l.position.set(x, 0, z); world.add(l); block(x, z, 0.35, 'đèn đường'); }
   });
@@ -103,7 +156,7 @@ export function buildVillage(world, decorMap) {
     houses[id] = { windowMat, hit: hg };
   }
   // bàn cà phê trước quán Mây
-  [[3.9, 40.6], [4.9, 42.3]].forEach(([x, z], i) => { const t = cafeTable(i ? '#f6a6b9' : '#9fd6f0'); t.position.set(x, 0, z); world.add(t); block(x, z, 0.85, 'bàn cà phê'); });
+  [[3.9, 54.6], [4.9, 56.3]].forEach(([x, z], i) => { const t = cafeTable(i ? '#f6a6b9' : '#9fd6f0'); t.position.set(x, 0, z); world.add(t); block(x, z, 0.85, 'bàn cà phê'); });
 
   // ----- cầu tàu -----
   const pr = pier(5.6);
@@ -112,7 +165,7 @@ export function buildVillage(world, decorMap) {
   decorMap.rects.push({ x: 0, z: C.z + R + 1.2, hx: 0.9, hz: 3.2, name: 'cầu tàu' });
 
   // ----- cây, bụi, đá quanh làng -----
-  const taken = [...Object.values(HOUSES).map((h) => ({ x: h.x, z: h.z, r: 3.2 })), { x: C.x, z: C.z, r: VILLAGE.plazaRadius + 1.6 }, { x: 4.4, z: 41.4, r: 2 }];
+  const taken = [...Object.values(HOUSES).map((h) => ({ x: h.x, z: h.z, r: 3.2 })), { x: C.x, z: C.z, r: VILLAGE.plazaRadius + 1.6 }, { x: 4.4, z: 55.4, r: 2 }];
   const freeSpot = (x, z, r) => {
     if (Math.hypot(x - C.x, z - C.z) > R - 1.4) return false;
     if (Math.hypot(x, z) < 23.5) return false; // phần đảo cũ đã có cây

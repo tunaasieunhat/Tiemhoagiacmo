@@ -220,7 +220,7 @@ export const HG_CHAPTERS = [
     outro: 'Câu chuyện của Đảo Ngàn Hương đã khép lại. Mùa xuân tới, hãy quay lại tiệm một lần nữa.',
   },
   {
-    id: 'h18', arc: 'huong', n: 18, title: 'Vĩ thanh', need: { after: 'h17', days: 7, season: 'xuan' },
+    id: 'h18', arc: 'huong', n: 18, title: 'Vĩ thanh', need: { after: 'h17', days: 7 }, // (0.29) bỏ điều kiện Mùa Xuân vì năm giờ dài 365 ngày
     intro: 'Gió tây bắc lại thổi.',
     steps: [
       { goal: 'Sáng mùa xuân, ghé Tiệm Hương Nhài, chạm 🌸', triggers: [{ scene: 'h18_epi', via: 'spot', at: SHOP, icon: '🌸', hours: [5, 12] }] },

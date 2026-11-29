@@ -5,6 +5,7 @@ import { ZONES } from './world.js';
 import { SHOP_ROT } from './customers.js';
 import { STORY_RULES } from '../../data/story.js';
 import { EN } from '../../data/muien.js';
+import { VILLAGE } from '../../data/village.js';
 import { spotPos, homeOf } from '../systems/village.js';
 
 // hướng "bên phải màn hình" và "về phía máy quay" trên mặt đất (camera nhìn từ góc +x +z)
@@ -51,7 +52,7 @@ export class Director {
     if (Array.isArray(t)) return new THREE.Vector3(t[0], 0, t[1]);
     if (t === 'you') return g.player.root.position.clone().setY(0);
     if (t === 'shop') return ZONES.shop.center.clone().add(new THREE.Vector3(Math.sin(SHOP_ROT), 0, Math.cos(SHOP_ROT)).multiplyScalar(2.2));
-    if (t === 'village') return new THREE.Vector3(0, 0, 34);
+    if (t === 'village') return new THREE.Vector3(VILLAGE.center.x, 0, VILLAGE.center.z);
     if (t === 'shelf') return g.dreamWorld.shelfPos();
     if (t === 'lighthouse') return new THREE.Vector3(EN.lighthouse[0] - 2, 0, EN.lighthouse[1] + 2);
     const v = this.villager(t);

@@ -1,5 +1,5 @@
 // =============================================================
-//  NHIỆM VỤ NGÀY / TUẦN (theo ngày & tuần trong game: 1 tuần = 7 ngày game)
+//  NHIỆM VỤ NGÀY / TUẦN (theo ngày & tuần trong game: tuần lịch Thứ Hai → Chủ Nhật)
 //  n: số lượng cần làm theo 3 mức độ (cấp 1–3, 4–6, 7+)
 //  online: chỉ xuất hiện khi đã đăng nhập; minLevel: cấp tối thiểu
 // =============================================================

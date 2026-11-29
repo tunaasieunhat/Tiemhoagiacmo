@@ -7,8 +7,7 @@ import { dayOf, calendarOf } from '../systems/calendar.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const money = (n) => Math.round(n).toLocaleString('vi-VN');
-const WD = ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'];
-const dayLabel = (d) => { const c = calendarOf(d); return `${WD[c.dayOfSeason % 7]} ${c.dayOfSeason}/${c.season.icon}`; };
+const dayLabel = (d) => { const c = calendarOf(d); return `${c.weekdayShort} ${c.text}`; };
 const TABS = [
   { id: 'price', label: '📈 Giá chợ' },
   { id: 'rumor', label: '📰 Tin đồn' },

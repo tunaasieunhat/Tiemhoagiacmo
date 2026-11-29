@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { birthdayDate } from '../systems/calendar.js';
 // Sổ tay thực vật: bộ sưu tập màu hoa, ngôn ngữ loài hoa, khách quen.
 import { FLOWERS, FLOWER_IDS } from '../../data/flowers.js';
 import { VARIANTS, MEANINGS, RARITY, BOOK_MILESTONES } from '../../data/variants.js';
@@ -23,7 +24,7 @@ import { fishArt } from './art.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const SEASON_NAMES = { xuan: 'Xuân', ha: 'Hạ', thu: 'Thu', dong: 'Đông' };
-const TABS = [['story', '📜 Cốt truyện'], ['flowers', '🌸 Bộ sưu tập'], ['meanings', '💬 Ngôn ngữ hoa'], ['regulars', '💌 Khách quen'], ['village', '🏘️ Dân làng'], ['games', '🎮 Mini game'], ['fish', '🎣 Sổ cá']];
+const TABS = [['flowers', '🌸 Bộ sưu tập'], ['meanings', '💬 Ngôn ngữ hoa'], ['regulars', '💌 Khách quen'], ['village', '🏘️ Dân làng'], ['games', '🎮 Mini game'], ['fish', '🎣 Sổ cá']];
 
 /** Mini game nào do ai nhờ (lấy tên & biểu tượng từ việc nhờ) */
 const GAME_INFO = (() => {
@@ -43,9 +44,31 @@ export class NotebookPanel {
 
   get save() { return this.game.save; }
 
-  open(tab) { if (tab) this.tab = tab; this.render(); }
+  open(tab) {
+    if (tab === 'story') { this.openStory(); return; } // (0.29) cốt truyện có bảng riêng (bấm khung cốt truyện phía trên)
+    if (tab) this.tab = tab;
+    if (this.tab === 'story') this.tab = 'flowers';
+    this.render();
+  }
+
+  /** (0.29) Các mạch truyện người chơi đã thấy: [arc] */
+  arcsShown() {
+    const s = this.save, d = s.story?.done || {};
+    return ['main', d.c3 && 'en', d.e3 && 'lang', d.c3 && 'huong', storySys.overview(s, 'van').some((o) => o.state === 'active' || o.state === 'done') && 'van', storySys.overview(s, 'fun').some((o) => o.state === 'active' || o.state === 'done') && 'fun'].filter(Boolean);
+  }
+
+  /** 📜 Bảng cốt truyện: mỗi mạch 1 thẻ — xem tiến độ, chỉ đường, xem lại cảnh đã qua */
+  openStory(arc) {
+    this.tab = 'story';
+    const arcs = this.arcsShown();
+    if (arc) this.arcTab = arc;
+    if (!arcs.includes(this.arcTab)) this.arcTab = arcs.find((a) => this.game.storyTrig.some((t) => t.arc === a)) || 'main';
+    const tabs = arcs.map((a) => `<button class="${a === this.arcTab ? 'on' : ''}" data-nb="arc" data-id="${a}">${ARCS[a].icon} ${esc(ARCS[a].name.split(' · ')[0])}${this.game.storyTrig.some((t) => t.arc === a && !t.optional) ? ' <span class="pill">!</span>' : ''}</button>`).join('');
+    this.hud.openModal('story', `<h2>📜 Cốt truyện</h2><div class="mk-tabs">${tabs}</div><div class="mk-body">${this.story(this.arcTab)}</div>`, 'wide');
+  }
 
   render() {
+    if (this.tab === 'story') { this.openStory(); return; }
     const p = bookProgress(this.save);
     const body = { fish: this.fishBook, story: this.story, flowers: this.flowers, meanings: this.meanings, regulars: this.regulars, village: this.village, games: this.games }[this.tab].call(this);
     this.hud.openModal('notebook', `
@@ -57,7 +80,7 @@ export class NotebookPanel {
   }
 
   /** 📜 Cốt truyện chính (GĐ20): chương đang ở đâu, việc cần làm, xem lại cảnh đã qua */
-  story() {
+  story(only = 'main') {
     const s = this.save;
     const arcHtml = (arc) => storySys.overview(s, arc).map((o) => {
       const { ch } = o;
@@ -75,16 +98,15 @@ export class NotebookPanel {
     }).join('');
 
     const coming = COMING_CHAPTERS.map((c) => `<span class="chip-s unk">Chương ${c.n} · ???</span>`).join('');
-    // mạch Mũi Én chỉ hiện khi mạch chính đã đi đủ xa (xong chương 3) để không lộ truyện
-    const showEn = !!s.story?.done?.c3;
     const cloud = storySys.S(s).cloud;
-    const enHead = showEn ? `<div class="st-arc st-wide"><b>${ARCS.en.icon} ${esc(ARCS.en.name)}</b><small>${esc(ARCS.en.desc)}${storySys.has(s, 'e1_sao') ? ` · ☁️ Mây về: <b>${cloud}</b>/${EN_RULES.cloudFull}` : ''}</small></div>` : '';
+    const head = (arc, extra = '') => `<div class="st-arc st-wide"><b>${ARCS[arc].icon} ${esc(ARCS[arc].name)}</b><small>${esc(ARCS[arc].desc)}${extra}</small></div>`;
+    if (only === 'en') return head('en', storySys.has(s, 'e1_sao') ? ` · ☁️ Mây về: <b>${cloud}</b>/${EN_RULES.cloudFull}` : '') + arcHtml('en');
+    if (only === 'lang') return head('lang', storySys.has(s, 'co_fish') ? ` · 🍾 Chai thư: <b>${fishSys.F(s).bottles}</b> · 🐟 Đã câu: <b>${fishSys.F(s).caught}</b> con` : '') + arcHtml('lang');
+    if (only === 'huong') return head('huong', storySys.has(s, 'hg_shop') ? ` · 📖 Sổ Hương: <b>${craft.pageCount(s)}</b>/12 trang` : '') + arcHtml('huong');
+    if (only && only !== 'main') return head(only) + arcHtml(only);
     return `<div class="st-arc st-wide"><b>${ARCS.main.icon} ${esc(ARCS.main.name)}</b><small>${esc(ARCS.main.desc)} Người có chuyện để kể hiện 📜 trên đầu; ban đêm (sau 19:00) bé Mơ ở trước hiên tiệm.</small></div>
       ${arcHtml('main')}
       ${storySys.BUD_IDS.some((id) => storySys.budOf(s, id)) ? `<div class="st-card st-wide"><div class="st-head"><b>🌱 Nụ Mộng</b><i>đã nở ${storySys.bloomCount(s)}/5 · đã trao ${storySys.givenCount(s)}/5</i></div><p class="small">Kệ Nụ Mộng nằm cạnh hiên tiệm.</p><button class="btn" data-nb="buds">Xem kệ Nụ Mộng</button></div>` : ''}
-      ${enHead}${showEn ? arcHtml('en') : ''}
-      ${s.story?.done?.e3 ? `<div class="st-arc st-wide"><b>${ARCS.lang.icon} ${esc(ARCS.lang.name)}</b><small>${esc(ARCS.lang.desc)}${storySys.has(s, 'co_fish') ? ` · 🍾 Chai thư: <b>${fishSys.F(s).bottles}</b> · 🐟 Đã câu: <b>${fishSys.F(s).caught}</b> con` : ''}</small></div>${arcHtml('lang')}` : ''}
-      ${s.story?.done?.c3 ? `<div class="st-arc st-wide"><b>${ARCS.huong.icon} ${esc(ARCS.huong.name)}</b><small>${esc(ARCS.huong.desc)}${storySys.has(s, 'hg_shop') ? ` · 📖 Sổ Hương: <b>${craft.pageCount(s)}</b>/12 trang` : ''}</small></div>${arcHtml('huong')}` : ''}
       ${coming ? `<div class="st-card later st-wide"><div class="st-head"><b>Sắp ra mắt</b></div><div class="chips">${coming}</div></div>` : ''}`;
   }
 
@@ -135,7 +157,7 @@ export class NotebookPanel {
       return `<div class="rg-card"><div class="rg-av">${avatarSVG(info.look, 52)}</div><div class="rg-info">
         <b>${esc(info.name)}</b> <small class="muted">${esc(info.role)}</small>
         <div>${'❤️'.repeat(h)}${'🤍'.repeat(FRIEND.maxHearts - h)} <small class="muted">${esc(rel.tierName(h))}</small></div>
-        <small>🎂 Sinh nhật: ngày ${b.birthday.day} ${SEASON_NAMES[b.birthday.season] ? `Mùa ${SEASON_NAMES[b.birthday.season]}` : ''}${rel.isBirthday(id, day) ? ' — <b>HÔM NAY!</b>' : ''} · ✨ Sự kiện ${seen}/${b.events.length}${next ? ' · <b>có chuyện mới!</b>' : ''}</small>
+        <small>🎂 Sinh nhật: ${(() => { const bd = birthdayDate(b.birthday); return `${bd.d}/${bd.m}`; })()}${rel.isBirthday(id, day) ? ' — <b>HÔM NAY!</b>' : ''} · ✨ Sự kiện ${seen}/${b.events.length}${next ? ' · <b>có chuyện mới!</b>' : ''}</small>
         <small>${likes.length ? `Đã biết thích: ${esc(likes.join(', '))}` : '💡 Tặng hoa để biết sở thích'}</small>
         <small class="muted">${r.talkDay === day ? '💬 đã trò chuyện hôm nay' : '💬 chưa trò chuyện hôm nay'} · ${r.giftDay === day ? '🎁 đã tặng quà' : '🎁 chưa tặng quà'}</small>
       </div></div>`;
@@ -237,6 +259,7 @@ export class NotebookPanel {
 
   onAction(act, el) {
     if (act === 'tab') { this.tab = el.dataset.id; this.render(); }
+    if (act === 'arc') this.openStory(el.dataset.id);
     if (act === 'sp') { this.sp = el.dataset.id; this.render(); }
     if (act === 'play') this.play(el.dataset.k, +el.dataset.lv);
     if (act === 'buds') this.hud.openBuds();

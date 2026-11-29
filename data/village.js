@@ -1,26 +1,28 @@
 // =============================================================
 //  LÀNG HOA (GĐ11) — vùng đất mới phía nam đảo, 6 ngôi nhà + trường làng
 //  Dân làng đi lại theo GIỜ TRONG GAME (lịch ở mục schedule). Mưa / bão thì việc ngoài trời chuyển thành ở nhà.
-//  Tọa độ: x (trái/phải), z (càng lớn càng về phía nam). Tâm làng ở (0, 34).
+//  Tọa độ: x (trái/phải), z (càng lớn càng về phía nam). Tâm làng ở (0, 48).
+//  (0.29) Làng là ĐẢO RIÊNG phía nam, nối với đảo chính bằng cầu dây văng (VILLAGE.bridge). Mọi tọa độ làng đã dời +14 theo z.
 // =============================================================
 
 export const VILLAGE = {
-  center: { x: 0, z: 34 },
+  center: { x: 0, z: 48 },
   radius: 14,          // bán kính vùng đất làng
   camRadius: 11.5,     // camera được kéo tới đâu trong làng
   walkSpeed: 1.7,      // tốc độ đi bộ (đơn vị 3D / giây thật)
   plazaRadius: 3.4,
+  bridge: { x: 0.6, z0: 22.4, z1: 35.8, width: 2.4, name: 'Cầu Mây' }, // cầu dây văng: đầu bắc (đảo chính) → đầu nam (làng)
 };
 
 // Nhà: door hướng về quảng trường. style quyết định hình dáng & màu.
 //   owner: mã người ở (trùng mã khách quen trong data/regulars.js hoặc dân làng mới bên dưới)
 export const HOUSES = {
-  tu: { name: 'Nhà Bà Tư', owner: 'ba_tu', x: -7.5, z: 41.5, style: { wall: '#fff1dd', roof: '#c79cf2', trim: '#a87458', porch: true, flowers: '#f6a6b9' } },
-  duy: { name: 'Nhà Anh Duy', owner: 'anh_duy', x: -9.5, z: 31, style: { wall: '#e8f4ff', roof: '#6fb7e0', trim: '#7c6a8f', books: true } },
-  mai: { name: 'Nhà Cô Mai', owner: 'co_mai', x: -5, z: 24.5, style: { wall: '#fff0f3', roof: '#f47a93', trim: '#c9926a', vines: '#e85aa6' } },
-  ba: { name: 'Xưởng mộc Ông Ba', owner: 'ong_ba', x: 6, z: 24.5, style: { wall: '#f0d9b8', roof: '#a8724f', trim: '#7a5238', workshop: true } },
-  su: { name: 'Nhà Bé Su', owner: 'be_su', x: 9.5, z: 31.5, style: { wall: '#fff7d6', roof: '#ff9a5c', trim: '#c9926a', swing: true } },
-  cafe: { name: 'Quán cà phê Mây', owner: 'co_ngan', x: 7.5, z: 41, style: { wall: '#ffffff', roof: '#9fd6f0', trim: '#c9926a', cafe: true } },
+  tu: { name: 'Nhà Bà Tư', owner: 'ba_tu', x: -7.5, z: 55.5, style: { wall: '#fff1dd', roof: '#c79cf2', trim: '#a87458', porch: true, flowers: '#f6a6b9' } },
+  duy: { name: 'Nhà Anh Duy', owner: 'anh_duy', x: -9.5, z: 45, style: { wall: '#e8f4ff', roof: '#6fb7e0', trim: '#7c6a8f', books: true } },
+  mai: { name: 'Nhà Cô Mai', owner: 'co_mai', x: -5, z: 38.5, style: { wall: '#fff0f3', roof: '#f47a93', trim: '#c9926a', vines: '#e85aa6' } },
+  ba: { name: 'Xưởng mộc Ông Ba', owner: 'ong_ba', x: 6, z: 38.5, style: { wall: '#f0d9b8', roof: '#a8724f', trim: '#7a5238', workshop: true } },
+  su: { name: 'Nhà Bé Su', owner: 'be_su', x: 9.5, z: 45.5, style: { wall: '#fff7d6', roof: '#ff9a5c', trim: '#c9926a', swing: true } },
+  cafe: { name: 'Quán cà phê Mây', owner: 'co_ngan', x: 7.5, z: 55, style: { wall: '#ffffff', roof: '#9fd6f0', trim: '#c9926a', cafe: true } },
   // (GĐ21) Mũi Én — hòn đảo phía đông
   hai: { name: 'Chòi gác đèn của Ông Hải', owner: 'ong_hai', x: 65.2, z: -3.5, style: { wall: '#f4f1ea', roof: '#c8554a', trim: '#8a6a55' } },
   sao: { name: 'Nhà Bà Sáo', owner: 'ba_sao', x: 57.5, z: 10.5, style: { wall: '#f6ead8', roof: '#b9a4c9', trim: '#a87458', flowers: '#c9b8a0' } },
@@ -32,7 +34,7 @@ export const HOUSES = {
   nhai: { name: 'Nhà bà Nhài', owner: 'ba_nhai', with: ['sen'], x: -33.4, z: -36.6, face: [-37, -31], style: { wall: '#fff6ea', roof: '#e8a0b4', trim: '#a87458', flowers: '#ffffff' } },
   que: { name: 'Lán ong ông Quế', owner: 'ong_que', x: -85, z: -46.5, face: [-80, -42], style: { wall: '#efdcb8', roof: '#8a6a50', trim: '#6f5238' } },
   tra: { name: 'Nhà chị Trà', owner: 'chi_tra', with: ['be_mat'], x: -62.6, z: -68.6, face: [-56, -61], style: { wall: '#f2f7e6', roof: '#7fb36a', trim: '#8a6a55', swing: true } },
-  school: { name: 'Trường làng', owner: null, x: -11.4, z: 37.6, style: { wall: '#fff3e0', roof: '#e8384f', trim: '#ffffff', school: true } },
+  school: { name: 'Trường làng', owner: null, x: -11.4, z: 51.6, style: { wall: '#fff3e0', roof: '#e8384f', trim: '#ffffff', school: true } },
 };
 
 // Dân làng mới (4 khách quen trong data/regulars.js cũng sống ở làng — lấy hình dáng từ đó)
@@ -150,18 +152,18 @@ export const ACTIVITIES = {
 
 // Chỗ đứng / ngồi. node = điểm đường gần nhất (đi theo đường đá). rot = hướng nhìn (độ, 0 = về phía nam)
 export const SPOTS = {
-  well: { x: 1.3, z: 34.9, rot: 200, node: 'E' },
-  bench_w: { x: -2.3, z: 35.7, rot: 60, node: 'W' },
-  bench_e: { x: 2.3, z: 32.3, rot: 240, node: 'NE' },
-  cafe_t: { x: 5.0, z: 39.4, rot: 230, node: 'd_cafe' },
-  cafe_c: { x: 6.2, z: 38.6, rot: 230, node: 'd_cafe' },
-  dock: { x: 0.4, z: 50.4, rot: 0, node: 'pier' },
-  garden_tu: { x: -4.9, z: 43.8, rot: 120, node: 'd_tu' },
-  porch_tu: { x: -6.1, z: 39.6, rot: 45, node: 'd_tu' },
-  mai_garden: { x: -7.6, z: 26.6, rot: 100, node: 'd_mai' },
-  workshop: { x: 8.4, z: 26.4, rot: 250, node: 'd_ba' },
-  swing_su: { x: 11.4, z: 34.6, rot: 250, node: 'd_su' },
-  plaza_s: { x: -0.6, z: 37.2, rot: 180, node: 'S' },
+  well: { x: 1.3, z: 48.9, rot: 200, node: 'E' },
+  bench_w: { x: -2.3, z: 49.7, rot: 60, node: 'W' },
+  bench_e: { x: 2.3, z: 46.3, rot: 240, node: 'NE' },
+  cafe_t: { x: 5.0, z: 53.4, rot: 230, node: 'd_cafe' },
+  cafe_c: { x: 6.2, z: 52.6, rot: 230, node: 'd_cafe' },
+  dock: { x: 0.4, z: 64.4, rot: 0, node: 'pier' },
+  garden_tu: { x: -4.9, z: 57.8, rot: 120, node: 'd_tu' },
+  porch_tu: { x: -6.1, z: 53.6, rot: 45, node: 'd_tu' },
+  mai_garden: { x: -7.6, z: 40.6, rot: 100, node: 'd_mai' },
+  workshop: { x: 8.4, z: 40.4, rot: 250, node: 'd_ba' },
+  swing_su: { x: 11.4, z: 48.6, rot: 250, node: 'd_su' },
+  plaza_s: { x: -0.6, z: 51.2, rot: 180, node: 'S' },
   fence: { x: 6.6, z: 8.2, rot: 300, node: 'm0' },
   shop_win: { x: 12.4, z: -1.3, rot: 190, node: 'e1' },
   // (GĐ22) Cồn Lặng
@@ -223,13 +225,13 @@ export const SCHEDULES = {
 
 // Đường đi (các điểm nối nhau). stone: true = lát đá.
 export const NODES = {
-  m0: { x: 7.4, z: 8.9 }, m1: { x: 4.6, z: 16.5 }, entry: { x: 0.6, z: 25.8 },
+  m0: { x: 7.6, z: 9.0 }, m1: { x: 6.2, z: 16.5 }, br_n: { x: 0.6, z: 22.4 }, br_s: { x: 0.6, z: 35.8 }, entry: { x: 0.6, z: 39.8 }, // (0.29) qua cầu dây văng
   e0: { x: 12.8, z: 7.6 }, e1: { x: 13.0, z: 1.2 }, // vòng qua đất của Cô Ngân
-  N: { x: 0, z: 30 }, NE: { x: 2.9, z: 31.1 }, E: { x: 4, z: 34 }, SE: { x: 2.9, z: 36.9 },
-  S: { x: 0, z: 38 }, SW: { x: -2.9, z: 36.9 }, W: { x: -4, z: 34 }, NW: { x: -2.9, z: 31.1 },
-  s1: { x: 0, z: 43 }, pier: { x: 0, z: 46.6 },
-  d_tu: { x: -6.0, z: 39.9 }, d_duy: { x: -7.5, z: 31.6 }, d_mai: { x: -3.9, z: 26.4 }, d_ba: { x: 4.8, z: 26.3 },
-  d_su: { x: 7.5, z: 32.0 }, d_cafe: { x: 5.9, z: 39.5 }, d_school: { x: -9.4, z: 37.0 },
+  N: { x: 0, z: 44 }, NE: { x: 2.9, z: 45.1 }, E: { x: 4, z: 48 }, SE: { x: 2.9, z: 50.9 },
+  S: { x: 0, z: 52 }, SW: { x: -2.9, z: 50.9 }, W: { x: -4, z: 48 }, NW: { x: -2.9, z: 45.1 },
+  s1: { x: 0, z: 57 }, pier: { x: 0, z: 60.6 },
+  d_tu: { x: -6.0, z: 53.9 }, d_duy: { x: -7.5, z: 45.6 }, d_mai: { x: -3.9, z: 40.4 }, d_ba: { x: 4.8, z: 40.3 },
+  d_su: { x: 7.5, z: 46 }, d_cafe: { x: 5.9, z: 53.5 }, d_school: { x: -9.4, z: 51 },
   // (GĐ22) Cồn Lặng
   co_in: { x: -32.2, z: 6.2 }, co_c: { x: -39.6, z: 7.6 }, co_pier: { x: -41, z: 15.6 }, d_luoi: { x: -41.6, z: 2.0 }, d_nhum: { x: -34.6, z: 12.2 },
   // (GĐ23) Đảo Ngàn Hương
@@ -241,7 +243,7 @@ export const NODES = {
   d_hai: { x: 64.6, z: -1.4 }, d_sao: { x: 56.4, z: 8.9 }, d_trieu: { x: 65.4, z: 11.2 },
 };
 export const EDGES = [
-  ['m0', 'm1', true], ['m1', 'entry', true], ['entry', 'N', true], ['m0', 'e0', false], ['e0', 'e1', false],
+  ['m0', 'm1', true], ['m1', 'br_n', true], ['br_n', 'br_s', false], ['br_s', 'entry', true], ['entry', 'N', true], ['m0', 'e0', false], ['e0', 'e1', false],
   ['N', 'NE', true], ['NE', 'E', true], ['E', 'SE', true], ['SE', 'S', true], ['S', 'SW', true], ['SW', 'W', true], ['W', 'NW', true], ['NW', 'N', true],
   ['S', 's1', true], ['s1', 'pier', true],
   ['SW', 'd_tu', true], ['W', 'd_duy', true], ['NW', 'd_mai', true], ['entry', 'd_mai', true], ['NE', 'd_ba', true], ['entry', 'd_ba', true],

@@ -26,6 +26,10 @@ export const MOODS = {
 };
 
 // Mảnh đất. x, z = tâm lô. owner = mã dân làng (data/village.js, data/regulars.js)
+// (0.29) Quy hoạch nông trại theo LƯỚI: cột x = -8,6 · -2,6 · 2,6 · 8,6 — hàng z = -0,5 · 4,5 · 11,3
+//   Lô Chợ (PLOT_SLOTS 0–3) ở giữa trong hàng rào; đất dân làng bao quanh: Duy (trái), Cô Ngân (phải), Bà Tư & Ông Ba (hàng dưới).
+//   Ô lưới còn trống để sau này xen thêm đất (dân làng hoặc đất mua ở Chợ): FARM_GRID_FREE.
+export const FARM_GRID_FREE = [[-8.6, -0.5], [8.6, -0.5], [-8.6, 11.3], [8.6, 11.3]];
 export const PARCELS = {
   tu_garden: {
     name: 'Mảnh vườn cũ của Bà Tư', owner: 'ba_tu', x: -2.6, z: 11.3, price: 3800, minHearts: 3, level: 3,
@@ -54,7 +58,7 @@ export const PARCELS = {
     },
   },
   ngan_lot: {
-    name: 'Đất trống của Cô Ngân', owner: 'co_ngan', x: 9.6, z: 4.0, price: 7500, minHearts: 5, level: 5,
+    name: 'Đất trống của Cô Ngân', owner: 'co_ngan', x: 8.6, z: 4.5, price: 7500, minHearts: 5, level: 5,
     story: 'Cô Ngân định mở quán thứ hai ở đây nhưng chưa đủ vốn.',
     lines: {
       refuse: 'Đất này cô định mở quán đấy... thân hơn chút nữa cô mới tính chuyện bán.',
@@ -67,7 +71,7 @@ export const PARCELS = {
     },
   },
   duy_plot: {
-    name: 'Vườn thực hành của thầy Duy', owner: 'anh_duy', x: -9.6, z: 10.0, price: 10000, minHearts: 6, level: 6,
+    name: 'Vườn thực hành của thầy Duy', owner: 'anh_duy', x: -8.6, z: 4.5, price: 10000, minHearts: 6, level: 6,
     story: 'Thầy Duy định làm vườn thực hành cho học trò, nhưng thấy bạn chăm vườn giỏi hơn.',
     lines: {
       refuse: 'Mình định cho học trò trồng cây ở đây... khi nào thân hơn mình mới bán được.',

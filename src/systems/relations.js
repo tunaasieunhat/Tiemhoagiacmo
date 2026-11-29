@@ -2,7 +2,7 @@
 // save.village = { rel: { id: { fp, talkDay, giftDay, done: {eventId: day}, known: {vkey: 'love'|...}, claimed: [3,5..] } }, flags: {} }
 import { FRIEND, BONDS } from '../../data/stories.js';
 import { REGULARS } from '../../data/regulars.js';
-import { calendarOf } from './calendar.js';
+import { isBirthdayOn } from './calendar.js';
 import { parseFlowerKey, tonesOf, meaningsOf, variantName } from './variants.js';
 import { applyReward } from './regulars.js';
 
@@ -42,9 +42,7 @@ export function tierName(hearts) {
 
 export function isBirthday(id, day) {
   const b = BONDS[id]?.birthday;
-  if (!b) return false;
-  const c = calendarOf(day);
-  return c.season.id === b.season && c.dayOfSeason === b.day;
+  return isBirthdayOn(b, day);
 }
 
 /** Được trò chuyện: chưa nói hôm nay, hoặc đang kể dở 1 sự kiện (kể tiếp được) */

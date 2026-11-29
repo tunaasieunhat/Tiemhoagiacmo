@@ -17,6 +17,7 @@ export const FRIEND = {
   gift: { love: 80, like: 45, neutral: 18, dislike: -25, hate: -50 }, // điểm khi tặng hoa
   quality: { 1: 0.8, 2: 1, 3: 1.25 },  // hoa càng nhiều sao càng được quý
   birthdayMult: 2,                      // tặng đúng sinh nhật: điểm × 2 (điểm trừ không nhân)
+  // (0.29) Sinh nhật mỗi người ghi dạng birthday: { m: tháng, d: ngày } theo lịch 365 ngày
   regularHeadStart: 40,                 // khách quen: mỗi chương truyện ở tiệm đã xong được tặng sẵn bấy nhiêu điểm
   tiers: [[0, 'Người lạ'], [1, 'Mới quen'], [3, 'Quen biết'], [5, 'Bạn bè'], [7, 'Bạn thân'], [9, 'Tri kỷ']],
 };
@@ -29,7 +30,7 @@ export const REACTION = {
 export const BONDS = {
   // ---------------------------------------------------------------- CỒN LẶNG (GĐ22)
   chu_luoi: {
-    birthday: { season: 'dong', day: 4 },
+    birthday: { m: 11, d: 10 },
     gifts: { love: ['saltdaisy', 'daisy:white', 'lily:white'], like: ['tone:natural', 'meaning:longing', 'sealavender'], dislike: ['tone:warm'], hate: ['meaning:congrats'] },
     giftLines: {
       love: '...Trắng. (Ông cầm bông hoa rất lâu.) Để đó. Chiều tao mang ra bến.',
@@ -62,7 +63,7 @@ export const BONDS = {
   },
   // ============ (GĐ23) Đảo Ngàn Hương ============
   ba_nhai: {
-    birthday: { season: 'xuan', day: 3 },
+    birthday: { m: 4, d: 1 },
     gifts: { love: ['lavender', 'rose:white', 'meaning:longing'], like: ['tone:pastel', 'peony', 'daisy'], dislike: ['marigold'], hate: ['rose:black'] },
     giftLines: {
       love: 'Mùi này... bà biết mùi này. Hồi xưa có người cũng hay mang sang cho bà. Cảm ơn cháu.',
@@ -94,7 +95,7 @@ export const BONDS = {
     events: [],
   },
   sen: {
-    birthday: { season: 'thu', day: 6 },
+    birthday: { m: 10, d: 1 },
     gifts: { love: ['sunflower', 'tulip:yellow', 'meaning:hope'], like: ['tone:warm', 'cosmos', 'carnation'], dislike: ['lily'], hate: ['rose:black'] },
     giftLines: {
       love: 'Hướng dương... Hồi nhỏ bà hay cắm hoa này trên bàn học của em. ...Cảm ơn chị.',
@@ -126,7 +127,7 @@ export const BONDS = {
     events: [],
   },
   ong_que: {
-    birthday: { season: 'dong', day: 2 },
+    birthday: { m: 12, d: 19 },
     gifts: { love: ['daisy:white', 'peony', 'meaning:love'], like: ['sunflower', 'tone:warm', 'marigold'], dislike: ['tulip'], hate: ['rose:black'] },
     giftLines: {
       love: '...Mẫu đơn. Ngày xưa có người bảo mẫu đơn là hoa cưới. Cảm ơn cô.',
@@ -158,7 +159,7 @@ export const BONDS = {
     events: [],
   },
   chi_tra: {
-    birthday: { season: 'ha', day: 4 },
+    birthday: { m: 5, d: 10 },
     gifts: { love: ['hydrangea', 'meaning:gratitude', 'cosmos:pink'], like: ['tone:cool', 'daisy', 'lavender'], dislike: ['orchid'], hate: ['rose:black'] },
     giftLines: {
       love: 'Trời đất ơi đẹp quá! Chị cắm trên bàn thờ ba con Mật nha em.',
@@ -190,7 +191,7 @@ export const BONDS = {
     events: [],
   },
   be_mat: {
-    birthday: { season: 'xuan', day: 6 },
+    birthday: { m: 4, d: 3 },
     gifts: { love: ['sunflower', 'marigold', 'meaning:joy'], like: ['tone:warm', 'tulip', 'daisy:yellow'], dislike: ['hydrangea'], hate: ['rose:black'] },
     giftLines: {
       love: 'Màu vàng như mật! Em cho ong coi nha chị!',
@@ -222,7 +223,7 @@ export const BONDS = {
     events: [],
   },
   nhum: {
-    birthday: { season: 'ha', day: 5 },
+    birthday: { m: 6, d: 19 },
     gifts: { love: ['hydrangea:blue', 'daisy:blue', 'saltdaisy:blue'], like: ['tone:cool', 'meaning:hope', 'cosmos'], dislike: ['lavender'], hate: ['rose:black'] },
     giftLines: {
       love: 'Màu xanh! Chị ơi biển thiệt nó màu này hả? Cháu cất dưới gối nha!',
@@ -256,7 +257,7 @@ export const BONDS = {
 
   // ---------------------------------------------------------------- MŨI ÉN (GĐ21)
   ong_hai: {
-    birthday: { season: 'thu', day: 3 },
+    birthday: { m: 10, d: 3 },
     gifts: { love: ['beachglory', 'sealavender:dusk'], like: ['sealavender', 'meaning:longing', 'tone:cool'], dislike: ['sunflower'], hate: ['meaning:farewell'] },
     giftLines: {
       love: 'Muống biển... Con bé Én hồi nhỏ hay kết thành vòng đội đầu. Cảm ơn cháu, ông để nó cạnh cây đèn.',
@@ -288,7 +289,7 @@ export const BONDS = {
     events: [],
   },
   trieu: {
-    birthday: { season: 'xuan', day: 6 },
+    birthday: { m: 4, d: 5 },
     gifts: { love: ['saltdaisy', 'hydrangea:blue'], like: ['tone:cool', 'meaning:hope', 'daisy'], dislike: ['carnation'], hate: ['rose:black'] },
     giftLines: {
       love: 'Hoa tươi! Cánh nó mát lạnh chị ơi! Cháu vẽ nó vào sổ mưa được không?',
@@ -320,7 +321,7 @@ export const BONDS = {
     events: [],
   },
   ba_sao: {
-    birthday: { season: 'ha', day: 2 },
+    birthday: { m: 6, d: 21 },
     gifts: { love: ['sealavender', 'lavender'], like: ['tone:pastel', 'meaning:gratitude', 'peony'], dislike: ['cosmos'], hate: ['meaning:jealousy'] },
     giftLines: {
       love: 'Oải hương... còn tươi. (Bà đưa lên mũi rất lâu.) Hừm. Bụi vào mắt thôi, đừng có nhìn.',
@@ -354,7 +355,7 @@ export const BONDS = {
 
   // ---------------------------------------------------------------- BÀ TƯ
   ba_tu: {
-    birthday: { season: 'dong', day: 5 },
+    birthday: { m: 12, d: 21 },
     gifts: { love: ['tulip:purple', 'lavender', 'carnation'], like: ['daisy', 'hydrangea:white', 'tone:pastel'], dislike: ['sunflower'], hate: ['meaning:farewell'] },
     giftLines: {
       love: 'Trời ơi, đúng loại hoa ông nhà bà hay hái tặng bà ngày xưa... Cảm ơn con nhiều lắm.',
@@ -444,7 +445,7 @@ export const BONDS = {
 
   // ---------------------------------------------------------------- ANH DUY
   anh_duy: {
-    birthday: { season: 'ha', day: 3 },
+    birthday: { m: 7, d: 1 },
     gifts: { love: ['sunflower', 'peony'], like: ['tulip', 'rose:yellow', 'tone:warm'], dislike: ['lavender'], hate: ['meaning:jealousy'] },
     giftLines: {
       love: 'Hướng dương! Luôn hướng về mặt trời, giống như mình luôn... à không có gì! Cảm ơn bạn nha!',
@@ -535,7 +536,7 @@ export const BONDS = {
 
   // ---------------------------------------------------------------- CÔ MAI
   co_mai: {
-    birthday: { season: 'xuan', day: 6 },
+    birthday: { m: 4, d: 7 },
     gifts: { love: ['daisy:white', 'hydrangea', 'lily'], like: ['lavender', 'tone:pastel', 'meaning:purity'], dislike: ['rose:red'], hate: ['meaning:farewell'] },
     giftLines: {
       love: 'Ôi, đúng loài hoa mình thích nhất! Bạn tinh ý ghê, làm mình muốn làm thơ tặng bạn luôn.',
@@ -615,7 +616,7 @@ export const BONDS = {
 
   // ---------------------------------------------------------------- BÉ SU
   be_su: {
-    birthday: { season: 'thu', day: 2 },
+    birthday: { m: 9, d: 19 },
     gifts: { love: ['tulip', 'daisy:pink', 'cosmos'], like: ['sunflower', 'tone:warm', 'meaning:joy'], dislike: ['rose'], hate: ['meaning:farewell'] },
     giftLines: {
       love: 'Oaaa! Hoa đẹp quá chị ơi! Su đem về cắm cạnh giường mẹ!',
@@ -695,7 +696,7 @@ export const BONDS = {
 
   // ---------------------------------------------------------------- CÔ NGÂN
   co_ngan: {
-    birthday: { season: 'ha', day: 6 },
+    birthday: { m: 7, d: 3 },
     gifts: { love: ['tone:natural', 'daisy'], like: ['lavender', 'sunflower', 'hydrangea:mint'], dislike: ['hydrangea:pink', 'rose:red', 'orchid'], hate: ['meaning:jealousy'] },
     giftLines: {
       love: 'Mộc mạc mà đẹp, đúng gu của cô! Cô cắm ngay vào chai thủy tinh trên quầy.',
@@ -773,7 +774,7 @@ export const BONDS = {
 
   // ---------------------------------------------------------------- ÔNG BA
   ong_ba: {
-    birthday: { season: 'dong', day: 2 },
+    birthday: { m: 12, d: 23 },
     gifts: { love: ['sunflower', 'marigold'], like: ['tone:natural', 'hydrangea:blue', 'meaning:health'], dislike: ['tulip', 'tone:pastel'], hate: ['rose:black', 'meaning:jealousy'] },
     giftLines: {
       love: 'Hừm... hướng dương. Bà nhà tôi ngày xưa trồng đầy sân. (Ông quay đi, mắt hơi đỏ.) Cảm ơn cháu.',

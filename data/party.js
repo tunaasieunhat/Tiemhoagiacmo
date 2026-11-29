@@ -20,13 +20,13 @@ export const VENUES = {
     ['arch', -17.4, -4.6, 135], ['stand', -18.6, -12.8, 45], ['stand', -23.6, -6.4, 90], ['table', -22.4, -10.8, 0], ['table', -20.0, -13.4, 0],
     ['garland', -25.0, -9.8, 90], ['lantern', -17.0, -10.2, 0], ['carpet', -19.6, -6.6, 135],
   ] },
-  plaza: { name: 'Quảng trường Làng Hoa', center: [0, 34], slots: [
-    ['arch', -1.6, 30.2, 0], ['stand', -3.4, 31.4, 0], ['stand', 0.4, 31.0, 0], ['table', -2.8, 36.2, 20], ['table', 3.2, 32.4, -20],
-    ['garland', 0.4, 38.0, 0], ['lantern', 3.6, 36.4, 0], ['carpet', -1.6, 33.0, 0],
+  plaza: { name: 'Quảng trường Làng Hoa', center: [0, 48], slots: [
+    ['arch', -1.6, 44.2, 0], ['stand', -3.4, 45.4, 0], ['stand', 0.4, 45, 0], ['table', -2.8, 50.2, 20], ['table', 3.2, 46.4, -20],
+    ['garland', 0.4, 52, 0], ['lantern', 3.6, 50.4, 0], ['carpet', -1.6, 47, 0],
   ] },
-  beach: { name: 'Bãi biển phía nam', center: [10, 42.4], slots: [
-    ['arch', 12.4, 44.0, 30], ['stand', 9.0, 45.6, 30], ['stand', 13.6, 41.0, 30], ['table', 9.2, 41.4, 30], ['table', 11.6, 39.6, 30],
-    ['garland', 7.6, 43.4, 30], ['lantern', 14.8, 43.0, 0], ['carpet', 10.6, 43.4, 30],
+  beach: { name: 'Bãi biển phía nam', center: [10, 56.4], slots: [
+    ['arch', 12.4, 58, 30], ['stand', 9.0, 59.6, 30], ['stand', 13.6, 55, 30], ['table', 9.2, 55.4, 30], ['table', 11.6, 53.6, 30],
+    ['garland', 7.6, 57.4, 30], ['lantern', 14.8, 57, 0], ['carpet', 10.6, 57.4, 30],
   ] },
 };
 

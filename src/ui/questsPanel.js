@@ -1,6 +1,6 @@
 // Nhiệm vụ ngày / tuần
 import * as quests from '../systems/quests.js';
-import { calendarOf, dayOf } from '../systems/calendar.js';
+import { calendarOf, dayOf, daysLeftInWeek } from '../systems/calendar.js';
 import { formatDuration } from '../systems/time.js';
 import * as orders from '../systems/orders.js';
 import { ORDER_RULES } from '../../data/orders.js';
@@ -26,7 +26,7 @@ export class QuestsPanel {
     const now = this.game.now;
     const day = dayOf(now);
     const toDayEnd = day * 1440 - now;
-    const toWeekEnd = (Math.ceil(day / 7) * 7) * 1440 - now;
+    const toWeekEnd = (day - 1 + daysLeftInWeek(day)) * 1440 + 1440 - now; // hết Chủ Nhật (0.29)
     const block = (kind) => (s.quests?.[kind] || []).map((q, i) => {
       const t = quests.templateOf(kind, q.id);
       if (!t) return '';
@@ -51,7 +51,7 @@ export class QuestsPanel {
       <div class="mk-body">${block('daily') || '<p class="muted">Chưa có nhiệm vụ.</p>'}</div>
       <h3>Tuần này <small class="muted">· ${cal.season.name} · làm mới sau ${formatDuration(toWeekEnd)}</small></h3>
       <div class="mk-body">${block('weekly') || '<p class="muted">Chưa có nhiệm vụ.</p>'}</div>
-      <p class="muted small">1 ngày game = 24 phút thật, 1 tuần game = 7 ngày game. Cấp càng cao, nhiệm vụ càng khó và thưởng càng lớn.</p>`;
+      <p class="muted small">1 ngày game = 24 phút thật, 1 năm game = 365 ngày, nhiệm vụ tuần làm mới mỗi Thứ Hai. Cấp càng cao, nhiệm vụ càng khó và thưởng càng lớn.</p>`;
     this.hud.openModal('quests', `<h2>📋 Nhiệm vụ</h2>${tabs}${body}`);
   }
 

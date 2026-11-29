@@ -6,7 +6,7 @@
 import { PLAN_RULES, PLAN_TASKS, WEEKDAYS, TRADER } from '../../data/plan.js';
 import { FLOWERS } from '../../data/flowers.js';
 import { VARIANTS } from '../../data/variants.js';
-import { calendarOf } from './calendar.js';
+import { calendarOf, weekOf } from './calendar.js';
 
 const hash = (str) => { let h = 2166136261; for (const c of String(str)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
 const rngOf = (seed) => { let x = seed || 1; return () => { x = (x * 1103515245 + 12345) & 0x7fffffff; return x / 0x7fffffff; }; };
@@ -19,7 +19,7 @@ export function P(save) {
 }
 
 /** Chủ đề hôm nay (ngày 1 của mùa = Thứ Hai) */
-export const weekdayOf = (day) => WEEKDAYS[(calendarOf(day).dayOfSeason - 1) % WEEKDAYS.length];
+export const weekdayOf = (day) => WEEKDAYS[calendarOf(day).weekday]; // (0.29) thứ thật theo lịch 365 ngày
 /** Hệ số hiệu ứng hôm nay, vd effect(day, 'wholesale') → 1,3 vào Thứ Hai, còn lại 1 */
 export const effect = (day, key) => weekdayOf(day).effect[key] ?? (key === 'trader' ? false : 1);
 
@@ -103,7 +103,7 @@ export function check(save, day, names = {}) {
 // ---------------- 🚢 Thuyền buôn Thứ Tư ----------------
 /** 3 món hạt màu hiếm/ít gặp của tuần (cố định theo tuần) */
 export function traderOffers(save, day, level = 1) {
-  const week = Math.floor((day - 1) / 7);
+  const week = weekOf(day); // tuần lịch (0.29)
   const r = rngOf(hash(`trader|${week}|${save.player?.name || ''}`));
   const all = [];
   for (const [sp, vs] of Object.entries(VARIANTS)) {

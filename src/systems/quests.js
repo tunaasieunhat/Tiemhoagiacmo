@@ -1,4 +1,5 @@
 // Nhiệm vụ ngày / tuần (thuần dữ liệu)
+import { weekOf } from './calendar.js';
 import { QUESTS, QUEST_TEMPLATES } from '../../data/quests.js';
 
 const tierOfLevel = (lv) => (lv >= 7 ? 2 : lv >= 4 ? 1 : 0);
@@ -23,7 +24,7 @@ function pickQuests(list, count, rng, { level, online, flags = {} }) {
 /** Làm mới nhiệm vụ khi sang ngày / tuần game mới. Trả về true nếu có thay đổi */
 export function refreshQuests(save, day, { rng = Math.random, online = false } = {}) {
   const q = save.quests || (save.quests = createQuestState());
-  const week = Math.floor((day - 1) / 7) + 1;
+  const week = weekOf(day) + 1; // (0.29) tuần lịch thật: Thứ Hai → Chủ Nhật
   let changed = false;
   if (q.day !== day) { q.day = day; q.daily = pickQuests(QUEST_TEMPLATES.daily, QUESTS.perDay, rng, { level: save.player.level, online, flags: save.story?.flags || {} }); changed = true; }
   if (q.week !== week) { q.week = week; q.weekly = pickQuests(QUEST_TEMPLATES.weekly, QUESTS.perWeek, rng, { level: save.player.level, online, flags: save.story?.flags || {} }); changed = true; }

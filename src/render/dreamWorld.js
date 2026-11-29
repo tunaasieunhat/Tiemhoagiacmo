@@ -172,7 +172,7 @@ export class DreamWorld {
     hull.add(this.mast);
     g.add(hull);
     this.tarp = sphere(1, '#b7b3a8', 10); this.tarp.scale.set(1.65, 0.62, 0.8); this.tarp.position.y = 0.45; g.add(this.tarp);
-    g.position.set(9.3, 0, 21.9); g.rotation.y = 0.5;
+    g.position.set(9.3, 0, 35.9); g.rotation.y = 0.5; // (0.29) làng dời ra đảo riêng
     this.boat = g; this.hull = hull;
     this.root.add(g);
   }
@@ -240,7 +240,7 @@ export class DreamWorld {
     this.mast.visible = afloat;
     if (afloat) { this.tarp.visible = false; this.hull.visible = true; }
     this.boat.userData.pick = st.boat ? { kind: 'sail' } : null;
-    if (afloat) { this.boat.position.set(2.6, -1.0, 50.2); this.boat.rotation.y = -0.4; } else { this.boat.position.set(9.3, 0, 21.9); this.boat.rotation.y = 0.5; }
+    if (afloat) { this.boat.position.set(2.6, -1.0, 64.2); this.boat.rotation.y = -0.4; } else { this.boat.position.set(9.3, 0, 35.9); this.boat.rotation.y = 0.5; }
     this.lamp.visible = st.ending === 'all';
     this.awake = st.ending === 'wake' || st.ending === 'all';
   }

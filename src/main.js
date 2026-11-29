@@ -1,5 +1,6 @@
 // Điểm khởi động game.
 import { applyTestUnlock, TEST_BUILD } from './testBuild.js';
+import { GAME_VERSION } from './version.js';
 import './ui/fonts.js';
 import './ui/style.css';
 import { Emitter } from './core/events.js';
@@ -221,7 +222,7 @@ async function boot() {
     },
   });
   if (isNative()) document.body.classList.add('native');
-  if (TEST_BUILD) { const t = document.createElement('div'); t.className = 'test-badge'; t.textContent = '🧪 BẢN THỬ · chưa phát hành'; document.body.appendChild(t); }
+  if (TEST_BUILD) { const t = document.createElement('div'); t.className = 'test-badge'; t.textContent = `🧪 Beta test ${GAME_VERSION}`; document.body.appendChild(t); }
 
   window.__game = game; // để thử nghiệm trong console trình duyệt
   console.info('Khởi động từ:', startSource);

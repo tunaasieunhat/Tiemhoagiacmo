@@ -1,7 +1,7 @@
 // =============================================================
 //  📅 KẾ HOẠCH HÔM NAY & LỊCH TUẦN (GĐ25)
 //  Mỗi ngày game có 5 việc gợi ý (chọn theo tình hình của bạn). Làm xong từng việc nhận quà nhỏ, xong cả 5 nhận quà lớn.
-//  Mỗi ngày trong tuần (tuần = 7 ngày game = 1 mùa) có một chủ đề riêng với hiệu ứng thật.
+//  Mỗi ngày trong tuần (thứ thật theo lịch 365 ngày, xem data/seasons.js) có một chủ đề riêng với hiệu ứng thật.
 // =============================================================
 
 export const PLAN_RULES = {

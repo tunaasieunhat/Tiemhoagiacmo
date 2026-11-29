@@ -209,6 +209,20 @@ docs/            KIEN_TRUC.md (kiến trúc + bảng dữ liệu), HUONG_DAN_SUP
   `act` làm mai/hòa giải bằng 1 bông hoa (ý nghĩa hợp/xấu ảnh hưởng tỉ lệ); `decide` (vĩnh viễn) + `perkMult(key: wholesale|spawn|tips)` nhân vào wholesaleEach /
   spawnMult / tiền bo; `memoryOf` hiện trong bảng dân làng (`.vg-memo`); học trò `takeApprentice/lesson/partnerGift/challenge`). UI `src/ui/lifePanel.js` (`data-lf`, nút 👪;
   buổi học chạy `runMiniGame(subjects[x].game)` rồi `game.lifeLesson`). Không ai rời làng (tránh vỡ cảnh cốt truyện) — hệ quả là tình cảm, cặp quan hệ, kinh tế.
+- **Bản 0.29 (beta test 0.29.1)**: (1) **Lịch 365 ngày** — `CALENDAR` trong `data/seasons.js` (monthDays, seasonOfMonth Xuân T2–T4 · Hạ T5–T7 · Thu T8–T10 ·
+  Đông T11–T1, `start` = ngày game 1 là 1/2, `firstWeekday`, bảng âm lịch `lunar.tet/trungthu` theo năm thật). `calendarOf(day)` trả thêm month/date/weekday/
+  weekdayName/text/seasonDays/realYear; `weekOf`, `daysLeftInWeek`, `monthGrid` (lịch tháng trong bảng 📅), `birthdayDate/isBirthdayOn` (sinh nhật `{ m, d }`,
+  kiểu cũ `{season, day}` vẫn đọc được). FESTIVALS dùng `dates: [[t,n]]` | `lunar` + `len` | `range` + `weekend`. Thứ trong tuần thật: `plan.weekdayOf` =
+  `WEEKDAYS[calendarOf(day).weekday]`; nhiệm vụ tuần theo `weekOf`. Bỏ điều kiện mùa ở nụ Bà Tư và chương h18 (mùa giờ dài ~3 tháng game).
+  (2) **Khung cốt truyện** `.story-track` (hud `updateStoryTrack`, chạy trong sự kiện refresh): mạch đang có việc → chương + mục tiêu; ⇄ đổi mạch, 📍 chỉ đường;
+  bấm = `notebook.openStory(arc)` (bảng 'story' có thẻ theo mạch; thẻ Cốt truyện đã bỏ khỏi Sổ tay, `notebook.open('story')` tự chuyển sang bảng mới).
+  (3) **Làng là đảo riêng**: mọi tọa độ làng đã dời +14 theo z (tâm (0,48)); `VILLAGE.bridge` = cầu dây văng "Cầu Mây" (`buildBridge` trong src/render/village.js),
+  dân làng qua cầu bằng nút `br_n → br_s`. Thêm đồ/cảnh ở làng: dùng tọa độ mới (z ≈ 34–62).
+  (4) **Nông trại theo lưới**: PARCELS Duy (-8,6; 4,5) · Cô Ngân (8,6; 4,5) · Bà Tư/Ông Ba hàng z 11,3; ô trống cho sau này `FARM_GRID_FREE` (data/land.js).
+  (5) **Mở tính năng theo cấp**: `data/unlocks.js` (FEATURES id/level/flag/acts/video/try/desc), `src/systems/unlocks.js` (`save.feat.seen` lười; save cũ coi như đã
+  xem các tính năng đang mở). Nút chưa mở có lớp `.feat-locked` (ẩn); mở mới ⇒ `hud.openFeature(id, true)` (video `public/features/<id>.mp4`, nút ▶ Thử ngay = bấm
+  `data-act` của tính năng). Danh sách + xem lại video: ⚙️ › "🔓 Các tính năng" (`data-act="features"`). Video tính năng quay bằng đồng hồ ảo 960×540.
+  (6) **Màn hình nhỏ**: khối CSS "(0.29) TỐI ƯU MÀN HÌNH NHỎ" cuối style.css (≤ 400px cao: chip nhỏ, cột nút cuộn được). Kiểm thêm khổ 640×360 và 568×320.
 - **Video quảng cáo bản mới** (0.28): `data/promo.js` (id, video/poster trong `public/promo/`, delaySeconds, newPlayers), `src/ui/promo.js`
   (`maybePromo(hud)` gọi trong sự kiện `refresh`, hiện 1 lần cho mỗi `id` — lưu `localStorage` khóa `thgm:promo`; đợi game rảnh: không có cảnh truyện/bảng/mini game;
   `openPromo({music})` tạm dừng nhạc nền qua `music.hold`). Nút "🎬 Xem video giới thiệu bản mới" trong ⚙️ Cài đặt (`data-act="promo"`).

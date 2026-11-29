@@ -42,7 +42,7 @@ export const FISH_RULES = {
 // Chỗ câu: at = tọa độ điểm chạm 🎣 trên bản đồ. need = dấu cốt truyện phải có. night/lowTide/fog: điều kiện mở.
 export const FISH_SPOTS = {
   pond: { name: 'Ao nông trại', icon: '🪷', at: [-14.2, 7.2], water: 'ngọt', desc: 'Cá nước ngọt hiền lành, hợp để tập quăng cần.' },
-  vpier: { name: 'Cầu tàu Làng Hoa', icon: '⚓', at: [-1.4, 51.2], water: 'biển', desc: 'Cá ven bờ, chiều tối có mực.' },
+  vpier: { name: 'Cầu tàu Làng Hoa', icon: '⚓', at: [-1.4, 65.2], water: 'biển', desc: 'Cá ven bờ, chiều tối có mực.' },
   endock: { name: 'Bến Mũi Én', icon: '⛵', at: [50.3, 4.2], water: 'biển', need: 'boat_ready', desc: 'Nước lạnh, cá biển khơi theo sương vào.' },
   cpier: { name: 'Cầu tàu Cồn Lặng', icon: '🌫️', at: [-41, 18.6], water: 'biển', desc: 'Cá biển theo luồng nước sâu. Đôi khi móc được vật lạ.' },
   lagoon: { name: 'Đầm nước lợ', icon: '🦀', at: [-46.2, 5.2], water: 'lợ', desc: 'Cua, tôm, lươn trú trong bùn đầm.' },

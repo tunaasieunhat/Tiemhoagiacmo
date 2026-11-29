@@ -159,7 +159,7 @@ export const VAN_SCENES = {
     ['co_ngan', 'Cái cô áo trắng đó ngồi quán cô từ sáng tới giờ. Gọi một ly cà phê đen, không đường, không uống.'],
     ['co_ngan', 'think', 'Cô ấy hỏi cô: “Làng này một năm tổ chức bao nhiêu đám cưới? Bao nhiêu tiệc sinh nhật? Ai trang trí?”'],
     ['co_ngan', 'Cô nói: tiệm hoa chỉ bán hoa thôi, có ai trang trí đâu. Mỗi nhà tự cắm lấy.'],
-    ['place', 'van', 8.6, 39.6, 'you'],
+    ['place', 'van', 8.6, 53.6, 'you'],
     ['emote', 'van', '💭'],
     ['van', 'Thấy chưa. Một làng mỗi năm mười mấy bữa tiệc, mà không ai làm dịch vụ trang trí. Vạn Phát sẽ làm. Có đội ngũ, có kho hoa, có xe.'],
     ['choice', [
@@ -344,12 +344,12 @@ export const VAN_SCENES = {
 
   v5_wed: { title: 'Đám cưới trên bãi biển', lines: [
     ['fx', 'dark', true],
-    ['place', 'you', 7.8, 40.0, [10.6, 43.4]],
-    ['place', 'co_mai', 10.4, 42.8, 'anh_duy'],
-    ['place', 'anh_duy', 11.4, 42.0, 'co_mai'],
-    ['place', 'ba_tu', 8.4, 44.4, 'co_mai'],
-    ['place', 'van', 6.6, 41.6, [10.6, 42.8]],
-    ['cam', [9.6, 42.4], 1.5],
+    ['place', 'you', 7.8, 54, [10.6, 57.4]],
+    ['place', 'co_mai', 10.4, 56.8, 'anh_duy'],
+    ['place', 'anh_duy', 11.4, 56, 'co_mai'],
+    ['place', 'ba_tu', 8.4, 58.4, 'co_mai'],
+    ['place', 'van', 6.6, 55.6, [10.6, 56.8]],
+    ['cam', [9.6, 56.4], 1.5],
     ['fx', 'dark', false],
     ['nar', 'Chiều cuối mùa. Gió biển thổi qua cổng hoa bạn dựng. Cả làng ngồi trên cát, ai cũng mặc áo đẹp nhất.'],
     ['nar', '{wed_good?Cổng hoa đẹp đến mức mấy người khách từ Ngàn Hương sang cũng dừng lại chụp hình. Cô Mai đứng dưới cổng hoa, như đứng trong một giấc mơ.|Hoa bày chưa thật khéo, nhưng cô Mai cười suốt buổi. Cô nói: hoa của người quen cắm, đẹp hơn hoa ở đâu.}'],
