@@ -26,6 +26,7 @@ export const ONLINE = {
   // (0.29.4) App BETA: hỏi bản pre-release cố định "ban-thu" (tên dạng "🧪 Bản thử 0.29.4 (lượt 7)") — có bản beta mới hơn thì báo + nút tải (không bắt buộc)
   betaReleaseApi: 'https://api.github.com/repos/tunaasieunhat/Tiemhoagiacmo/releases/tags/ban-thu',
   betaApkFile: 'TiemHoaGiacMo-BanThu.apk',
+  forceBetaUpdate: true,  // (0.29.5) app BETA: có bản beta mới hơn ⇒ BẮT BUỘC tải (che toàn màn hình). false = chỉ báo nhỏ, có nút "Để sau"
   apkFileName: 'TiemHoaGiacMo.apk',
   forceAppUpdate: true,   // false = chỉ hiện thông báo nhỏ, có nút "Để sau"
 

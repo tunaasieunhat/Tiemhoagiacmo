@@ -73,7 +73,7 @@ export function startUpdateChecks(emitter) {
         const info = await checkNative();
         if (info && notified !== info.version) {
           notified = info.version;
-          emitter.emit(ONLINE.forceAppUpdate && !info.beta ? 'app-update-required' : 'update-available', { ...info, native: true });
+          emitter.emit((info.beta ? ONLINE.forceBetaUpdate : ONLINE.forceAppUpdate) ? 'app-update-required' : 'update-available', { ...info, native: true });
         }
         return;
       }

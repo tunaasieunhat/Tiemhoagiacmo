@@ -135,7 +135,7 @@ export class BetaTools {
 
   misc() {
     return `<div class="bt-card st-wide"><b>🎒 Tài nguyên</b><div class="bt-row"><button class="btn" data-bt="coins">+100.000 💰</button><button class="btn" data-bt="tickets">+20 🎟️ vé may mắn</button><button class="btn" data-bt="xp">+500 XP</button></div></div>
-      <div class="bt-card st-wide"><b>📣 Thông báo cập nhật</b><div class="bt-row"><button class="btn" data-bt="notice">Xem lại bảng "Có gì mới" của bản beta</button></div></div>
+      <div class="bt-card st-wide"><b>📣 Thông báo cập nhật</b><div class="bt-row"><button class="btn" data-bt="notice">Xem lại bảng "Có gì mới" của bản beta</button><button class="btn" data-bt="force">⛔ Xem thử màn hình bắt buộc cập nhật</button></div></div>
       <div class="bt-card st-wide"><b>🎬 Video</b><div class="bt-row"><button class="btn" data-bt="act" data-id="promo">Video giới thiệu bản 0.28</button><button class="btn" data-bt="act" data-id="features">Video từng tính năng</button></div></div>
       <div class="bt-card st-wide"><b>🗑️ Save thử</b><p class="small muted">Xóa save khách trên máy này rồi tải lại: bản beta sẽ mở sẵn mọi tính năng (cấp 30) như lần đầu.</p><button class="btn danger" data-bt="reset">🗑️ Làm lại save thử</button></div>`;
   }
@@ -158,6 +158,7 @@ export class BetaTools {
     const reopen = () => this.open();
     if (act === 'tab') { this.tab = b.dataset.id; reopen(); return; }
     if (act === 'open-tools') { this.open('new'); return; }
+    if (act === 'force') { hud.closeModal(); const v = GAME_VERSION.split('.').map(Number); hud.showForceUpdate({ beta: true, preview: true, version: `${v[0]}.${v[1]}.${v[2] + 1}`, notes: CHANGELOG[0]?.notes || [], apkUrl: '' }); return; }
     if (act === 'notice') { lsSet(SEEN_KEY, ''); this.noticed = false; this.bootAt = 0; hud.closeModal(); this.maybeNotice(); return; }
     if (act === 'act') { hud.closeModal(); setTimeout(() => { const x = document.createElement('button'); x.dataset.act = b.dataset.id; hud.root.appendChild(x); x.click(); x.remove(); }, 30); return; }
     if (act === 'goto') {

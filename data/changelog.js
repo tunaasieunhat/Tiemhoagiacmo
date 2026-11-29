@@ -4,6 +4,13 @@
 // =============================================================
 export const CHANGELOG = [
   {
+    version: '0.29.5',
+    notes: [
+      '⛔ (Chỉ APK beta) Bắt buộc cập nhật: khi đã có bản beta mới hơn trên GitHub, app beta che toàn màn hình và yêu cầu tải APK beta mới mới chơi tiếp (tiến độ giữ nguyên). Tắt được bằng forceBetaUpdate trong data/online.js',
+      '🧪 Công cụ Beta › Khác: nút "Xem thử màn hình bắt buộc cập nhật"',
+    ],
+  },
+  {
     version: '0.29.4',
     notes: [
       '📣 (Chỉ bản beta) Thông báo cập nhật: lần đầu mở một bản beta mới sẽ hiện bảng "Có gì mới" liệt kê thay đổi kể từ lần bạn mở trước, kèm nút mở công cụ thử. Xem lại trong 🧪 › Khác',

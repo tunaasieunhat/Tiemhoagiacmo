@@ -498,6 +498,7 @@ export class Hud {
       el.id = 'force-update';
       document.body.appendChild(el);
       el.addEventListener('click', (e) => {
+        if (e.target.closest('[data-fu-close]')) { el.classList.add('hidden'); return; }
         const b = e.target.closest('[data-fu]');
         if (b) this.doForceUpdate(b);
       });
@@ -506,14 +507,15 @@ export class Hud {
     const notes = (v.notes || []).slice(0, 4).map((n) => `<li>${esc(n)}</li>`).join('');
     el.innerHTML = `
       <div class="fu-card">
-        <div class="fu-icon">🌷</div>
-        <h2>Có phiên bản mới!</h2>
+        <div class="fu-icon">${v.beta ? '🧪' : '🌷'}</div>
+        <h2>${v.beta ? 'Có bản beta mới!' : 'Có phiên bản mới!'}</h2>
         <p class="fu-ver">${v.version ? `Bản ${esc(GAME_VERSION)} → <b>${esc(v.version)}</b>` : `Bản đang dùng: ${esc(GAME_VERSION)}`}</p>
         ${v.cloud ? '<p>Tiến độ trên mạng của bạn được lưu bởi bản game mới hơn.</p>' : ''}
         ${notes ? `<ul class="fu-notes">${notes}</ul>` : ''}
-        <p class="fu-must">Bạn cần tải bản mới để tiếp tục chơi.</p>
-        <button class="btn primary wide" data-fu="${esc(v.apkUrl || ONLINE.apkDownloadUrl || '')}">⬇️ Tải bản mới</button>
-        <p class="muted small">Tải xong, mở file <b>${esc(ONLINE.apkFileName || 'TiemHoaGiacMo.apk')}</b> và bấm <b>Cập nhật</b>. Tiến độ chơi được giữ nguyên.</p>
+        <p class="fu-must">${v.beta ? 'Bản beta này đã cũ — cần tải bản beta mới để tiếp tục thử.' : 'Bạn cần tải bản mới để tiếp tục chơi.'}</p>
+        <button class="btn primary wide" data-fu="${esc(v.apkUrl || ONLINE.apkDownloadUrl || '')}">⬇️ ${v.beta ? 'Tải APK beta mới' : 'Tải bản mới'}</button>
+        <p class="muted small">Tải xong, mở file <b>${esc(v.beta ? ONLINE.betaApkFile : (ONLINE.apkFileName || 'TiemHoaGiacMo.apk'))}</b> và bấm <b>Cập nhật</b>. Tiến độ chơi được giữ nguyên.</p>
+        ${v.preview ? '<button class="btn wide" data-fu-close="1">✕ Đóng (chỉ xem thử trong bản beta)</button>' : ''}
       </div>`;
     el.classList.remove('hidden');
   }

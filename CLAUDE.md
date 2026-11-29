@@ -228,6 +228,7 @@ docs/            KIEN_TRUC.md (kiến trúc + bảng dữ liệu), HUONG_DAN_SUP
   Nhảy ngày = gán thẳng `save.time.gameMinutes` + `applyWeatherVisuals(true)` (không mô phỏng); +giờ/+ngày dùng `fastForward`. Thêm tính năng mới vào beta ⇒ thêm nút thử ở thẻ "Có gì mới".
   (0.29.4) **Thông báo cập nhật beta**: `BetaTools.maybeNotice` (localStorage `thgm:betaSeen`, bảng 'beta-new' liệt kê CHANGELOG mới hơn bản đã xem; beta không tự bật video promo).
   APK beta: `updater.checkNative` khi TEST_BUILD hỏi `ONLINE.betaReleaseApi` (tag ban-thu, số phiên bản lấy từ TÊN release, file `betaApkFile`) ⇒ banner không bắt buộc (`v.beta`).
+  (0.29.5) `ONLINE.forceBetaUpdate` (mặc định true) ⇒ beta mới hơn = `app-update-required` (màn hình bắt buộc, chữ & tên file beta theo `v.beta`); xem thử bằng 🧪 › Khác (`v.preview` có nút đóng).
   Workflow android-test ghi ghi chú changelog (dòng '- ') vào release ban-thu để banner hiện được ghi chú.
   (6) **Màn hình nhỏ**: khối CSS "(0.29) TỐI ƯU MÀN HÌNH NHỎ" cuối style.css (≤ 400px cao: chip nhỏ, cột nút cuộn được). Kiểm thêm khổ 640×360 và 568×320.
 - **Video quảng cáo bản mới** (0.28): `data/promo.js` (id, video/poster trong `public/promo/`, delaySeconds, newPlayers), `src/ui/promo.js`

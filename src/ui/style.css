@@ -1853,3 +1853,4 @@ button.test-badge { pointer-events: auto; cursor: pointer; font-family: inherit;
 .bn-ver { background: #fff; border: 2px solid #f3d3c0; border-radius: 14px; padding: 6px 10px; }
 .bn-ver.cur { border-color: #e8849f; background: #fff7fa; }
 .bn-ver ul { margin: 3px 0 0; padding-left: 18px; font-size: 12.5px; }
+#force-update .fu-card { max-height: calc(100dvh - 16px - var(--safe-top) - var(--safe-bottom)); overflow-y: auto; } /* (0.29.5) màn thấp: cuộn được, không mất nút */
