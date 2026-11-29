@@ -4,6 +4,12 @@
 // =============================================================
 export const CHANGELOG = [
   {
+    version: '0.29.3',
+    notes: [
+      '🧪 (Chỉ bản beta) Bộ công cụ Beta: bấm nhãn "🧪 Beta test" ở góc dưới — xem có gì mới, đặt cấp / chơi như người mới / lên cấp như thật để xem từng tính năng mở, nhảy tới ngày lễ hoặc tháng bất kỳ, đổi giờ & thời tiết, chiếu cảnh truyện đang chờ, đi nhanh tới Cầu Mây, làng, các đảo, thêm tiền & vé, làm lại save thử',
+    ],
+  },
+  {
     version: '0.29.2',
     notes: [
       '🔓 Giãn mốc mở tính năng cho người mới (mỗi tính năng cách nhau ~2 cấp): Vận May cấp 3 · Sổ quản lý 5 · Trang trí 7 · Nhà Lai Tạo 9 · Bạn bè 11 · Đời sống làng 13 · Khu Vui Chơi 14 · Xếp hạng 15 · Phong cách 17 · Vườn ươm 19 · Chợ & Quần đảo 21',

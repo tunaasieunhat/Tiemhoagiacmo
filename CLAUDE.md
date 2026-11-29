@@ -224,6 +224,8 @@ docs/            KIEN_TRUC.md (kiến trúc + bảng dữ liệu), HUONG_DAN_SUP
   `data-act` của tính năng). Danh sách + xem lại video: ⚙️ › "🔓 Các tính năng" (`data-act="features"`). Video tính năng quay bằng đồng hồ ảo 960×540.
   (0.29.2) Giãn mốc: luck 3 · manage 5 · decor 7 · lab 9 · friends 11 · life 13 · fun 14 (cùng FUN_RULES.storyNeed & f1) · rank 15 · style 17 · garden 19 · econ 21.
   `game.featureOpen(id)` dùng cho Nhà Lai Tạo, Đời sống làng, điểm danh, vé Vận May. Save cũ (cấp > 1 hoặc có XP lúc khởi tạo `save.feat`) có `feat.keep` = giữ mọi tính năng.
+  (0.29.3) **Bộ công cụ Beta** `src/ui/betaTools.js` (CHỈ khi TEST_BUILD: main.js import động, nhãn `.test-badge` là nút mở; `window.__beta`; nút `data-bt`; thẻ new/level/time/story/go/misc).
+  Nhảy ngày = gán thẳng `save.time.gameMinutes` + `applyWeatherVisuals(true)` (không mô phỏng); +giờ/+ngày dùng `fastForward`. Thêm tính năng mới vào beta ⇒ thêm nút thử ở thẻ "Có gì mới".
   (6) **Màn hình nhỏ**: khối CSS "(0.29) TỐI ƯU MÀN HÌNH NHỎ" cuối style.css (≤ 400px cao: chip nhỏ, cột nút cuộn được). Kiểm thêm khổ 640×360 và 568×320.
 - **Video quảng cáo bản mới** (0.28): `data/promo.js` (id, video/poster trong `public/promo/`, delaySeconds, newPlayers), `src/ui/promo.js`
   (`maybePromo(hud)` gọi trong sự kiện `refresh`, hiện 1 lần cho mỗi `id` — lưu `localStorage` khóa `thgm:promo`; đợi game rảnh: không có cảnh truyện/bảng/mini game;

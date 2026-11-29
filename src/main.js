@@ -222,7 +222,15 @@ async function boot() {
     },
   });
   if (isNative()) document.body.classList.add('native');
-  if (TEST_BUILD) { const t = document.createElement('div'); t.className = 'test-badge'; t.textContent = `🧪 Beta test ${GAME_VERSION}`; document.body.appendChild(t); }
+  if (TEST_BUILD) {
+    // 🧪 chỉ bản beta: nhãn ở góc dưới là nút mở Bộ công cụ Beta (src/ui/betaTools.js)
+    const { BetaTools } = await import('./ui/betaTools.js');
+    const tools = new BetaTools(hud);
+    const t = document.createElement('button'); t.className = 'test-badge'; t.textContent = `🧪 Beta test ${GAME_VERSION} · Công cụ`;
+    t.addEventListener('click', () => tools.open());
+    document.body.appendChild(t);
+    window.__beta = tools;
+  }
 
   window.__game = game; // để thử nghiệm trong console trình duyệt
   window.__hud = hud;

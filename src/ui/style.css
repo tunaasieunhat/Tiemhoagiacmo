@@ -1827,3 +1827,18 @@ body.cine-sepia #game canvas { filter: sepia(.85) saturate(.75) contrast(.95) br
   .feat-row { flex-direction: row; align-items: center; gap: 6px; padding: 6px 8px; }
   .feat-row span { font-size: 18px; } .feat-row small { margin-left: auto; font-size: 10.5px; }
 }
+
+/* 🧪 Bộ công cụ Beta (chỉ bản beta) */
+button.test-badge { pointer-events: auto; cursor: pointer; font-family: inherit; padding: 3px 10px; }
+.bt-body { display: flex; flex-direction: column; gap: 8px; }
+.bt-card { background: #fff; border: 2px solid #f3d3c0; border-radius: 14px; padding: 8px 10px; }
+.bt-card ul { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; }
+.bt-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin: 5px 0; }
+.bt-row .btn { padding: 5px 10px; font-size: 12.5px; }
+.bt-row select { font: inherit; font-size: 13px; padding: 4px 8px; border-radius: 10px; border: 2px solid #f3d3c0; }
+.bt-feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 5px; }
+.bt-feat b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; } .bt-feat > div { min-width: 0; }
+.bt-feat { display: flex; align-items: center; gap: 8px; background: #fff; border: 2px solid #f3d3c0; border-radius: 12px; padding: 5px 8px; }
+.bt-feat > span { font-size: 22px; } .bt-feat > div { flex: 1; display: flex; flex-direction: column; } .bt-feat small { color: #8a6a5a; font-size: 11px; }
+.bt-feat.off { opacity: .7; }
+.story-track.bt-off { display: none !important; }
