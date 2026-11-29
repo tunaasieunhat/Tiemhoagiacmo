@@ -32,8 +32,21 @@ async function getJson(url) {
 }
 
 /** Bản APK mới hơn bản đang chạy (null nếu không có / không hỏi được). */
+/** (0.29.4) App beta: bản beta mới hơn trên Releases (tag "ban-thu"). Số phiên bản lấy từ tên bản phát hành. */
+export function parseBetaRelease(rel, fileName = ONLINE.betaApkFile) {
+  const m = /(\d+\.\d+\.\d+)/.exec(rel?.name || '');
+  const asset = (rel?.assets || []).find((a) => a.name === fileName && (a.state || 'uploaded') === 'uploaded');
+  if (!m || !asset) return null;
+  const notes = String(rel.body || '').split('\n').map((l) => l.trim()).filter((l) => l.startsWith('- ')).map((l) => l.slice(2));
+  return { version: m[1], apkUrl: asset.browser_download_url, notes, beta: true };
+}
+
 async function checkNative() {
-  if (TEST_BUILD) return null; // (0.29) app bản thử: không bắt tải APK bản chính (là app khác, cài song song)
+  if (TEST_BUILD) { // app beta: không bắt tải APK bản chính (là app khác, cài song song) — chỉ báo khi có bản beta mới hơn
+    if (!ONLINE.betaReleaseApi) return null;
+    const info = parseBetaRelease(await getJson(ONLINE.betaReleaseApi));
+    return info && newerVersion(info.version, GAME_VERSION) ? info : null;
+  }
   if (ONLINE.apkReleaseApi) {
     try {
       const info = parseRelease(await getJson(ONLINE.apkReleaseApi));
@@ -60,7 +73,7 @@ export function startUpdateChecks(emitter) {
         const info = await checkNative();
         if (info && notified !== info.version) {
           notified = info.version;
-          emitter.emit(ONLINE.forceAppUpdate ? 'app-update-required' : 'update-available', { ...info, native: true });
+          emitter.emit(ONLINE.forceAppUpdate && !info.beta ? 'app-update-required' : 'update-available', { ...info, native: true });
         }
         return;
       }

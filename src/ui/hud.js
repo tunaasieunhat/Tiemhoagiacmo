@@ -481,11 +481,11 @@ export class Hud {
   showUpdate(v, required) {
     const el = $('.update-banner', this.root);
     const apk = v.native && v.apkUrl;
-    const title = required ? '⬆️ Cần cập nhật game' : `🎉 Có bản cập nhật mới${v.version ? ` (${esc(v.version)})` : ''}!`;
+    const title = required ? '⬆️ Cần cập nhật game' : v.beta ? `🧪 Có bản beta mới ${esc(v.version)}!` : `🎉 Có bản cập nhật mới${v.version ? ` (${esc(v.version)})` : ''}!`;
     const sub = required ? 'Tiến độ trên mạng được lưu bởi bản game mới hơn. Cập nhật để tiếp tục đồng bộ — tiến độ không bị mất.'
       : (v.notes || []).slice(0, 3).map((n) => `• ${esc(n)}`).join('<br>') || 'Tải lại để dùng bản mới. Tiến độ được lưu tự động.';
     el.innerHTML = `<div><b>${title}</b><small>${sub}</small></div>
-      <div class="ub-btns"><button class="btn primary" data-act="do-update" data-apk="${apk ? esc(v.apkUrl) : ''}">${apk ? 'Tải bản mới' : 'Tải lại ngay'}</button>
+      <div class="ub-btns"><button class="btn primary" data-act="do-update" data-apk="${apk ? esc(v.apkUrl) : ''}">${apk ? (v.beta ? 'Tải APK beta' : 'Tải bản mới') : 'Tải lại ngay'}</button>
       ${required ? '' : '<button class="btn" data-act="later-update">Để sau</button>'}</div>`;
     el.classList.remove('hidden');
   }

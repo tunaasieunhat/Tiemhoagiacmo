@@ -4,6 +4,13 @@
 // =============================================================
 export const CHANGELOG = [
   {
+    version: '0.29.4',
+    notes: [
+      '📣 (Chỉ bản beta) Thông báo cập nhật: lần đầu mở một bản beta mới sẽ hiện bảng "Có gì mới" liệt kê thay đổi kể từ lần bạn mở trước, kèm nút mở công cụ thử. Xem lại trong 🧪 › Khác',
+      '📲 (Chỉ APK beta) Khi trên GitHub có bản beta mới hơn, app báo "Có bản beta mới" kèm nút tải APK beta (không bắt buộc)',
+    ],
+  },
+  {
     version: '0.29.3',
     notes: [
       '🧪 (Chỉ bản beta) Bộ công cụ Beta: bấm nhãn "🧪 Beta test" ở góc dưới — xem có gì mới, đặt cấp / chơi như người mới / lên cấp như thật để xem từng tính năng mở, nhảy tới ngày lễ hoặc tháng bất kỳ, đổi giờ & thời tiết, chiếu cảnh truyện đang chờ, đi nhanh tới Cầu Mây, làng, các đảo, thêm tiền & vé, làm lại save thử',

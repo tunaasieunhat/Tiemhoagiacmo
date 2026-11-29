@@ -226,6 +226,9 @@ docs/            KIEN_TRUC.md (kiến trúc + bảng dữ liệu), HUONG_DAN_SUP
   `game.featureOpen(id)` dùng cho Nhà Lai Tạo, Đời sống làng, điểm danh, vé Vận May. Save cũ (cấp > 1 hoặc có XP lúc khởi tạo `save.feat`) có `feat.keep` = giữ mọi tính năng.
   (0.29.3) **Bộ công cụ Beta** `src/ui/betaTools.js` (CHỈ khi TEST_BUILD: main.js import động, nhãn `.test-badge` là nút mở; `window.__beta`; nút `data-bt`; thẻ new/level/time/story/go/misc).
   Nhảy ngày = gán thẳng `save.time.gameMinutes` + `applyWeatherVisuals(true)` (không mô phỏng); +giờ/+ngày dùng `fastForward`. Thêm tính năng mới vào beta ⇒ thêm nút thử ở thẻ "Có gì mới".
+  (0.29.4) **Thông báo cập nhật beta**: `BetaTools.maybeNotice` (localStorage `thgm:betaSeen`, bảng 'beta-new' liệt kê CHANGELOG mới hơn bản đã xem; beta không tự bật video promo).
+  APK beta: `updater.checkNative` khi TEST_BUILD hỏi `ONLINE.betaReleaseApi` (tag ban-thu, số phiên bản lấy từ TÊN release, file `betaApkFile`) ⇒ banner không bắt buộc (`v.beta`).
+  Workflow android-test ghi ghi chú changelog (dòng '- ') vào release ban-thu để banner hiện được ghi chú.
   (6) **Màn hình nhỏ**: khối CSS "(0.29) TỐI ƯU MÀN HÌNH NHỎ" cuối style.css (≤ 400px cao: chip nhỏ, cột nút cuộn được). Kiểm thêm khổ 640×360 và 568×320.
 - **Video quảng cáo bản mới** (0.28): `data/promo.js` (id, video/poster trong `public/promo/`, delaySeconds, newPlayers), `src/ui/promo.js`
   (`maybePromo(hud)` gọi trong sự kiện `refresh`, hiện 1 lần cho mỗi `id` — lưu `localStorage` khóa `thgm:promo`; đợi game rảnh: không có cảnh truyện/bảng/mini game;

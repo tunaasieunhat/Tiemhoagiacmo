@@ -23,6 +23,9 @@ export const ONLINE = {
   checkUpdateMinutes: 5,  // bao lâu hỏi máy chủ xem có bản mới một lần
   // App Android hỏi GitHub bản APK mới nhất ở đây; có bản số phiên bản cao hơn ⇒ BẮT BUỘC tải bản mới mới chơi tiếp
   apkReleaseApi: 'https://api.github.com/repos/tunaasieunhat/Tiemhoagiacmo/releases/latest',
+  // (0.29.4) App BETA: hỏi bản pre-release cố định "ban-thu" (tên dạng "🧪 Bản thử 0.29.4 (lượt 7)") — có bản beta mới hơn thì báo + nút tải (không bắt buộc)
+  betaReleaseApi: 'https://api.github.com/repos/tunaasieunhat/Tiemhoagiacmo/releases/tags/ban-thu',
+  betaApkFile: 'TiemHoaGiacMo-BanThu.apk',
   apkFileName: 'TiemHoaGiacMo.apk',
   forceAppUpdate: true,   // false = chỉ hiện thông báo nhỏ, có nút "Để sau"
 

@@ -142,11 +142,11 @@ jobs:
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
           cp TiemHoaGiacMo.apk TiemHoaGiacMo-BanThu.apk
-          NOTES="🧪 BẢN THỬ ${VERSION_NAME} (lượt ${GITHUB_RUN_NUMBER}) — chưa phát hành. App riêng, cài song song với app chính, mở sẵn hết tính năng. Chỉ chơi khách."
+          { echo "🧪 BẢN BETA ${VERSION_NAME} (lượt ${GITHUB_RUN_NUMBER}) — chưa phát hành. App riêng, cài song song với app chính, mở sẵn hết tính năng. Chỉ chơi khách."; echo; node scripts/release-notes.mjs | grep "^- "; } > BETA_NOTES.md
           if ! gh release view ban-thu >/dev/null 2>&1; then
-            gh release create ban-thu --target "$GITHUB_SHA" --title "🧪 Bản thử" --notes "$NOTES" --prerelease --latest=false \
-              || gh release create ban-thu --target "${DEFAULT_BRANCH:-main}" --title "🧪 Bản thử" --notes "$NOTES" --prerelease --latest=false
+            gh release create ban-thu --target "$GITHUB_SHA" --title "🧪 Bản thử" --notes-file BETA_NOTES.md --prerelease --latest=false \
+              || gh release create ban-thu --target "${DEFAULT_BRANCH:-main}" --title "🧪 Bản thử" --notes-file BETA_NOTES.md --prerelease --latest=false
           fi
-          gh release edit ban-thu --title "🧪 Bản thử ${VERSION_NAME} (lượt ${GITHUB_RUN_NUMBER})" --notes "$NOTES" --prerelease --latest=false
+          gh release edit ban-thu --title "🧪 Bản thử ${VERSION_NAME} (lượt ${GITHUB_RUN_NUMBER})" --notes-file BETA_NOTES.md --prerelease --latest=false
           gh release upload ban-thu TiemHoaGiacMo-BanThu.apk --clobber
           echo "::notice title=Bản thử::https://github.com/${GH_REPO}/releases/download/ban-thu/TiemHoaGiacMo-BanThu.apk"

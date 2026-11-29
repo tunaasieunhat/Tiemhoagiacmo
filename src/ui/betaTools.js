@@ -15,6 +15,12 @@ import * as storySys from '../systems/story.js';
 import { xpForLevel } from '../systems/progression.js';
 import { ZONES } from '../render/world.js';
 import { GAME_VERSION } from '../version.js';
+import { newerVersion } from '../online/updater.js';
+import { PROMO } from '../../data/promo.js';
+
+const SEEN_KEY = 'thgm:betaSeen'; // phiên bản beta đã xem bảng "Có gì mới" trên máy này
+const lsGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch { /* bỏ qua */ } };
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const TABS = [['new', '✨ Có gì mới'], ['level', '🔓 Cấp & tính năng'], ['time', '📅 Lịch & giờ'], ['story', '📜 Cốt truyện'], ['go', '🧭 Đi tới'], ['misc', '🎒 Khác']];
@@ -37,6 +43,30 @@ export class BetaTools {
     this.hud = hud; this.game = hud.game; this.tab = 'new';
     hud.root.addEventListener('click', (e) => { const b = e.target.closest('[data-bt]'); if (b) this.onAction(b.dataset.bt, b); });
     hud.root.addEventListener('change', (e) => { const b = e.target.closest('select[data-bt]'); if (b) this.onAction(b.dataset.bt, b); });
+    // bản beta có bảng "Có gì mới" riêng ⇒ không tự bật video quảng cáo bản chính (vẫn xem được trong 🧪 › Khác)
+    if (lsGet('thgm:promo') == null) lsSet('thgm:promo', PROMO.id);
+    this.bootAt = performance.now();
+    this.game.emitter.on('refresh', () => this.maybeNotice());
+  }
+
+  /** (0.29.4) Thông báo cập nhật beta: lần đầu mở một bản beta mới trên máy này ⇒ bảng "Có gì mới" (các bản kể từ lần xem trước) */
+  maybeNotice() {
+    if (this.noticed) return;
+    const seen = lsGet(SEEN_KEY);
+    if (seen === GAME_VERSION) { this.noticed = true; return; }
+    const g = this.game, hud = this.hud;
+    if (performance.now() - this.bootAt < 4000 || g.cine || hud.modal || hud.autoBusy || document.querySelector('#promo, #minigame, #fishing, #force-update, #intro')) return;
+    this.noticed = true;
+    lsSet(SEEN_KEY, GAME_VERSION);
+    const list = CHANGELOG.filter((c) => c.version >= '0.29' && (!seen || newerVersion(c.version, seen)));
+    const shown = (list.length ? list : CHANGELOG.slice(0, 1)).slice(0, 4);
+    const notes = shown.map((c, i) => `<div class="bn-ver ${i ? '' : 'cur'}"><b>${i ? '' : '🆕 '}Bản ${esc(c.version)}</b><ul>${c.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>`).join('');
+    hud.openModal('beta-new', `<div class="bn">
+      <div class="bn-head"><span>🧪</span><div><small>Bản beta đã được cập nhật</small><h2>Beta test ${esc(GAME_VERSION)}</h2>${seen ? `<small class="muted">Lần trước bạn mở bản ${esc(seen)}</small>` : ''}</div></div>
+      <div class="bn-notes">${notes}</div>
+      <p class="muted small">Đây là bản thử để duyệt trước khi phát hành — mọi thay đổi chưa có ở bản chính thức. Góp ý gì cứ nhắn cho đội làm game nhé!</p>
+      <div class="row-btns"><button class="btn primary" data-bt="open-tools">🧪 Mở công cụ thử</button><button class="btn" data-act="close-modal">Chơi tiếp</button></div></div>`);
+    g.audio?.sfx?.chime?.(3);
   }
   get save() { return this.game.save; }
   has = (f) => storySys.has(this.save, f);
@@ -105,6 +135,7 @@ export class BetaTools {
 
   misc() {
     return `<div class="bt-card st-wide"><b>🎒 Tài nguyên</b><div class="bt-row"><button class="btn" data-bt="coins">+100.000 💰</button><button class="btn" data-bt="tickets">+20 🎟️ vé may mắn</button><button class="btn" data-bt="xp">+500 XP</button></div></div>
+      <div class="bt-card st-wide"><b>📣 Thông báo cập nhật</b><div class="bt-row"><button class="btn" data-bt="notice">Xem lại bảng "Có gì mới" của bản beta</button></div></div>
       <div class="bt-card st-wide"><b>🎬 Video</b><div class="bt-row"><button class="btn" data-bt="act" data-id="promo">Video giới thiệu bản 0.28</button><button class="btn" data-bt="act" data-id="features">Video từng tính năng</button></div></div>
       <div class="bt-card st-wide"><b>🗑️ Save thử</b><p class="small muted">Xóa save khách trên máy này rồi tải lại: bản beta sẽ mở sẵn mọi tính năng (cấp 30) như lần đầu.</p><button class="btn danger" data-bt="reset">🗑️ Làm lại save thử</button></div>`;
   }
@@ -126,6 +157,8 @@ export class BetaTools {
     const g = this.game, s = this.save, hud = this.hud;
     const reopen = () => this.open();
     if (act === 'tab') { this.tab = b.dataset.id; reopen(); return; }
+    if (act === 'open-tools') { this.open('new'); return; }
+    if (act === 'notice') { lsSet(SEEN_KEY, ''); this.noticed = false; this.bootAt = 0; hud.closeModal(); this.maybeNotice(); return; }
     if (act === 'act') { hud.closeModal(); setTimeout(() => { const x = document.createElement('button'); x.dataset.act = b.dataset.id; hud.root.appendChild(x); x.click(); x.remove(); }, 30); return; }
     if (act === 'goto') {
       const P = PLACES.find((p) => p[0] === b.dataset.id); if (!P) return;

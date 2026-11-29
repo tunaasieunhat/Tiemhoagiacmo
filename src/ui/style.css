@@ -1842,3 +1842,14 @@ button.test-badge { pointer-events: auto; cursor: pointer; font-family: inherit;
 .bt-feat > span { font-size: 22px; } .bt-feat > div { flex: 1; display: flex; flex-direction: column; } .bt-feat small { color: #8a6a5a; font-size: 11px; }
 .bt-feat.off { opacity: .7; }
 .story-track.bt-off { display: none !important; }
+/* 📣 Thông báo cập nhật bản beta */
+.bn { display: flex; flex-direction: column; gap: 8px; }
+.bn-head { display: flex; align-items: center; gap: 10px; }
+.bn-head > span { font-size: 40px; }
+.bn-head h2 { margin: 0; }
+.bn-head small { display: block; color: #e8849f; font-weight: 800; }
+.bn-head small.muted { color: #8a6a5a; font-weight: 600; }
+.bn-notes { display: flex; flex-direction: column; gap: 6px; max-height: 52vh; overflow-y: auto; }
+.bn-ver { background: #fff; border: 2px solid #f3d3c0; border-radius: 14px; padding: 6px 10px; }
+.bn-ver.cur { border-color: #e8849f; background: #fff7fa; }
+.bn-ver ul { margin: 3px 0 0; padding-left: 18px; font-size: 12.5px; }
