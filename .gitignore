@@ -1,0 +1,19 @@
+node_modules
+dist
+.env
+.env.local
+*.log
+.DS_Store
+
+# Android (tạo tự động trong GitHub Actions)
+android/
+*.apk
+*.jks
+scripts/trailer/frames/
+*.mp4
+!public/promo/*.mp4
+# skill bên ngoài (tải bằng tools/cai-skill.sh)
+.claude/skills/remotion-*/
+.claude/skills/gsap-*/
+.claude/skills/motion/
+.claude/skills/motion-*/
