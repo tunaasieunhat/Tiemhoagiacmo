@@ -252,9 +252,10 @@ const Skip = () => {
       <AbsoluteFill style={{ translate: `${j}px 0` }}>
         <Footage name="skip" />
         {on ? <>
-          <AbsoluteFill style={{ mixBlendMode: 'screen', opacity: 0.6, translate: '10px 0', filter: 'sepia(1) saturate(6) hue-rotate(-50deg)' }}><Footage name="skip" /></AbsoluteFill>
-          <AbsoluteFill style={{ mixBlendMode: 'screen', opacity: 0.6, translate: '-10px 0', filter: 'sepia(1) saturate(6) hue-rotate(170deg)' }}><Footage name="skip" /></AbsoluteFill>
-          <AbsoluteFill style={{ background: 'repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 2px, rgba(0,0,0,0) 2px 5px)' }} />
+          <AbsoluteFill style={{ mixBlendMode: 'lighten', opacity: 0.32, translate: '12px 0', filter: 'sepia(1) saturate(6) hue-rotate(-50deg) brightness(.8)' }}><Footage name="skip" /></AbsoluteFill>
+          <AbsoluteFill style={{ mixBlendMode: 'lighten', opacity: 0.32, translate: '-12px 0', filter: 'sepia(1) saturate(6) hue-rotate(170deg) brightness(.8)' }}><Footage name="skip" /></AbsoluteFill>
+          <AbsoluteFill style={{ background: 'repeating-linear-gradient(0deg, rgba(0,0,0,.3) 0 2px, rgba(0,0,0,0) 2px 5px)' }} />
+          <AbsoluteFill style={{ background: 'rgba(20,10,40,.18)' }} />
           <div style={{ position: 'absolute', left: 0, right: 0, top: (f * 47) % H, height: 60, background: 'rgba(255,255,255,.12)' }} />
           <div style={{ position: 'absolute', right: 80, top: 70, fontFamily: 'Baloo', fontWeight: 800, fontSize: 80, color: '#fff', textShadow: '0 0 18px #8fd8ff' }}>⏩ ×4</div>
         </> : null}
