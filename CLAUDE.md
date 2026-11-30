@@ -40,7 +40,7 @@ sau này đóng gói Android. Three.js + JavaScript (Vite), backend Supabase.
 
 - **Công cụ video/hoạt hình** (30/11/2026): `tools/hoat-hinh/` (package riêng, game không dùng — Remotion, GSAP, Anime.js, Motion, Rive, dotLottie,
   Motion Canvas, R3F/Drei/Rapier/Postprocessing, SVGO, Satori, Howler, Mediabunny; xem README ở đó). Skill Remotion/GSAP/Motion: phiên mới chạy
-  `bash tools/cai-skill.sh` (tải vào `.claude/skills`, không commit mã skill). Lồng tiếng Anh: Piper `en-us-lessac-medium` tải từ GitHub release rhasspy/piper v0.0.2.
+  `bash tools/cai-skill.sh` (tải vào `.claude/skills`, không commit mã skill). Lồng tiếng Anh: Kokoro `af_heart` (giống repo Phim-hoat-hinh; `pip install kokoro-onnx soundfile`, model `kokoro-v1.0.onnx` + `voices-v1.0.bin` tải từ GitHub release thewh1teagle/kokoro-onnx model-files-v1.0). Edge TTS bị mạng chặn ở máy Claude.
 
 ## Lệnh
 

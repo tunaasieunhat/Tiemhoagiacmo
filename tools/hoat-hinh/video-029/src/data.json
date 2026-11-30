@@ -134,57 +134,57 @@
   "open": {
    "en": "This winter, the island of dreams is changing.",
    "vi": "Mùa đông này, hòn đảo giấc mơ đang thay đổi.",
-   "dur": 2.461
+   "dur": 2.581333
   },
   "title": {
    "en": "Welcome to the Flower Dream Shop. Beta, version zero point twenty-nine.",
    "vi": "Chào mừng đến Tiệm Hoa Giấc Mơ — bản thử 0.29.",
-   "dur": 4.583
+   "dur": 4.224
   },
   "bridge": {
    "en": "The village now rests on its own island, joined by a brand new cable bridge.",
    "vi": "Làng Hoa giờ là một hòn đảo riêng, nối bằng cây cầu dây văng mới tinh.",
-   "dur": 4.445
+   "dur": 4.586667
   },
   "cal": {
    "en": "A full three hundred sixty five day calendar brings real months, seasons, and festivals.",
    "vi": "Lịch 365 ngày mang đến tháng, mùa và lễ hội như ngoài đời.",
-   "dur": 5.021
+   "dur": 5.354667
   },
   "xmas": {
    "en": "From December, Christmas arrives. Snowy decorations, festive outfits, and rare winter flowers.",
    "vi": "Tháng Mười Hai, Giáng Sinh đến: đồ trang trí tuyết, trang phục lễ hội và hoa mùa đông hiếm.",
-   "dur": 6.183
+   "dur": 5.994667
   },
   "luck": {
    "en": "Feeling lucky? Open ten packs at once, and watch the rarest prize shine.",
    "vi": "Thấy may mắn? Mở 10 gói một lần, xem món hiếm nhất tỏa sáng.",
-   "dur": 5.063
+   "dur": 4.394667
   },
   "skip": {
    "en": "In a hurry? Skip a story scene, and a short summary keeps you in the loop.",
    "vi": "Đang vội? Bỏ qua cảnh truyện, bảng tóm tắt vẫn giúp bạn nắm được câu chuyện.",
-   "dur": 4.167
+   "dur": 4.053333
   },
   "map": {
    "en": "The new island map takes you anywhere, with a single tap.",
    "vi": "Bản đồ quần đảo mới đưa bạn đến mọi nơi chỉ với một chạm.",
-   "dur": 3.309
+   "dur": 2.922667
   },
   "life": {
    "en": "Seagulls, butterflies, and leaping fish bring every corner of the island to life.",
    "vi": "Hải âu, bướm và cá nhảy làm từng góc đảo thêm sống động.",
-   "dur": 4.173
+   "dur": 4.736
   },
   "unlock": {
    "en": "And as you grow, new features unlock, one level at a time.",
    "vi": "Và khi bạn lớn lên, tính năng mới lần lượt mở theo từng cấp.",
-   "dur": 4.013
+   "dur": 3.392
   },
   "end": {
    "en": "Flower Dream Shop. Your little island is waiting.",
    "vi": "Tiệm Hoa Giấc Mơ. Hòn đảo nhỏ của bạn đang chờ.",
-   "dur": 3.095
+   "dur": 2.794667
   }
  }
 }

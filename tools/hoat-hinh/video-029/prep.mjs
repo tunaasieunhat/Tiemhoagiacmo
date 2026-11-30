@@ -28,7 +28,7 @@ const lines = JSON.parse(fs.readFileSync(path.join(VO, 'lines.json'), 'utf8'));
 const vo = {};
 for (const [k, en, vi] of lines) {
   const out = path.join(PUB, 'vo', k + '.wav');
-  sh('-i', path.join(VO, k + '.wav'), '-af', 'aresample=48000,highpass=f=90,equalizer=f=3000:t=q:w=1:g=3,acompressor=threshold=-20dB:ratio=3,aecho=0.8:0.5:45:0.1,loudnorm=I=-16:TP=-1.5', out);
+  sh('-i', path.join(VO, k + '.wav'), '-af', 'aresample=48000,highpass=f=90,equalizer=f=3000:t=q:w=1:g=3,acompressor=threshold=-20dB:ratio=3,loudnorm=I=-16:TP=-1.5', out);
   const dur = +execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', out]).toString();
   vo[k] = { en, vi, dur };
 }
