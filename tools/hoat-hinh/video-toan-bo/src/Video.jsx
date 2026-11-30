@@ -1,3 +1,4 @@
+import QRCode from 'qrcode';
 // 🎬 Video giới thiệu TOÀN BỘ Tiệm Hoa Giấc Mơ — khung dọc 9:16 (TikTok / Reels / Shorts)
 // Nền là gameplay thật quay bằng đồng hồ ảo: cảnh 3D quay dọc (phủ kín), cảnh giao diện quay ngang (đặt trong khung điện thoại).
 // Mỗi cảnh một hiệu ứng riêng, 14 lần chuyển cảnh không kiểu nào lặp lại.
@@ -301,6 +302,23 @@ const Manage = () => {
   );
 };
 
+// Mã QR link tải app Android (luôn là bản mới nhất)
+const APK_URL = 'https://github.com/tunaasieunhat/Tiemhoagiacmo/releases/latest/download/TiemHoaGiacMo.apk';
+const QR = QRCode.create(APK_URL, { errorCorrectionLevel: 'M' }).modules;
+const QrBox = ({ f, fps }) => {
+  const s = spring({ frame: f - 44, fps, config: { damping: 13 } });
+  const n = QR.size, cells = [];
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (QR.get(x, y)) cells.push(<rect key={y * n + x} x={x} y={y} width={1.02} height={1.02} />);
+  return (
+    <div style={{ marginTop: 40, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: s, scale: String(0.7 + s * 0.3) }}>
+      <div style={{ background: '#fff', padding: 22, borderRadius: 34, border: `6px solid ${C.pink}`, boxShadow: '0 14px 40px rgba(20,6,30,.45)' }}>
+        <svg width={300} height={300} viewBox={`-1 -1 ${n + 2} ${n + 2}`} shapeRendering="crispEdges"><g fill={C.ink}>{cells}</g></svg>
+      </div>
+      <div style={{ marginTop: 18, fontFamily: 'Baloo', fontWeight: 800, fontSize: 40, color: '#fff', textShadow: '0 4px 12px rgba(20,6,30,.7)' }}>📲 Quét mã để tải app Android</div>
+    </div>
+  );
+};
+
 // 15. Kết: logo + nút nền tảng + tối dần
 const End = () => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig();
@@ -316,7 +334,7 @@ const End = () => {
           {['🌐 Web', '📱 Android', '💸 Miễn phí'].map((t, i) => <div key={i} style={{ fontFamily: 'Baloo', fontWeight: 800, fontSize: 40, color: C.ink, background: C.cream, border: `4px solid ${C.pink}`, borderRadius: 999, padding: '8px 28px',
             translate: `0 ${interpolate(f, [24 + i * 6, 40 + i * 6], [40, 0], { ...clamp, easing: ease })}px`, opacity: interpolate(f, [24 + i * 6, 36 + i * 6], [0, 1], clamp) }}>{t}</div>)}
         </div>
-        <div style={{ marginTop: 34, fontFamily: 'BeVN', fontWeight: 700, fontSize: 34, color: '#fff6ec', opacity: interpolate(f, [50, 66], [0, 1], clamp) }}>tiem-hoa-giac-mo.netlify.app</div>
+        <QrBox f={f} fps={fps} />
       </AbsoluteFill>
       <AbsoluteFill style={{ background: '#000', opacity: interpolate(f, [total - 24, total - 2], [0, 1], clamp) }} />
     </Full>
