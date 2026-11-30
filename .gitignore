@@ -12,3 +12,8 @@ android/
 scripts/trailer/frames/
 *.mp4
 !public/promo/*.mp4
+# skill bên ngoài (tải bằng tools/cai-skill.sh)
+.claude/skills/remotion-*/
+.claude/skills/gsap-*/
+.claude/skills/motion/
+.claude/skills/motion-*/

@@ -38,6 +38,10 @@ sau này đóng gói Android. Three.js + JavaScript (Vite), backend Supabase.
   đã chạy 3 file SQL. `enableGoogle: false` cho tới khi người dùng bật Google. Máy chủ Supabase thật KHÔNG truy cập được
   từ môi trường của Claude (proxy chặn) ⇒ người dùng tự thử. Hướng dẫn cài: `docs/HUONG_DAN_SUPABASE.md`.
 
+- **Công cụ video/hoạt hình** (30/11/2026): `tools/hoat-hinh/` (package riêng, game không dùng — Remotion, GSAP, Anime.js, Motion, Rive, dotLottie,
+  Motion Canvas, R3F/Drei/Rapier/Postprocessing, SVGO, Satori, Howler, Mediabunny; xem README ở đó). Skill Remotion/GSAP/Motion: phiên mới chạy
+  `bash tools/cai-skill.sh` (tải vào `.claude/skills`, không commit mã skill). Lồng tiếng Anh: Piper `en-us-lessac-medium` tải từ GitHub release rhasspy/piper v0.0.2.
+
 ## Lệnh
 
 ```bash
