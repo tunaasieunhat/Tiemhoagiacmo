@@ -4,71 +4,26 @@
 // =============================================================
 export const CHANGELOG = [
   {
-    version: '0.29.8',
+    version: '0.29.0',
     notes: [
-      '🍀 Vận May: nút "×10" mở 10 lần liền (bằng vé hoặc 💰) cho mọi gói, kể cả Hộp Giáng Sinh — 10 thẻ quà bung lần lượt, món hiếm nhất được làm nổi, có nút "Mở tiếp ×10"',
-      '📜 Bỏ qua cốt truyện giờ có bảng tóm tắt: ai xuất hiện và các câu chính của đoạn vừa bỏ qua (hiện trước lựa chọn kế tiếp hoặc khi hết cảnh), xem đầy đủ ở Nhật ký',
-    ],
-  },
-  {
-    version: '0.29.7',
-    notes: [
-      '🔧 Sửa các chỗ bị chèn lên nhau: sân nhà không còn sát cổng nông trại (bỏ cột đèn & cây đè hàng rào sân), nhà Bà Tư dời ra khỏi Trường làng',
-      '🎡 Khu Vui Chơi xếp lại: Ngựa gỗ, Nhà gương, Tàu lượn, quầy ăn vặt, quầy đổi quà không còn đè lên nhau',
-      '🌲 Cây rừng không còn mọc đè lên quầy chợ, hàng rào Ruộng Ven Rừng, mảnh đất dân làng, ao và các công trình',
-      '🗺️ Bản đồ: tên các điểm gần nhau không còn chồng chữ',
-    ],
-  },
-  {
-    version: '0.29.6',
-    notes: [
-      '🎃 Đồ Halloween bán ở Chợ › Trang trí từ 1/10 tới hết 31/12 (tính theo ngày thật)',
-      '🎄 Sự kiện Giáng Sinh 1/12 – 31/12 (ngày thật): 7 món trang trí Giáng Sinh bán ở Chợ (cây thông nhỏ, người tuyết, chồng quà, kẹo gậy, vòng nguyệt quế có đèn, cổng đèn dây, vòng nến)',
-      '🎁 Hộp Giáng Sinh ở 🍀 Vận May (vé 🎄 7.500 💰): 8 món trang trí độc quyền (cây thông Noel lớn có đèn nhấp nháy, tượng Ông Già Noel vẫy tay, quả cầu tuyết có tuyết rơi, xe trượt tuyết, tuần lộc mũi đỏ, nhà bánh gừng, cổng chuông, đèn ngôi sao xoay), 10 món trang phục & phụ kiện (bộ đồ & mũ Ông Già Noel, sừng tuần lộc, mũ chú lùn, áo len Giáng Sinh, váy bông tuyết, ủng, túi quà, kính bông tuyết) và tiền 💰. Tỉ lệ & bảo hiểm như Gói Vàng',
-      '❄️ Hộp hạt giống Giáng Sinh (vé ❄️ 2.500 💰): 2 loài hoa mới 🌺 Trạng Nguyên & 🤍 Hồng Tuyết, mỗi loài 4 màu (vàng kim & băng giá là Huyền thoại), trồng được mọi mùa',
-      '🏡 Sân nhà rộng hơn nhiều: bãi cỏ có viền đá, hàng rào cây, cổng, lối đá, 4 đèn sân và luống hoa — đủ chỗ bày đồ trang trí',
-      '🕊️ Đảo sống động hơn: hải âu bay lượn trên biển, bướm quanh vườn & làng, cá nhảy khỏi mặt nước, khói bếp bay từ ống khói nhà trong làng',
-      '🗺️ Nút Bản đồ mới ở thanh trái (thay các nút đi tới Nông trại, Chợ, Nhà Lai Tạo, Làng, Ra khơi, Khu Vui Chơi): bản đồ cả quần đảo, chạm điểm để đi nhanh, nơi chưa mở có ghi lý do',
-      '🧪 (Chỉ bản beta) Công cụ Beta › Lịch & giờ: giả lập ngày thật (5/12, 24/12, 31/10, 2/1) để thử sự kiện trước',
-    ],
-  },
-  {
-    version: '0.29.5',
-    notes: [
-      '⛔ (Chỉ APK beta) Bắt buộc cập nhật: khi đã có bản beta mới hơn trên GitHub, app beta che toàn màn hình và yêu cầu tải APK beta mới mới chơi tiếp (tiến độ giữ nguyên). Tắt được bằng forceBetaUpdate trong data/online.js',
-      '🧪 Công cụ Beta › Khác: nút "Xem thử màn hình bắt buộc cập nhật"',
-    ],
-  },
-  {
-    version: '0.29.4',
-    notes: [
-      '📣 (Chỉ bản beta) Thông báo cập nhật: lần đầu mở một bản beta mới sẽ hiện bảng "Có gì mới" liệt kê thay đổi kể từ lần bạn mở trước, kèm nút mở công cụ thử. Xem lại trong 🧪 › Khác',
-      '📲 (Chỉ APK beta) Khi trên GitHub có bản beta mới hơn, app báo "Có bản beta mới" kèm nút tải APK beta (không bắt buộc)',
-    ],
-  },
-  {
-    version: '0.29.3',
-    notes: [
-      '🧪 (Chỉ bản beta) Bộ công cụ Beta: bấm nhãn "🧪 Beta test" ở góc dưới — xem có gì mới, đặt cấp / chơi như người mới / lên cấp như thật để xem từng tính năng mở, nhảy tới ngày lễ hoặc tháng bất kỳ, đổi giờ & thời tiết, chiếu cảnh truyện đang chờ, đi nhanh tới Cầu Mây, làng, các đảo, thêm tiền & vé, làm lại save thử',
-    ],
-  },
-  {
-    version: '0.29.2',
-    notes: [
-      '🔓 Giãn mốc mở tính năng cho người mới (mỗi tính năng cách nhau ~2 cấp): Vận May cấp 3 · Sổ quản lý 5 · Trang trí 7 · Nhà Lai Tạo 9 · Bạn bè 11 · Đời sống làng 13 · Khu Vui Chơi 14 · Xếp hạng 15 · Phong cách 17 · Vườn ươm 19 · Chợ & Quần đảo 21',
-      '💾 Ai đã chơi từ trước vẫn giữ nguyên mọi tính năng đang có',
-    ],
-  },
-  {
-    version: '0.29.1',
-    notes: [
-      '📅 Lịch 365 ngày như ngoài đời: 12 tháng, thứ trong tuần thật, mùa theo tháng (Xuân T2–T4, Hạ T5–T7, Thu T8–T10, Đông T11–T1). Lễ đúng ngày: 1/1, Tết Nguyên Đán, 14/2, 8/3, 30/4, 1/6, Trung thu, 20/10, Halloween, 20/11, Giáng sinh; cuối tuần từ tháng 9 là mùa cưới',
-      '🗓️ Bảng Lịch & Dự báo có lịch tháng: ngày lễ, sinh nhật dân làng đã quen. Sinh nhật mỗi người là một ngày cụ thể trong năm',
+      '🎬 Video giới thiệu bản 0.29 mới (lồng tiếng, phụ đề tiếng Việt) — xem lại trong ⚙️ Cài đặt',
+      '🎄 Sự kiện Giáng Sinh 1/12 – 31/12 (theo ngày thật): 7 món trang trí Giáng Sinh bán ở Chợ (cây thông nhỏ, người tuyết, chồng quà, kẹo gậy, vòng nguyệt quế có đèn, cổng đèn dây, vòng nến)',
+      '🎁 Hộp Giáng Sinh ở 🍀 Vận May (vé 🎄 7.500 💰): 8 món trang trí độc quyền (cây thông Noel lớn có đèn nhấp nháy, tượng Ông Già Noel vẫy tay, quả cầu tuyết, xe trượt tuyết, tuần lộc mũi đỏ, nhà bánh gừng, cổng chuông, đèn ngôi sao xoay), 10 món trang phục & phụ kiện (bộ đồ & mũ Ông Già Noel, sừng tuần lộc, mũ chú lùn, áo len Giáng Sinh, váy bông tuyết, ủng, túi quà, kính bông tuyết) và tiền 💰',
+      '❄️ Hộp hạt giống Giáng Sinh (vé ❄️ 2.500 💰): 2 loài hoa mới 🌺 Trạng Nguyên & 🤍 Hồng Tuyết, mỗi loài 4 màu, trồng được mọi mùa',
+      '🎃 Đồ Halloween bán ở Chợ › Trang trí từ 1/10 tới hết 31/12 (theo ngày thật)',
+      '🍀 Vận May: nút "×10" mở 10 lần liền (bằng vé hoặc 💰) cho mọi gói — 10 thẻ quà bung lần lượt, món hiếm nhất được làm nổi, có nút "Mở tiếp ×10"',
+      '📜 Bỏ qua cốt truyện có bảng tóm tắt: ai xuất hiện và các câu chính của đoạn vừa bỏ qua, xem đầy đủ ở Nhật ký',
       '📜 Khung cốt truyện nhỏ ở góc trên: biết ngay mình đang ở chương nào và cần làm gì. Bấm 📍 để chỉ đường, ⇄ để đổi mạch truyện, bấm vào khung để xem lại cốt truyện',
+      '📅 Lịch 365 ngày như ngoài đời: 12 tháng, thứ trong tuần thật, mùa theo tháng (Xuân T2–T4, Hạ T5–T7, Thu T8–T10, Đông T11–T1). Lễ đúng ngày: 1/1, Tết Nguyên Đán, 14/2, 8/3, 30/4, 1/6, Trung thu, 20/10, Halloween, 20/11, Giáng sinh; cuối tuần từ tháng 9 là mùa cưới',
+      '🗓️ Bảng Lịch & Dự báo có lịch tháng: ngày lễ, sinh nhật dân làng đã quen',
       '🌉 Làng Hoa thành đảo riêng phía nam, nối với đảo chính bằng Cầu Mây — cầu dây văng có trụ tháp và đèn hai đầu',
-      '🌾 Nông trại quy hoạch lại: đất của dân làng xếp ngay ngắn quanh hàng rào (Thầy Duy bên trái, Cô Ngân bên phải, Bà Tư & Ông Ba phía dưới), chừa chỗ để sau này mở thêm đất',
-      '🔓 Tính năng mở dần theo cấp cho dễ làm quen: mỗi lần mở có bảng giới thiệu kèm video ngắn và nút "Thử ngay". Xem lại trong ⚙️ › Các tính năng',
-      '📱 Gọn hơn trên điện thoại màn hình nhỏ: chữ & nút trên cùng nhỏ lại, cột nút bên trái cuộn được, không còn tràn xuống thanh công cụ',
+      '🌾 Nông trại quy hoạch lại: đất của dân làng xếp ngay ngắn quanh hàng rào, chừa chỗ để sau này mở thêm đất',
+      '🏡 Sân nhà rộng hơn nhiều: bãi cỏ có viền đá, hàng rào cây, cổng, lối đá, đèn sân và luống hoa — đủ chỗ bày đồ trang trí',
+      '🗺️ Nút Bản đồ mới ở thanh trái: bản đồ cả quần đảo, chạm điểm để đi nhanh, nơi chưa mở có ghi lý do',
+      '🕊️ Đảo sống động hơn: hải âu bay lượn trên biển, bướm quanh vườn & làng, cá nhảy khỏi mặt nước, khói bếp bay từ ống khói nhà trong làng',
+      '🔓 Người mới: tính năng mở dần theo cấp (Vận May cấp 3 · Sổ quản lý 5 · Trang trí 7 · Nhà Lai Tạo 9 · Bạn bè 11 · Đời sống làng 13 · Khu Vui Chơi 14 · Xếp hạng 15 · Phong cách 17 · Vườn ươm 19 · Chợ & Quần đảo 21), mỗi lần mở có video ngắn và nút "Thử ngay". Ai đã chơi từ trước vẫn giữ nguyên mọi tính năng',
+      '📱 Gọn hơn trên điện thoại màn hình nhỏ: chữ & nút trên cùng nhỏ lại, cột nút bên trái cuộn được',
+      '🔧 Sửa các chỗ bị chèn lên nhau: sân nhà, nhà Bà Tư, Khu Vui Chơi, cây rừng mọc đè công trình, tên trên bản đồ',
     ],
   },
   {

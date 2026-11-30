@@ -25,6 +25,9 @@ sau này đóng gói Android. Three.js + JavaScript (Vite), backend Supabase.
   Lồng tiếng: đã đề xuất miễn phí (Piper tạo sẵn trên GitHub Actions + "Phòng thu" tự thu), đang chờ người dùng chọn.
   ✅ 0.28.0 (28/11/2026) phát hành chính thức: gộp các bản thử 0.28–0.32 (câu cá mới, 8 lô đất, may đồ, đồ họa chi tiết, khách tâm sự,
   dòng giống/đất pH/cây lâu năm, giá chợ/tin đồn/chuỗi cung ứng, đời sống làng/quyết định/học trò) + video giới thiệu trong game.
+  ✅ 0.29.0 (30/11/2026) phát hành chính thức: gộp bản thử 0.29.1–0.29.8 (lịch 365 ngày, khung cốt truyện, Làng đảo riêng + Cầu Mây, mở tính năng theo cấp,
+  Giáng Sinh/Halloween theo ngày thật, Vận May ×10, tóm tắt khi bỏ qua truyện, bản đồ, sân nhà, sinh vật động) + video giới thiệu dựng bằng Remotion
+  (`tools/hoat-hinh/video-029`, `public/promo/cap-nhat-0.29.mp4`). **Bản thử tiếp theo phải đánh số > 0.29.8** (APK beta đã ở 0.29.8) ⇒ dùng 0.30.x.
   Việc tiếp theo: hỏi người dùng.
   Đề xuất đã nêu: GĐ19 nuôi ong (một phần đã có ở GĐ23), điểm danh + sổ thưởng mùa, tùy biến nhân vật, hội làng (đánh số GĐ mới khi làm).
 - Đưa lên mạng: Netlify (`netlify.toml`, `docs/HUONG_DAN_DUA_LEN_MANG.md`) — trang thật: https://tiem-hoa-giac-mo.netlify.app

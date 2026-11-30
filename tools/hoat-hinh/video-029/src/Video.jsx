@@ -160,7 +160,7 @@ const Title = () => {
           })}
         </div>
         <div style={{ marginTop: 18, fontFamily: 'BeVN', fontWeight: 700, fontSize: 36, color: '#fff6ec',
-          letterSpacing: interpolate(f, [30, 90], [2, 12], { ...clamp, easing: ease }), opacity: interpolate(f, [30, 50], [0, 1], clamp) }}>CÓ GÌ MỚI · BẢN THỬ 0.29</div>
+          letterSpacing: interpolate(f, [30, 90], [2, 12], { ...clamp, easing: ease }), opacity: interpolate(f, [30, 50], [0, 1], clamp) }}>CÓ GÌ MỚI · PHIÊN BẢN 0.29</div>
       </AbsoluteFill>
       <div style={{ position: 'absolute', left: 0, right: 0, top: 0, height: bar, background: '#000' }} />
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: bar, background: '#000' }} />
@@ -326,9 +326,9 @@ const End = () => {
       <AbsoluteFill style={{ background: 'radial-gradient(ellipse 60% 45% at 50% 50%, rgba(36,16,52,.7), rgba(36,16,52,.1))', opacity: s }} />
       <AbsoluteFill style={{ justifyContent: 'center', alignItems: 'center', flexDirection: 'column', opacity: s, scale: String(0.9 + s * 0.1) }}>
         <div style={{ fontFamily: 'Baloo', fontWeight: 800, fontSize: 124, color: '#fff', textShadow: `0 6px 0 ${C.rose}, 0 18px 40px rgba(60,10,50,.5)` }}>🌷 Tiệm Hoa Giấc Mơ</div>
-        <div style={{ fontFamily: 'BeVN', fontWeight: 700, fontSize: 34, color: '#fff6ec', letterSpacing: 8 }}>BẢN THỬ 0.29.8</div>
+        <div style={{ fontFamily: 'BeVN', fontWeight: 700, fontSize: 34, color: '#fff6ec', letterSpacing: 8 }}>PHIÊN BẢN 0.29</div>
         <div style={{ marginTop: 30, fontFamily: 'Baloo', fontWeight: 800, fontSize: 38, color: C.ink, background: C.cream, border: `4px solid ${C.pink}`, borderRadius: 999, padding: '10px 40px',
-          translate: `0 ${interpolate(f, [30, 50], [30, 0], { ...clamp, easing: ease })}px`, opacity: interpolate(f, [30, 46], [0, 1], clamp) }}>Chơi thử ngay trên web & Android</div>
+          translate: `0 ${interpolate(f, [30, 50], [30, 0], { ...clamp, easing: ease })}px`, opacity: interpolate(f, [30, 46], [0, 1], clamp) }}>Chơi ngay trên web & Android</div>
       </AbsoluteFill>
       <AbsoluteFill style={{ background: '#000', opacity: interpolate(f, [total - 26, total - 2], [0, 1], clamp) }} />
     </AbsoluteFill>
