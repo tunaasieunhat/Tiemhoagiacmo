@@ -1,0 +1,245 @@
+{
+ "fonts": [
+  {
+   "family": "Baloo",
+   "weight": "700",
+   "url": "fonts/baloo-2-vietnamese-700-normal.woff2",
+   "unicodeRange": "U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB"
+  },
+  {
+   "family": "Baloo",
+   "weight": "700",
+   "url": "fonts/baloo-2-latin-ext-700-normal.woff2",
+   "unicodeRange": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"
+  },
+  {
+   "family": "Baloo",
+   "weight": "700",
+   "url": "fonts/baloo-2-latin-700-normal.woff2",
+   "unicodeRange": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+  },
+  {
+   "family": "Baloo",
+   "weight": "800",
+   "url": "fonts/baloo-2-vietnamese-800-normal.woff2",
+   "unicodeRange": "U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB"
+  },
+  {
+   "family": "Baloo",
+   "weight": "800",
+   "url": "fonts/baloo-2-latin-ext-800-normal.woff2",
+   "unicodeRange": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"
+  },
+  {
+   "family": "Baloo",
+   "weight": "800",
+   "url": "fonts/baloo-2-latin-800-normal.woff2",
+   "unicodeRange": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+  },
+  {
+   "family": "BeVN",
+   "weight": "500",
+   "url": "fonts/be-vietnam-pro-vietnamese-500-normal.woff2",
+   "unicodeRange": "U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB"
+  },
+  {
+   "family": "BeVN",
+   "weight": "500",
+   "url": "fonts/be-vietnam-pro-latin-ext-500-normal.woff2",
+   "unicodeRange": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"
+  },
+  {
+   "family": "BeVN",
+   "weight": "500",
+   "url": "fonts/be-vietnam-pro-latin-500-normal.woff2",
+   "unicodeRange": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+  },
+  {
+   "family": "BeVN",
+   "weight": "700",
+   "url": "fonts/be-vietnam-pro-vietnamese-700-normal.woff2",
+   "unicodeRange": "U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB"
+  },
+  {
+   "family": "BeVN",
+   "weight": "700",
+   "url": "fonts/be-vietnam-pro-latin-ext-700-normal.woff2",
+   "unicodeRange": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF"
+  },
+  {
+   "family": "BeVN",
+   "weight": "700",
+   "url": "fonts/be-vietnam-pro-latin-700-normal.woff2",
+   "unicodeRange": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD"
+  }
+ ],
+ "shots": [
+  {
+   "name": "hook",
+   "dur": 5.5,
+   "kind": "P",
+   "frames": 165
+  },
+  {
+   "name": "title",
+   "dur": 4.5,
+   "kind": "P",
+   "frames": 135
+  },
+  {
+   "name": "farm",
+   "dur": 7.5,
+   "kind": "P",
+   "frames": 225
+  },
+  {
+   "name": "weather",
+   "dur": 8,
+   "kind": "P",
+   "frames": 240
+  },
+  {
+   "name": "village",
+   "dur": 7.5,
+   "kind": "P",
+   "frames": 225
+  },
+  {
+   "name": "islands",
+   "dur": 8,
+   "kind": "P",
+   "frames": 240
+  },
+  {
+   "name": "decor",
+   "dur": 7,
+   "kind": "P",
+   "frames": 210
+  },
+  {
+   "name": "fun",
+   "dur": 7.5,
+   "kind": "P",
+   "frames": 225
+  },
+  {
+   "name": "end",
+   "dur": 6,
+   "kind": "P",
+   "frames": 180
+  },
+  {
+   "name": "shop",
+   "dur": 7,
+   "kind": "L",
+   "frames": 210
+  },
+  {
+   "name": "fish",
+   "dur": 8,
+   "kind": "L",
+   "frames": 240
+  },
+  {
+   "name": "craft",
+   "dur": 6.5,
+   "kind": "L",
+   "frames": 195
+  },
+  {
+   "name": "luck",
+   "dur": 7,
+   "kind": "L",
+   "frames": 210
+  },
+  {
+   "name": "manage",
+   "dur": 7,
+   "kind": "L",
+   "frames": 210
+  },
+  {
+   "name": "story",
+   "dur": 6.5,
+   "kind": "L",
+   "frames": 195
+  }
+ ],
+ "vo": {
+  "hook": {
+   "en": "Ever dreamed of running a little flower shop on a peaceful island?",
+   "vi": "Bạn từng mơ có một tiệm hoa nhỏ trên hòn đảo yên bình?",
+   "dur": 3.349333
+  },
+  "title": {
+   "en": "Welcome to the Flower Dream Shop.",
+   "vi": "Chào mừng đến Tiệm Hoa Giấc Mơ.",
+   "dur": 1.770667
+  },
+  "farm": {
+   "en": "Till the soil, plant your seeds, water every bed, and watch dozens of flowers bloom.",
+   "vi": "Xới đất, gieo hạt, tưới từng luống và ngắm hàng chục loài hoa nở rộ.",
+   "dur": 4.842667
+  },
+  "shop": {
+   "en": "Then wrap beautiful bouquets for every customer who walks into your shop.",
+   "vi": "Rồi gói những bó hoa thật xinh cho từng vị khách ghé tiệm.",
+   "dur": 4.010667
+  },
+  "weather": {
+   "en": "Four seasons and changing weather, rain, snow, and rainbows, shape your garden.",
+   "vi": "Bốn mùa và thời tiết đổi thay — mưa, tuyết, cầu vồng — đều ảnh hưởng khu vườn.",
+   "dur": 4.864
+  },
+  "village": {
+   "en": "Cross the bridge to the village, make friends, give gifts, and help your neighbors.",
+   "vi": "Qua cầu tới làng, kết bạn, tặng quà và giúp đỡ hàng xóm.",
+   "dur": 4.181333
+  },
+  "story": {
+   "en": "Uncover a heartfelt story, where your choices lead to different endings.",
+   "vi": "Khám phá câu chuyện cảm động, nơi mỗi lựa chọn dẫn tới một kết thúc khác.",
+   "dur": 3.882667
+  },
+  "islands": {
+   "en": "Sail to new islands, each with its own people, secrets, and flowers.",
+   "vi": "Ra khơi tới những hòn đảo mới, mỗi đảo có con người, bí mật và loài hoa riêng.",
+   "dur": 4.053333
+  },
+  "fish": {
+   "en": "Go fishing for forty kinds of fish, from tiny shrimp to legendary sea dragons.",
+   "vi": "Câu hơn bốn mươi loài cá, từ tôm nhỏ tới rồng biển huyền thoại.",
+   "dur": 4.864
+  },
+  "craft": {
+   "en": "Craft perfumes and teas, and play dozens of cozy mini games.",
+   "vi": "Làm nước hoa, trà thơm và chơi hàng chục mini game dễ thương.",
+   "dur": 3.733333
+  },
+  "decor": {
+   "en": "Decorate your home and island any way you like, with seasonal events all year.",
+   "vi": "Trang trí nhà và đảo theo ý thích, có sự kiện theo mùa quanh năm.",
+   "dur": 4.373333
+  },
+  "fun": {
+   "en": "Visit the fun park, raise adorable pets, and dress up in new outfits.",
+   "vi": "Dạo Khu Vui Chơi, nuôi thú cưng đáng yêu và thay trang phục mới.",
+   "dur": 4.074667
+  },
+  "luck": {
+   "en": "Try your luck for rare trees and treasures, using in-game coins only.",
+   "vi": "Thử vận may săn cây hiếm và báu vật — chỉ bằng tiền trong game.",
+   "dur": 4.010667
+  },
+  "manage": {
+   "en": "Hire staff, open branches across the islands, and decorate grand parties.",
+   "vi": "Thuê nhân viên, mở chi nhánh khắp quần đảo và trang trí những bữa tiệc lớn.",
+   "dur": 4.714667
+  },
+  "end": {
+   "en": "Flower Dream Shop. Free to play on web and Android.",
+   "vi": "Tiệm Hoa Giấc Mơ. Chơi miễn phí trên web và Android.",
+   "dur": 3.136
+  }
+ }
+}
