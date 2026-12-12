@@ -88,6 +88,23 @@ export const GRAPHICS = {
   autoMinFps: 40,       // chế độ Tự động: dưới mức này (sau khi đã hạ độ nét) thì giảm đồ họa 1 bậc
   modalFps: 30,         // khi đang mở bảng (che màn hình) chỉ vẽ 30 khung/giây cho mát máy
   // (0.29) Độ nét tự co giãn để giữ 60 khung hình: máy không kịp thì hạ độ nét từng chút, dư sức thì nâng lại
-  dynamicRes: { lowFps: 54, highFps: 59, step: 0.15, minRatio: 0.85, downAfter: 1.5, upAfter: 6 },
+  // (0.30.0) upAfter 6 → 15: đợi máy thật sự dư sức lâu mới nâng độ nét lại (tránh ép GPU chạy hết sức liên tục)
+  dynamicRes: { lowFps: 54, highFps: 59, step: 0.15, minRatio: 0.85, downAfter: 1.5, upAfter: 15 },
   shadowEvery: 2,       // (0.29) vẽ lại bóng đổ mỗi 2 khung hình (bóng gần như không đổi, đỡ nặng gần một nửa)
+  // ---- (0.30.0) CHỐNG NÓNG MÁY ----
+  shadowEveryMobile: 3, // điện thoại: vẽ lại bóng đổ mỗi 3 khung hình
+  // Độ nét tối đa trên ĐIỆN THOẠI theo mức đồ họa (máy tính vẫn theo pixelRatio ở trên). Càng thấp càng mát máy.
+  mobilePixelRatio: { high: 1.75, medium: 1.25, low: 1, battery: 1 },
+  // Vẽ theo nhu cầu: lúc không chạm, camera đứng yên, nhân vật đứng yên ⇒ vẽ ít khung hình hơn cho mát máy.
+  // Chạm / kéo / nhân vật đi ⇒ lập tức về lại số khung của mức đồ họa.
+  idle: {
+    after: 2.5,       // rảnh bao nhiêu giây thì bắt đầu giảm khung hình
+    fpsMobile: 30,    // số khung/giây lúc rảnh trên điện thoại
+    fpsDesktop: 60,   // trên máy tính (ít lo nóng) giữ nguyên
+    deepAfter: 45,    // rảnh lâu hơn nữa (để máy đó) ⇒ giảm sâu hơn
+    deepFps: 24,
+  },
+  // Theo dõi máy nóng: đang thao tác mà khung hình tụt dưới mức này liên tục (máy tự hạ xung vì nóng)
+  // sau khi đã ở mức Thấp ⇒ tự chuyển "Tiết kiệm pin" (chỉ khi đồ họa để Tự động)
+  heatFps: 40,
 };

@@ -142,8 +142,24 @@ export class BetaTools {
     return `<div class="bt-row st-wide">${PLACES.map(([id, label]) => `<button class="btn" data-bt="goto" data-id="${id}">${label}</button>`).join('')}</div>`;
   }
 
+  /** (0.30.0) Ô đo hiệu năng: đếm khung vẽ thật qua renderer.info.render.frame mỗi 0,5 giây */
+  togglePerf() {
+    if (this.perfEl) { clearInterval(this.perfTimer); this.perfEl.remove(); this.perfEl = null; return; }
+    const el = this.perfEl = document.createElement('div');
+    el.style.cssText = 'position:fixed;top:calc(4px + var(--safe-top, 0px));left:50%;transform:translateX(-50%);z-index:90;pointer-events:none;font:11px/1.3 monospace;color:#fff;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:8px;white-space:nowrap';
+    document.body.appendChild(el);
+    const st = this.game.stage, info = st.renderer.info;
+    let last = info.render.frame, t0 = performance.now();
+    this.perfTimer = setInterval(() => {
+      const now = performance.now(), f = info.render.frame, fps = (f - last) * 1000 / (now - t0);
+      last = f; t0 = now;
+      el.textContent = `${fps.toFixed(0)} khung/s · trần ${this.game.fpsCap ?? '?'} · ${info.render.calls} lệnh vẽ · ${(info.render.triangles / 1000).toFixed(0)}k tam giác · nét ${st.renderer.getPixelRatio().toFixed(2)} · ${this.game.save.settings?.quality || 'auto'}`;
+    }, 500);
+  }
+
   misc() {
     return `<div class="bt-card st-wide"><b>🎒 Tài nguyên</b><div class="bt-row"><button class="btn" data-bt="coins">+100.000 💰</button><button class="btn" data-bt="tickets">+20 🎟️ vé may mắn</button><button class="btn" data-bt="xp">+500 XP</button></div></div>
+      <div class="bt-card st-wide"><b>📊 Hiệu năng (0.30)</b><p class="small muted">Hiện ô nhỏ góc trên: khung hình/giây thật, mức giới hạn (60 khi chạm, 30/24 khi rảnh), số lệnh vẽ, tam giác, độ nét.</p><button class="btn" data-bt="perf">${this.perfEl ? '🙈 Ẩn ô đo' : '📊 Hiện ô đo hiệu năng'}</button></div>
       <div class="bt-card st-wide"><b>📣 Thông báo cập nhật</b><div class="bt-row"><button class="btn" data-bt="notice">Xem lại bảng "Có gì mới" của bản beta</button><button class="btn" data-bt="force">⛔ Xem thử màn hình bắt buộc cập nhật</button></div></div>
       <div class="bt-card st-wide"><b>🎬 Video</b><div class="bt-row"><button class="btn" data-bt="act" data-id="promo">Video giới thiệu bản 0.28</button><button class="btn" data-bt="act" data-id="features">Video từng tính năng</button></div></div>
       <div class="bt-card st-wide"><b>🗑️ Save thử</b><p class="small muted">Xóa save khách trên máy này rồi tải lại: bản beta sẽ mở sẵn mọi tính năng (cấp 30) như lần đầu.</p><button class="btn danger" data-bt="reset">🗑️ Làm lại save thử</button></div>`;
@@ -198,6 +214,7 @@ export class BetaTools {
     if (act === 'play') { hud.closeModal(); hud.playStory(b.dataset.id); return; }
     if (act === 'focus') { hud.closeModal(); g.focusStory(b.dataset.id); return; }
     if (act === 'tracker') { const el = hud.root.querySelector('.story-track'); el?.classList.toggle('bt-off'); return; }
+    if (act === 'perf') { this.togglePerf(); reopen(); return; }
     if (act === 'coins') { s.player.coins += 100000; hud.updateWallet?.(); reopen(); return; }
     if (act === 'tickets') { s.luck = s.luck || {}; s.luck.tickets = { ...(s.luck.tickets || {}), luck: (s.luck.tickets?.luck || 0) + 20 }; g.emitter.emit('luck'); reopen(); return; }
     if (act === 'xp') { hud.closeModal(); g.gainXp(500); return; }

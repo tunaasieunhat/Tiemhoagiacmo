@@ -28,6 +28,7 @@ sau này đóng gói Android. Three.js + JavaScript (Vite), backend Supabase.
   ✅ 0.29.0 (30/11/2026) phát hành chính thức: gộp bản thử 0.29.1–0.29.8 (lịch 365 ngày, khung cốt truyện, Làng đảo riêng + Cầu Mây, mở tính năng theo cấp,
   Giáng Sinh/Halloween theo ngày thật, Vận May ×10, tóm tắt khi bỏ qua truyện, bản đồ, sân nhà, sinh vật động) + video giới thiệu dựng bằng Remotion
   (`tools/hoat-hinh/video-029`, `public/promo/cap-nhat-0.29.mp4`). **Bản thử tiếp theo phải đánh số > 0.29.8** (APK beta đã ở 0.29.8) ⇒ dùng 0.30.x.
+  🧪 Bản thử **0.30.0** (12/12/2026, chỉ ở Artifact + nhánh `thu-nghiem`): chống nóng máy — chờ người dùng chốt.
   Việc tiếp theo: hỏi người dùng.
   Đề xuất đã nêu: GĐ19 nuôi ong (một phần đã có ở GĐ23), điểm danh + sổ thưởng mùa, tùy biến nhân vật, hội làng (đánh số GĐ mới khi làm).
 - Đưa lên mạng: Netlify (`netlify.toml`, `docs/HUONG_DAN_DUA_LEN_MANG.md`) — trang thật: https://tiem-hoa-giac-mo.netlify.app
@@ -248,6 +249,13 @@ docs/            KIEN_TRUC.md (kiến trúc + bảng dữ liệu), HUONG_DAN_SUP
   (0.29.8) Vận May ×10: `luck.canOpenMulti`, `game.openLuckPackMulti`, `luckPanel.revealMulti` (nút `data-lk="open10"`). Bỏ qua cảnh: `cinema.skipFrom` ghi vị trí nhật ký khi
   bấm bỏ qua ⇒ `showSkipSummary` (trước lựa chọn / hết cảnh) chọn câu bằng `summarize()` (câu đầu, câu cuối, câu giữa ưu tiên lời kể, câu cảm thán, câu dài); lớp `.cn-sum`.
   (6) **Màn hình nhỏ**: khối CSS "(0.29) TỐI ƯU MÀN HÌNH NHỎ" cuối style.css (≤ 400px cao: chip nhỏ, cột nút cuộn được). Kiểm thêm khổ 640×360 và 568×320.
+- **Chống nóng máy** (0.30.0): vòng vẽ ở `src/main.js` **vẽ theo nhu cầu** — `busyNow()` (camera đổi vị trí/zoom, `controls.vel`, nhân vật không `idle`)
+  + `lastInput` (chạm/kéo/phím) ⇒ 60 khung; rảnh > `GRAPHICS.idle.after` ⇒ 30 (máy tính 60), điện thoại rảnh > `deepAfter` ⇒ 24. Cảnh truyện lúc chờ đọc coi như rảnh.
+  `game.fpsCap` = trần hiện tại. Độ nét tự co giãn & đo FPS (`reportFps`) chỉ tính khi trần không đổi (`dr.cap`, `perf.cap`) để không nhầm 30 khung lúc rảnh là máy chậm.
+  Điện thoại: trần độ nét `GRAPHICS.mobilePixelRatio` (Vừa 1,25), bóng vẽ lại mỗi `shadowEveryMobile` khung, `powerPreference: 'default'`, CSS bỏ `backdrop-filter`
+  (`@media (pointer: coarse)` cuối style.css); FPS < `heatFps` ở mức Thấp ⇒ tự sang Tiết kiệm pin + báo. Lô đất dân làng / lô khóa gộp khối bằng
+  `compactInto(g, [], { keepReceive: true })` (557 → ~355 lệnh vẽ ở nông trại). Đo: 🧪 › Khác › 📊 ô hiệu năng (khung/s thật, trần, lệnh vẽ, tam giác, độ nét).
+  Đo bằng Playwright: thay `renderer.render` bằng bộ đếm để đo quyết định của vòng vẽ (swiftshader chậm, tự hạ đồ họa — không phản ánh máy thật).
 - **Video quảng cáo bản mới** (0.28): `data/promo.js` (id, video/poster trong `public/promo/`, delaySeconds, newPlayers), `src/ui/promo.js`
   (`maybePromo(hud)` gọi trong sự kiện `refresh`, hiện 1 lần cho mỗi `id` — lưu `localStorage` khóa `thgm:promo`; đợi game rảnh: không có cảnh truyện/bảng/mini game;
   `openPromo({music})` tạm dừng nhạc nền qua `music.hold`). Nút "🎬 Xem video giới thiệu bản mới" trong ⚙️ Cài đặt (`data-act="promo"`).

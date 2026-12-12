@@ -4,6 +4,15 @@
 // =============================================================
 export const CHANGELOG = [
   {
+    version: '0.30.0',
+    notes: [
+      '🧊 Máy mát hơn: khi bạn không chạm vào màn hình, game tự vẽ chậm lại (30 khung/giây, để lâu còn 24) — chạm là mượt 60 khung ngay',
+      '📱 Điện thoại vẽ độ nét vừa phải hơn (đủ đẹp, đỡ nóng), bóng đổ vẽ lại thưa hơn, bỏ lớp làm mờ nền tốn pin',
+      '🧱 Đất của dân làng và lô đất chưa mở được gộp khối: giảm khoảng 1/3 số lần vẽ mỗi khung hình',
+      '🔥 Máy nóng quá làm game chậm hẳn ⇒ tự chuyển sang "🔋 Tiết kiệm pin" và báo cho bạn (đổi lại trong ⚙️ Cài đặt)',
+    ],
+  },
+  {
     version: '0.29.0',
     notes: [
       '🎬 Video giới thiệu bản 0.29 mới (lồng tiếng, phụ đề tiếng Việt) — xem lại trong ⚙️ Cài đặt',

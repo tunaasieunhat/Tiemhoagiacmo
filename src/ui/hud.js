@@ -1768,7 +1768,7 @@ export class Hud {
       ${account}
       <h3>🎨 Đồ họa</h3>
       <div class="seg">${[['auto', 'Tự động'], ['high', 'Cao'], ['medium', 'Vừa'], ['low', 'Thấp'], ['battery', 'Tiết kiệm pin']].map(([v, l]) => `<button class="${(s.settings.quality || 'auto') === v ? 'on' : ''}" data-act="quality" data-level="${v}">${l}</button>`).join('')}</div>
-      <p class="muted small">Đang dùng: ${GRAPHICS.levels[g.graphicsLevel].name}${(s.settings.quality || 'auto') === 'auto' ? ' (tự giảm khi máy chậm)' : ''}. Game tự hạ/nâng độ nét để luôn chạy 60 khung hình/giây. "Thấp" tắt bóng đổ (vẫn 60 khung hình); "Tiết kiệm pin" chỉ chạy 30 khung hình/giây.</p>
+      <p class="muted small">Đang dùng: ${GRAPHICS.levels[g.graphicsLevel].name}${(s.settings.quality || 'auto') === 'auto' ? ' (tự giảm khi máy chậm hoặc nóng)' : ''}. Khi bạn chạm, kéo bản đồ hay nhân vật đi, game chạy 60 khung hình/giây; để yên vài giây thì tự vẽ chậm lại cho mát máy. "Thấp" tắt bóng đổ; "🔋 Tiết kiệm pin" chỉ chạy 30 khung hình/giây — mát máy nhất.</p>
       </div><div>
       ${this.audioSettingsHTML()}
       <p class="muted small">Đã lưu trên máy lúc ${last}.</p>

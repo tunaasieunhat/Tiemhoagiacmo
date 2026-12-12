@@ -49,10 +49,36 @@ async function boot() {
   // (0.29) độ nét tự co giãn để giữ 60 khung hình
   const dr = { slow: 0, fast: 0, ema: 1 / 60 };
   let frameNo = 0;
+  // (0.30.0) VẼ THEO NHU CẦU (chống nóng máy): ghi lại lúc người chơi chạm/kéo/gõ phím gần nhất
+  let lastInput = performance.now();
+  const touched = () => { lastInput = performance.now(); };
+  for (const ev of ['pointerdown', 'pointermove', 'wheel', 'keydown', 'touchstart']) addEventListener(ev, touched, { passive: true, capture: true });
+  const camWas = { x: 0, z: 0, zoom: 0 };
+  /** Đang có gì chuyển động đáng kể không (camera trôi/kéo/lia, nhân vật đi). Cảnh truyện lúc chờ đọc chữ coi như rảnh. */
+  const busyNow = () => {
+    if (!game) return true;
+    const c = game.controls, tg = c?.target;
+    let moving = false;
+    if (tg) {
+      moving = Math.abs(tg.x - camWas.x) + Math.abs(tg.z - camWas.z) > 0.002 || Math.abs(c.zoom - camWas.zoom) > 0.0005;
+      camWas.x = tg.x; camWas.z = tg.z; camWas.zoom = c.zoom;
+    }
+    return moving || !!c?.vel || game.player?.phase !== 'idle';
+  };
+  let idleSince = performance.now();
+  const shadowEvery = stage.isMobile ? GRAPHICS.shadowEveryMobile : GRAPHICS.shadowEvery;
   const loop = (t) => {
     requestAnimationFrame(loop);
-    const modalOpen = !!document.querySelector('#hud .modal-wrap:not(.hidden)');
-    const fpsCap = Math.min(game?.graphics?.fps || 60, modalOpen ? GRAPHICS.modalFps : 60);
+    // bảng che màn hình, mini game, câu cá: cảnh 3D phía sau chỉ cần vẽ chậm
+    const modalOpen = !!document.querySelector('#hud .modal-wrap:not(.hidden), #minigame, #fishing');
+    let fpsCap = Math.min(game?.graphics?.fps || 60, modalOpen ? GRAPHICS.modalFps : 60);
+    // rảnh (không chạm, mọi thứ đứng yên) ⇒ giảm khung hình cho mát máy
+    if (busyNow()) idleSince = t;
+    idleSince = Math.max(idleSince, lastInput);
+    const idleFor = (t - idleSince) / 1000;
+    const idleFps = stage.isMobile ? GRAPHICS.idle.fpsMobile : GRAPHICS.idle.fpsDesktop;
+    if (game && idleFor > GRAPHICS.idle.after) fpsCap = Math.min(fpsCap, idleFor > GRAPHICS.idle.deepAfter && stage.isMobile ? GRAPHICS.idle.deepFps : idleFps);
+    if (game) game.fpsCap = fpsCap; // cho bộ công cụ Beta hiển thị
     // (0.29) màn hình 90/120 Hz cũng chỉ vẽ tối đa 60 khung ⇒ đỡ nóng máy, khung hình đều hơn
     if (t - lastDraw < 1000 / fpsCap - 3) return;
     const frameDt = (t - lastDraw) / 1000;
@@ -61,11 +87,12 @@ async function boot() {
     last = t;
     if (game) game.update(dt);
     frameNo++;
-    if (stage.sun.castShadow && frameNo % GRAPHICS.shadowEvery === 0) stage.renderer.shadowMap.needsUpdate = true;
+    if (stage.sun.castShadow && frameNo % shadowEvery === 0) stage.renderer.shadowMap.needsUpdate = true;
     if (frameNo === 1) stage.renderer.shadowMap.needsUpdate = true;
     stage.renderer.render(stage.scene, stage.camera);
     // độ nét tự co giãn (chỉ khi đang chơi, không mở bảng, khung hình liền mạch)
-    if (game && !modalOpen && fpsCap >= 60 && frameDt < 0.25 && document.visibilityState === 'visible') {
+    if (fpsCap !== dr.cap) { dr.cap = fpsCap; dr.ema = 1 / 60; dr.slow = 0; dr.fast = 0; } // vừa đổi mức khung hình (rảnh ↔ thao tác) ⇒ đo lại từ đầu
+    else if (game && !modalOpen && fpsCap >= 60 && frameDt < 0.25 && document.visibilityState === 'visible') {
       dr.ema += (frameDt - dr.ema) * 0.1;
       const fps = 1 / dr.ema, D = GRAPHICS.dynamicRes;
       if (fps < D.lowFps) { dr.slow += frameDt; dr.fast = 0; } else if (fps > D.highFps) { dr.fast += frameDt; dr.slow = 0; } else { dr.slow = 0; dr.fast = 0; }
@@ -73,7 +100,8 @@ async function boot() {
       if (dr.fast > D.upAfter) { stage.nudgeResolution(1); dr.fast = 0; }
     }
     // đo tốc độ máy (chế độ đồ họa Tự động)
-    if (game && t > perf.startAt && !modalOpen && document.visibilityState === 'visible') {
+    // (0.30.0) chỉ đo trong khoảng cùng 1 mức khung hình (lẫn lúc rảnh 30 khung vào sẽ tưởng máy chậm)
+    if (game && t > perf.startAt && !modalOpen && document.visibilityState === 'visible' && fpsCap === perf.cap) {
       perf.frames++;
       if (t - perf.since > 4000) {
         const fps = (perf.frames * 1000) / (t - perf.since);
@@ -81,7 +109,7 @@ async function boot() {
         if (fps < fpsCap * 0.95 && stage.dyn.ratio <= Math.min(GRAPHICS.dynamicRes.minRatio, stage.dyn.max) + 0.01) game.reportFps(fps);
         perf.frames = 0; perf.since = t;
       }
-    } else { perf.frames = 0; perf.since = t; }
+    } else { perf.frames = 0; perf.since = t; perf.cap = fpsCap; }
   };
   requestAnimationFrame(loop);
   stage.camera.position.set(30, 34, 30);

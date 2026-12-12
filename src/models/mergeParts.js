@@ -3,7 +3,8 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
-export function compactInto(node, keep = []) {
+// opts.keepReceive (0.30.0): giữ cả cờ nhận bóng (receiveShadow) — dùng cho đất/cỏ của lô khóa, mảnh đất dân làng.
+export function compactInto(node, keep = [], opts = {}) {
   const skip = new Set(keep);
   node.updateMatrixWorld(true);
   const inv = new THREE.Matrix4().copy(node.matrixWorld).invert();
@@ -15,8 +16,9 @@ export function compactInto(node, keep = []) {
         let g = c.geometry.index ? c.geometry.toNonIndexed() : c.geometry.clone();
         for (const n of Object.keys(g.attributes)) if (n !== 'position' && n !== 'normal') g.deleteAttribute(n);
         g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, c.matrixWorld));
-        const k = `${c.material.uuid}|${c.castShadow}`;
-        if (!buckets.has(k)) buckets.set(k, { m: c.material, cast: c.castShadow, geos: [], src: [] });
+        const rec = !!(opts.keepReceive && c.receiveShadow);
+        const k = `${c.material.uuid}|${c.castShadow}|${rec}`;
+        if (!buckets.has(k)) buckets.set(k, { m: c.material, cast: c.castShadow, rec, geos: [], src: [] });
         buckets.get(k).geos.push(g); buckets.get(k).src.push(c);
       } else if (c.children.length) visit(c);
     }
@@ -29,6 +31,7 @@ export function compactInto(node, keep = []) {
     for (const v of b.src) v.parent.remove(v);
     const m = new THREE.Mesh(merged, b.m);
     m.castShadow = b.cast;
+    m.receiveShadow = b.rec;
     node.add(m);
   }
   return node;

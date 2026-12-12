@@ -6,8 +6,9 @@ export const CAM_OFFSET = new THREE.Vector3(1, 1.15, 1).normalize().multiplyScal
 
 export function createStage(container) {
   const isMobile = matchMedia('(pointer: coarse)').matches;
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, isMobile ? 1.75 : 2));
+  // (0.30.0) điện thoại: để máy tự chọn chế độ GPU tiết kiệm (đỡ nóng); máy tính vẫn ưu tiên GPU mạnh
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: isMobile ? 'default' : 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, isMobile ? GRAPHICS.mobilePixelRatio.medium : 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = isMobile ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap; // (0.29) điện thoại: bóng nhẹ hơn
@@ -55,7 +56,8 @@ export function createStage(container) {
   const dyn = { max: 1, ratio: 1 };
   function applyQuality(level) {
     const q = GRAPHICS.levels[level] || GRAPHICS.levels.medium;
-    dyn.max = Math.min(devicePixelRatio || 1, q.pixelRatio);
+    // (0.30.0) điện thoại: trần độ nét thấp hơn (GPU không phải chạy hết sức ⇒ mát máy)
+    dyn.max = Math.min(devicePixelRatio || 1, isMobile ? (GRAPHICS.mobilePixelRatio[level] ?? q.pixelRatio) : q.pixelRatio);
     dyn.ratio = dyn.max;
     renderer.setPixelRatio(dyn.ratio);
     const size = isMobile ? Math.min(q.shadowSize, 1024) : q.shadowSize;

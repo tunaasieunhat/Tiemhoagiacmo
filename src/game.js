@@ -3098,11 +3098,14 @@ export class Game {
   /** Chế độ Tự động: máy chậm thì giảm 1 bậc */
   reportFps(fps) {
     if ((this.save.settings.quality || 'auto') !== 'auto' || fps >= GRAPHICS.autoMinFps) return;
-    const next = { high: 'medium', medium: 'low' }[this.autoLevel];
+    // (0.30.0) đã ở mức Thấp mà vẫn tụt khung (thường do máy nóng tự hạ xung) ⇒ chuyển Tiết kiệm pin cho máy nguội lại
+    const next = { high: 'medium', medium: 'low', ...(this.stage.isMobile && fps < GRAPHICS.heatFps ? { low: 'battery' } : {}) }[this.autoLevel];
     if (!next) return;
     this.autoLevel = next;
     this.applyGraphics();
-    this.toast(`🐢 Máy hơi chậm, đã giảm đồ họa xuống "${GRAPHICS.levels[next].name}" cho mượt hơn (đổi trong ⚙️ Cài đặt)`, 'info');
+    this.toast(next === 'battery'
+      ? '🔥 Máy đang nóng, đã chuyển sang "Tiết kiệm pin" cho máy nguội lại (đổi trong ⚙️ Cài đặt)'
+      : `🐢 Máy hơi chậm, đã giảm đồ họa xuống "${GRAPHICS.levels[next].name}" cho mượt hơn (đổi trong ⚙️ Cài đặt)`, 'info');
   }
 
   toast(text, type = 'info') { this.emitter.emit('toast', { text, type }); }

@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { rbox, cyl, sphere, cone, torus, at, textSprite, mesh } from '../models/primitives.js';
 import { mat } from '../models/materials.js';
+import { compactInto } from '../models/mergeParts.js';
 import { buildCharacter } from '../models/character.js';
 import { HomeModel, HOME_YARD } from '../models/home.js';
 import { ForestView } from './forest.js';
@@ -163,6 +164,7 @@ export function buildWorld(scene) {
     g.add(sign);
     g.add(at(sphere(0.12, '#f6a6b9', 8), 0, 1.02, 0.65));
     g.position.copy(p);
+    compactInto(g, [], { keepReceive: true }); // (0.30.0) gộp cỏ/biển/cọc ⇒ ít lệnh vẽ (máy mát hơn)
     g.userData.pick = { kind: 'lockedPlot', slot: i };
     world.add(g);
     lockedSlots.push(g);
@@ -297,6 +299,7 @@ export function buildWorld(scene) {
     const label = textSprite(`Đất của ${owner}`, { sub: 'Chạm để hỏi mua', scale: 0.62 });
     label.position.set(H - 0.5, 1.75, H + 0.1);
     g.add(label);
+    compactInto(g, [], { keepReceive: true }); // (0.30.0) gộp cọc, dây, cỏ (chữ "Đất của…" là sprite, giữ nguyên)
     g.userData.pick = { kind: 'parcel', id };
     world.add(g);
     parcels[id] = g;

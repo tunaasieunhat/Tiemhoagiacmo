@@ -1904,3 +1904,12 @@ button.test-badge { pointer-events: auto; cursor: pointer; font-family: inherit;
 .lk-mini.tier-legend, .lk-mini.best { box-shadow: 0 0 0 3px color-mix(in srgb, var(--tc) 35%, transparent), 0 0 16px var(--tc); }
 @keyframes lk-pop { to { opacity: 1; transform: none; } }
 @media (max-height: 480px) { .lk-grid { gap: 4px; } .lk-mini-ic { font-size: 20px; } .lk-mini b { font-size: 10px; } }
+
+/* =============================================================
+   (0.30.0) CHỐNG NÓNG MÁY: điện thoại bỏ lớp làm mờ nền (backdrop-filter) — lớp này bắt GPU làm mờ
+   lại cả cảnh 3D mỗi khung hình. Thay bằng nền đậm hơn một chút.
+   ============================================================= */
+@media (pointer: coarse) {
+  #auth, #force-update, #minigame, .cn-choices, #fishing { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  #minigame { background: rgba(70, 45, 55, .62); }
+}
